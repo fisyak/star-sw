@@ -1,0 +1,55 @@
+#ifndef STFTTCLUSTERPOINTMAKER_H
+#define STFTTCLUSTERPOINTMAKER_H
+#include "StMaker.h"
+#include <vector>
+#include <map>
+#include "StFttDbMaker/StFttDb.h"
+
+
+// class StFttDb;
+class StEvent;
+class StFttCollection;
+class StFttCluster;
+class StFttPoint;
+
+class StFttClusterPointMaker: public StMaker {
+
+public:
+    StFttClusterPointMaker( const char* name = "stgcClusterPoint" );
+
+    ~StFttClusterPointMaker();
+
+
+    Int_t  Init();
+    Int_t  InitRun( Int_t );
+    Int_t  FinishRun( Int_t );
+    Int_t  Finish();
+    Int_t  Make();
+
+    void setUseGeantData( bool useGeantData ) { mUseGeantData = useGeantData; }
+
+
+    /** @brief Enable this maker's own verbose point dump (mDebug).
+     * Distinct from StMaker::SetDebug(); mDebug was previously fixed to false
+     * in the constructor with no way to turn it on, which made the point
+     * coordinates impossible to inspect without editing the source.
+    */
+    void setPointDebug( bool d ) { mDebug = d; }
+
+private:
+    void MakeLocalPoints(UChar_t Rob);
+    void MakeGlobalPoints();
+    void MakeGeantPoints(); // act as a slow-sim
+    //in the ClusterPointMaker there no ghost hit rejection since all the clusters will be saved
+
+    StEvent*             mEvent;
+    StFttCollection*     mFttCollection;
+    Bool_t               mDebug;
+    Bool_t               mUseGeantData; // if true, use the geant hits to make points
+    StFttDb*             mFttDb;
+    std::vector<StFttCluster *> clustersPerRob[StFttDb::nRob][StFttDb::nStripOrientations]; //save the cluster for per quadrant
+
+    ClassDef( StFttClusterPointMaker, 1 )
+};
+
+#endif
