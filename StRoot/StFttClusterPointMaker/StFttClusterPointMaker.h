@@ -38,6 +38,9 @@ public:
 
 private:
     void MakeLocalPoints(UChar_t Rob);
+    /// off-axis (along-strip) coordinate of a one-cluster point: the row
+    /// band centre, mm quadrant-local. See the note in the .cxx.
+    double offAxis( int row, double maxStripLength ) const;
     void MakeGlobalPoints();
     void MakeGeantPoints(); // act as a slow-sim
     //in the ClusterPointMaker there no ghost hit rejection since all the clusters will be saved

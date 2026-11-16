@@ -168,6 +168,37 @@ Int_t StFttClusterPointMaker::Make() {
     return kStOk;
 }
 
+//_____________________________________________________________
+// The off-axis coordinate of a point built from ONE cluster.
+//
+// A strip measures a single coordinate. Along its own length the cluster
+// carries no information beyond "somewhere in this row's band", so the band
+// centre with sigma = length/sqrt(12) is the whole of what is known:
+//
+//     offAxis = YX_StripGroupEdge[row] + maxStripLength()/2
+//
+// The bands close exactly: row 0 strips are 160.8 mm long and
+// YX_StripGroupEdge[1]-YX_StripGroupEdge[0] = 172.29-11.49 = 160.8 mm. The two
+// diagonal loops use the same construct in their rotated frame, where the band
+// offset is y' = +-maxStripLength()/2, and StFttSlowSimMaker::computeRowStrip()
+// inverts this formula to get the row back from a local position.
+//
+// NOT maxStripCenter(): that is the centre of the max-ADC strip along the
+// MEASURED axis -- a single-strip, unweighted version of cluster x(), out of the
+// same scMapXY table (StFttRawHit::mStripCenter, "centre of the strip along its
+// MEASURED coordinate"). Using it here sets the off-axis coordinate equal to the
+// on-axis one, which puts every point on the y = x diagonal and does not invert
+// to a row. The per-strip resolution it appears to offer is resolution in the
+// wrong direction.
+//
+// This needs StFttClusterMaker to fill maxStripLength() (PR #9); against plain
+// main the field is -999 and the band centre comes out far negative.
+double StFttClusterPointMaker::offAxis( int row, double maxStripLength ) const
+{
+    return mFttDb->YX_StripGroupEdge[row] + maxStripLength / 2.;
+}
+
+//_____________________________________________________________
 void StFttClusterPointMaker::MakeLocalPoints(UChar_t Rob) {
     if (mDebug){
          LOG_INFO << "Making local points for ROB " << (int)Rob << endm;
@@ -201,6 +232,17 @@ void StFttClusterPointMaker::MakeLocalPoints(UChar_t Rob) {
     for (int iClu_X=0; iClu_X < nClusters_X; iClu_X++) {
         StFttCluster* clu_x = clustersPerRob[(UChar_t)Rob][oX][iClu_X];
 
+        // Off-axis (along-strip) coordinate: the ROW BAND CENTRE. See the note on
+        // offAxis() above -- the two diagonal loops below use the same construct in
+        // their rotated frame, y' = +-maxStripLength()/2.
+        const int rowX = clu_x->row();
+        if ( rowX < 0 || rowX > 2 ) {
+            LOG_WARN << "StFttClusterPointMaker: vertical cluster in row " << rowX
+                     << " -- only rows 0-2 carry H/V strips, skipping" << endm;
+            continue;
+        }
+        const double offAxisX = offAxis( rowX, clu_x->maxStripLength() );
+
         point = new StFttPoint();
 
         std::vector<std::vector<float>> covMatrix(2,std::vector<float>(2,0));
@@ -209,14 +251,8 @@ void StFttClusterPointMaker::MakeLocalPoints(UChar_t Rob) {
         covMatrix[0][1] = 0;
         covMatrix[1][0] = 0;
 
-        // Fix (2026-07-18): use the fired strip's OWN center (maxStripCenter(), now
-        // populated -- see StFttClusterMaker.cxx) instead of the row-averaged
-        // YX_StripGroupEdge[row]+maxStripLength/2 fallback, which collapsed the
-        // off-axis coordinate to one constant value for ~92% of same-row hits
-        // (identical maxStripLength), discarding real per-strip resolution
-        // (~3.2mm pitch, per StFttDb::stripPitch and Row1.txt).
         point->setX( clu_x->x() );
-        point->setY( clu_x->maxStripCenter() );
+        point->setY( offAxisX );
         point->setSigmaX(clu_x->sigma());
         point->setSigmaY(clu_x->maxStripLength()/sqrt(12));
         point->setSigmaXY(0);
@@ -233,6 +269,16 @@ void StFttClusterPointMaker::MakeLocalPoints(UChar_t Rob) {
     for (int iClu_Y=0; iClu_Y < nClusters_Y; iClu_Y++) {
         StFttCluster* clu_y = clustersPerRob[(UChar_t)Rob][oY][iClu_Y];
 
+        // Off-axis coordinate: the row band centre, exactly as in the vertical loop
+        // above -- for HORIZONTAL strips the band axis is x, not y.
+        const int rowY = clu_y->row();
+        if ( rowY < 0 || rowY > 2 ) {
+            LOG_WARN << "StFttClusterPointMaker: horizontal cluster in row " << rowY
+                     << " -- only rows 0-2 carry H/V strips, skipping" << endm;
+            continue;
+        }
+        const double offAxisY = offAxis( rowY, clu_y->maxStripLength() );
+
         point = new StFttPoint();
 
         std::vector<std::vector<float>> covMatrix(2,std::vector<float>(2,0));
@@ -241,8 +287,7 @@ void StFttClusterPointMaker::MakeLocalPoints(UChar_t Rob) {
         covMatrix[0][1] = 0;
         covMatrix[1][0] = 0;
 
-        // Fix (2026-07-18): see matching comment in the vertical-cluster loop above.
-        point->setX( clu_y->maxStripCenter() );
+        point->setX( offAxisY );
         point->setY( clu_y->x() );
         point->setSigmaX(clu_y->maxStripLength()/sqrt(12.));
         point->setSigmaY(clu_y->sigma());
@@ -262,8 +307,14 @@ void StFttClusterPointMaker::MakeLocalPoints(UChar_t Rob) {
 
         point = new StFttPoint();
 
+        // Same band-centre construct as the H/V loops (see offAxis() above), in the
+        // rotated frame: x' is the measured coordinate, y' the band offset. Rows 3
+        // and 4 are the two bands either side of the 45 degree axis, so the sign of
+        // y' is the row. kFttDiagonalV negates on row 3; kFttDiagonalH (below)
+        // negates on row 4 -- the opposite convention, and
+        // StFttSlowSimMaker::computeRowStrip() inverts both that way.
         double x_prime = clu_dx->x();
-        double y_prime = clu_dx->maxStripLength()/2.; //needs to be + or - depending on row 3 or row 4
+        double y_prime = clu_dx->maxStripLength()/2.;
         if (clu_dx->row() == 3) {y_prime = -y_prime;}
         // row 4 keeps positive y_prime
 
@@ -302,6 +353,8 @@ void StFttClusterPointMaker::MakeLocalPoints(UChar_t Rob) {
 
         point = new StFttPoint();
 
+        // Band centre again, with the sign convention opposite to kFttDiagonalV
+        // above -- see the note there.
         double x_prime = clu_dy->x();
         double y_prime = clu_dy->maxStripLength()/2.;
         // row 3 keeps positive y_prime
