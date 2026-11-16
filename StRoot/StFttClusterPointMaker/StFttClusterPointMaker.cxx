@@ -183,6 +183,20 @@ Int_t StFttClusterPointMaker::Make() {
 // offset is y' = +-maxStripLength()/2, and StFttSlowSimMaker::computeRowStrip()
 // inverts this formula to get the row back from a local position.
 //
+// It is exact for the TAPERED strips too, not just the nominal ones. Where the
+// next row out has no coverage (row 0 runs to x = 547 mm, row 1 to 502, row 2 to
+// 314) the inner row's strips extend past the nominal band edge to the quadrant's
+// outer 45 degree cut, which is why they are LONGER, not shorter. Check it in
+// StFttDb's tables: for every off-nominal strip in a row,
+//
+//     YX_StripGroupEdge[row] + maxStripLength + stripCenter = const
+//     ( 722.44 mm for row 0, 721.84 for row 1, 720.64 for row 2 )
+//
+// constant to the digit across all 14 / 59 / 43 of them. That closes only if the
+// strip is anchored at its row's LOW edge and ends on the cut -- so edge + L/2 is
+// the strip's own centre everywhere, and L/sqrt(12) its true uniform sigma, which
+// correctly tightens to 13.6 mm for the shortest (47 mm) strips.
+//
 // NOT maxStripCenter(): that is the centre of the max-ADC strip along the
 // MEASURED axis -- a single-strip, unweighted version of cluster x(), out of the
 // same scMapXY table (StFttRawHit::mStripCenter, "centre of the strip along its
