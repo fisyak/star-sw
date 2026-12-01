@@ -54,6 +54,7 @@ TVector3 StiCATpcTrackerInterface::fgBeamSpot(0,0,199.9875);
 // set jacobian integral coef
 //                                           y   z eta ptin tanl  
 Double_t StiCATpcTrackerInterface::fgJI[5] {-1, -1, -1,   1, -1};
+Float_t StiCATpcTrackerInterface::fgBz = 5.0;
 //________________________________________________________________________________
 StiCATpcTrackerInterface &StiCATpcTrackerInterface::Instance() {
   if (! fgStiCATpcTrackerInterface) fgStiCATpcTrackerInterface = new StiCATpcTrackerInterface(); 
@@ -355,12 +356,12 @@ void StiCATpcTrackerInterface::TriggerOffSet() {// Estimate Interaction time wrt
     TCanvas *c1 = (TCanvas *) gROOT->GetListOfCanvases()->FindObject("UseCAVxFinder");
     if (c1) c1->Clear();
   }
-  KFParticle::SetField(- fTracker->Slice(0).Param().Bz() );
-  KFParticleSIMD::SetField(- fTracker->Slice(0).Param().Bz() );
+  fgBz =- fTracker->Slice(0).Param().Bz();
+  KFParticle::SetField( fgBz);
+  KFParticleSIMD::SetField( fgBz);
   FindCAWEPrimaryVertices();
   StEvent* pEvent = (StEvent*) StMaker::GetChain()->GetInputDS("StEvent");
   StEventSummary *summary = pEvent->summary();
-  Double_t DVoveC = StTpcDb::instance()->DriftVelocity()/TMath::Ccgs(); // cm/sec
   L4CAVertex *l4Vx[3] = {&summary->L4VxEast, &summary->L4VxWest, &summary->L4Vx};
   for (Int_t i = 0; i < 3; i++) {
     memset (&(l4Vx[i]->Const), 0, sizeof(L4CAVertex));
@@ -375,71 +376,6 @@ void StiCATpcTrackerInterface::TriggerOffSet() {// Estimate Interaction time wrt
     l4Vx[i]->X     = fVertexXYPlots[i]->GetMean(1);
     l4Vx[i]->Y     = fVertexXYPlots[i]->GetMean(2);
   }
-  for (UInt_t side = east; side <= west; side++) {
-    KFVertex *PV[side] = {&summary->KFVxEast, &summary->KFVxWest};
-    if (l4Vx[side]->Ndf <= 0) continue;
-    PV[side]->Z() = l4Vx[side]->Mu;
-    PV[side]->X() = l4Vx[side]->X;
-    PV[side]->Y() = l4Vx[side]->Y;
-    PrPP4(side,PV[side]);
-    UInt_t N = fParticlesDca[side].size();
-    if (!N) continue;
-    KFParticle **parts = new KFParticle*[N];
-#if 0
-    sort(fParticlesDca[side].begin(), fParticlesDca[side].end(), 
-	 [](const KFParticle & a, const KFParticle & b)
-	 { 
-	   //	     return a.GetNDF() > b.GetNDF(); 
-	   Float_t pta, dpta, ptb, dptb;
-	   a.GetPt(pta,dpta);
-	   b.GetPt(ptb,dptb);
-	   return pta/dpta*a.NDF() > ptb/dptb*b.NDF();
-	 });
-#endif
-    Int_t Np = 0;
-    for (UInt_t i = 0; i < N; i++) {
-      parts[Np] = &fParticlesDca[side][i];
-      // add time dependence
-      if (_debug > 2) {cout << "Before "; PrPP2(parts[Np]);}
-      Float_t P, dP;
-      parts[Np]->GetMomentum(P,dP);
-      Float_t dsdrI[6] = {0};
-      Float_t dSIn  = parts[Np]->GetDStoPoint(&fParticlesIn[side][i].X(), dsdrI);
-      Float_t dsdrO[6] = {0};
-      Float_t dSOut = parts[Np]->GetDStoPoint(&fParticlesOut[side][i].X(), dsdrO);
-      Float_t dS    = (dSIn + dSOut)*P/2.;
-      Double_t dZdS = 2.0/((dsdrI[2] + dsdrO[2])*P);
-      static Double_t PiMass = TDatabasePDG::Instance()->GetParticle(211)->Mass();
-      static Double_t PMass = TDatabasePDG::Instance()->GetParticle(2212)->Mass();
-      Double_t bgPi = P/PiMass;
-      Double_t bgP  = P/PMass;
-      Double_t betaPi = bgPi/TMath::Sqrt(1 + bgPi*bgPi); 
-      Double_t betaP  = bgP /TMath::Sqrt(1 + bgP *bgP ); 
-      Double_t ss = 1 - 2.*side; // flip sign because dS < 0
-      Float_t  dzPi   = ss*dS*DVoveC/betaPi;
-      Float_t  dzP    = ss*dS*DVoveC/betaP ;
-      Float_t  dpzPi  = ss*P *DVoveC/betaPi;
-      Float_t  dpzP   = ss*P *DVoveC/betaP ;
-      if (_debug > 2) {
-	cout << "dS = " << dS << "\tdZdS = " << dZdS 
-	     << "\tdzPi = " << dzPi << "\tdpZPi = " << dpzPi
-	     << "\tdzP  = " << dzP  << "\tdpzP  = " << dpzP  << endl;
-	cout << "ToF   "; PrPP2(parts[Np]);
-      }
-      parts[Np]->Z()  += dzPi ;
-      parts[Np]->Pz() += dpzPi;
-      if (_debug > 2) {cout << "After  "; PrPP2(parts[Np]);}
-      Np++;
-    }
-    if (Np < 2) continue;
-    static Double_t Chi2Cut = 10.0;
-    TArrayC Flag(N);
-    PrPP4(side,PV[side]);
-    PV[side]->ConstructPrimaryVertex((const KFParticle **) parts, Np, 
-				     (Bool_t*) Flag.GetArray(), Chi2Cut/2);
-    PrPP4(side,PV[side]);
-  }
-  //    DrawKFWEPrimaryVertices(-1, PV);
   // Trigger stuff
   Int_t NoTrigDet = 0;
   enum {kvpd = 0, kbbc, kepd, kzdc, kTAC, kCAV, kZwKFXT, kTrgTotal};
@@ -496,10 +432,20 @@ void StiCATpcTrackerInterface::TriggerOffSet() {// Estimate Interaction time wrt
 }
 //________________________________________________________________________________
 void StiCATpcTrackerInterface::FindCAWEPrimaryVertices() {
-  Float_t xyzB[3] = {St_beamSpotC::instance()->X(),  St_beamSpotC::instance()->Y(), St_beamSpotC::instance()->Z()};
+  Double_t DVoveC = StTpcDb::instance()->DriftVelocity()/TMath::Ccgs(); // cm/sec
+  Float_t xyzB[6] = {St_beamSpotC::instance()->X(),  St_beamSpotC::instance()->Y(), St_beamSpotC::instance()->Z(), 0, 0, 1};
   fgBeamSpot = TVector3(xyzB);
+  static KFPTrack track;
+  Float_t CovXyzB[21] = {0};
+  track.SetParameters(xyzB);
+  track.SetCovarianceMatrix(CovXyzB);
+  track.SetNDF(1);
+  track.SetId(0);
+  track.SetCharge(1);
+  KFParticle beam(track, 2212);
+  beam.SetId(0);
+  
   if (fSpectrum) {
-    for (Int_t i = 0; i < 3; i++) {fParticlesDca[i].clear(); fParticlesIn[i].clear(); fParticlesOut[i].clear();}
     // --- DCA test ---
     std::cout<<" ------- FindTracks - done - dca test -------\n";
     vector<trackInSector> dca[2] = {fTracker->GetLeft(), fTracker->GetRight()};
@@ -516,18 +462,50 @@ void StiCATpcTrackerInterface::FindCAWEPrimaryVertices() {
 	KFParticle dcaParticle = inParticle;
 	dcaParticle.TransportToPoint(xyzB);
 	PrPP(dcaParticle);
+	KFParticle dcaParticleB = inParticle;
+	dcaParticleB.TransportToParticle(beam);
+	PrPP(dcaParticleB);
 	TVector3 dR(dcaParticle.X(),dcaParticle.Y(),dcaParticle.Z());
 	dR -= fgBeamSpot;
 	if (dR.Pt() > 4) continue;
 	KFParticle outParticle = MakeParticle(dca[side][i].Out, dca[side][i].alpha, kg);
 	PrPP(outParticle);
-	fParticlesDca[side].push_back(dcaParticle);
-	fParticlesDca[2].push_back(dcaParticle);
-	fParticlesIn[side].push_back(inParticle);
-	fParticlesIn[2].push_back(inParticle);
-	fParticlesOut[side].push_back(outParticle);
-	fParticlesOut[2].push_back(outParticle);
-	
+      if (_debug > 2) {cout << "Before "; PrPP(dcaParticle);}
+      // add time dependence
+      Float_t P, dP;
+      dcaParticle.GetMomentum(P,dP);
+      Float_t dsdrI[6] = {0};
+      Float_t dSI[2] = {0};
+      Float_t dSO[2] = {0};
+      Float_t dsdr4I[4][6] = {0};
+      Float_t dsdr4O[4][6] = {0};
+      Float_t dSIn  = dcaParticle.GetDStoPoint(&inParticle.X(), dsdrI);
+      inParticle.GetDStoParticleBz(fgBz, beam, dSI, dsdr4I);
+      Float_t dsdrO[6] = {0};
+      Float_t dSOut = dcaParticle.GetDStoPoint(&outParticle.X(), dsdrO);
+      outParticle.GetDStoParticleBz(fgBz, beam, dSO, dsdr4O);
+      Float_t dS    = (dSIn + dSOut)*P/2.;
+      Double_t dZdS = 2.0/((dsdrI[2] + dsdrO[2])*P);
+      static Double_t PiMass = TDatabasePDG::Instance()->GetParticle(211)->Mass();
+      static Double_t PMass = TDatabasePDG::Instance()->GetParticle(2212)->Mass();
+      Double_t bgPi = P/PiMass;
+      Double_t bgP  = P/PMass;
+      Double_t betaPi = bgPi/TMath::Sqrt(1 + bgPi*bgPi); 
+      Double_t betaP  = bgP /TMath::Sqrt(1 + bgP *bgP ); 
+      Double_t ss = 1 - 2.*side; // flip sign because dS < 0
+      Float_t  dzPi   = ss*dS*DVoveC/betaPi;
+      Float_t  dzP    = ss*dS*DVoveC/betaP ;
+      Float_t  dpzPi  = ss*P *DVoveC/betaPi;
+      Float_t  dpzP   = ss*P *DVoveC/betaP ;
+      if (_debug > 2) {
+	cout << "dS = " << dS << "\tdZdS = " << dZdS 
+	     << "\tdzPi = " << dzPi << "\tdpZPi = " << dpzPi
+	     << "\tdzP  = " << dzP  << "\tdpzP  = " << dpzP  << endl;
+	cout << "ToF   "; PrPP(dcaParticle);
+      }
+      dcaParticle.Z()  += dzPi ;
+      dcaParticle.Pz() += dpzPi;
+      if (_debug > 2) {cout << "After  "; PrPP(dcaParticle);}
 	FillZHist(fVertexZPlots[side],dcaParticle.Z(), fSigmaSmooth);
 	FillZHist(fVertexZPlots[2],dcaParticle.Z(), fSigmaSmooth);
       }
@@ -593,14 +571,6 @@ void StiCATpcTrackerInterface::FindCAWEPrimaryVertices() {
 		ps2->SetY1NDC(0.70); ps2->SetY2NDC(0.90);
 	      }
 	    }
-	    mu = gaus->GetParameter(1);
-	    sigma = gaus->GetParameter(2);
-	    for( UInt_t j = 0; j < fParticlesDca[i].size(); j++ ) {
-	      Double_t z = fParticlesDca[i][j].Z();
-	      if (TMath::Abs(z - mu) < 3*sigma) {
-		fVertexXYPlots[i]->Fill(fParticlesDca[i][j].X(),fParticlesDca[i][j].Y());
-	      }
-	    }
 	  }
 	}
       }
@@ -613,121 +583,3 @@ void StiCATpcTrackerInterface::FindCAWEPrimaryVertices() {
     }
   } // end of CA Vertex
 }
-//________________________________________________________________________________
-TF1 *StiCATpcTrackerInterface::DrawKFWEPrimaryVertices(Int_t side, KFVertex **PV) {
-  TF1 *gausF = 0;
-  if (! fSpectrum) return gausF;
-  TCanvas *c1 = 0;
-  TString opt("new");
-  if (gROOT->IsBatch())  opt = "goff";
-  else {
-    c1 = (TCanvas *) gROOT->GetListOfCanvases()->FindObject("UseKFVxFinder");
-    if (c1) c1->Clear();
-    else  c1 = new TCanvas("UseKFVxFinder","Fit results for Vertex Z from All, only West and Only East KF racks", 100,800,1000,600);
-  }
-  if (side < 0 || side > 1) {
-    if (c1) {
-      static THStack *stack = 0;
-      SafeDelete(stack);
-      stack = new THStack("stack","CA KFVertex results");
-      static TLegend *lwe[2] = {0};
-      SafeDelete(lwe[0]);
-      SafeDelete(lwe[1]);
-      Double_t PositionX = 0, PositionY = 1; 
-      TString same;
-      for (Int_t k = 0; k < 2; k++) {
-	Int_t side = 1 - k;
-	PositionX = PV[side]->GetZ() - fgBeamSpot.Z();
-	TPolyMarker *pm = new TPolyMarker(1, &PositionX, &PositionY);
-	fVertexZPlots[3+side]->GetListOfFunctions()->Add(pm);
-	pm->SetMarkerStyle(20);
-	pm->SetMarkerColor(2+side);
-	pm->SetMarkerSize(1.5);
-	//	fVertexZPlots[3+k]->Draw(same); 
-	stack->Add(fVertexZPlots[3+k],same);
-	same = "[]sames";
-	lwe[side] = new TLegend(0.1 + 0.5*side, 0.6,  0.3 + 0.5*side, 0.7);
-	lwe[side]->AddEntry(pm,Form("z = %7.3f +/- %5.3f %6.2f/%3i", 
-				    PV[side]->GetZ() - fgBeamSpot.Z(), 
-				    TMath::Sqrt(PV[side]->GetCovariance(2,2)),
-				    PV[side]->GetChi2(),PV[side]->NDF()));
-      }
-      //      c1->Update();
-      stack->Draw();
-      lwe[0]->Draw();
-      lwe[1]->Draw();
-      c1->Update();
-      return gausF;
-    }
-  }
-  for (auto particle : fParticlesDca[2]) {
-    FillZHist(fVertexZPlots[3+side], particle.GetZ() - fgBeamSpot.Z(), TMath::Sqrt(particle.GetCovariance(5)));
-  }
-  // --- Find Z of primary vertex
-  Double_t zmax =  20;
-  Double_t zmin = -20;
-  Int_t i = 3 + side;
-  if (c1) c1->Clear();
-  Int_t nfound = fSpectrum->Search(fVertexZPlots[i],-1,opt,0.1); //TMath::Min(0.1,5./nAccepted));
-  if (nfound > 0) {
-    LOG_INFO << "Found in " << fVertexZPlots[i]->GetName() << "\t" << nfound  << " peaks" << endm;
-    Double_t *zOfPeaks = new Double_t[nfound];
-    Int_t npeaks = 0;
-#if  ROOT_VERSION_CODE < 395523
-    Float_t *xpeaks = fSpectrum->GetPositionX();
-    Float_t xp = 0;
-#else
-    Double_t *xpeaks = fSpectrum->GetPositionX();
-    Double_t xp = 0;
-#endif
-    Int_t Ppeak = -1;
-    Double_t Ypeak = -1;
-    Double_t Sig = -1;
-    for (Int_t p = 0; p < nfound; p++) {
-      xp = xpeaks[p];
-      Int_t bin = fVertexZPlots[i]->GetXaxis()->FindBin(xp);
-      Double_t yp = fVertexZPlots[i]->GetBinContent(bin);
-      Double_t ep = fVertexZPlots[i]->GetBinError(bin);
-      if (xp < zmin || xp > zmax) continue;
-      if (yp-1.25*ep < 0) continue;
-      zOfPeaks[npeaks] = xp;
-      LOG_INFO << "z = " << xp << " with " << yp << " +/- " << ep << endm;
-      if (yp/ep > Sig) {
-	Ppeak = npeaks;
-	Ypeak = yp;
-	Sig = yp/ep;
-      }
-      npeaks++;
-    }
-    if (Ppeak > -1) {
-      Double_t rms = fVertexZPlots[i]->GetRMS();
-      if (rms > 1) rms = 1;
-      gausF = (TF1 *) gROOT->GetListOfFunctions()->FindObject("gaus");
-      while (! gausF) {
-	TF1::InitStandardFunctions();
-	gausF = (TF1 *) gROOT->GetListOfFunctions()->FindObject("gaus");
-      }
-      gausF->SetParameters(Ypeak, zOfPeaks[Ppeak], rms);
-      fVertexZPlots[i]->Fit(gausF,"er","",zOfPeaks[Ppeak]-3*rms,zOfPeaks[Ppeak]+3*rms);
-      if (gausF) {
-	gausF->SetLineColor(i-1);
-	Double_t mu = gausF->GetParameter(1);
-	Double_t sigma = gausF->GetParameter(2);
-	fVertexZPlots[i]->Fit(gausF,"er","",mu-3*sigma,mu+3*sigma);
-	if (c1) {
-	  fVertexZPlots[i]->Draw();
-	  c1->Update();
-	  TPaveStats *ps2 = (TPaveStats*)fVertexZPlots[i]->GetListOfFunctions()->FindObject("stats");
-	  if (ps2) {
-	    ps2->SetTextColor(i-1);
-	    ps2->SetX1NDC(0.1+0.5*(i-3)); ps2->SetX2NDC(0.3+0.5*(i-3));
-	    ps2->SetY1NDC(0.70); ps2->SetY2NDC(0.90);
-	  }
-	  c1->Update();
-	}
-      }
-    }
-  }
-  return gausF;
-} // 
-

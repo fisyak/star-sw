@@ -25,17 +25,14 @@ class StiCATpcTrackerInterface : public StTPCCAInterface {
   virtual void getXYZ(const StiNodePars &pars, const StiNodeErrs &errs, const Float_t &alpha,  Float_t xyzp[6], Float_t CovXyzp[21]) const;
   virtual void TriggerOffSet();
   virtual void FindCAWEPrimaryVertices();
-  TF1 *DrawKFWEPrimaryVertices(Int_t side = -1, KFVertex **PV = 0);
   HitMapToVectorAndEndType *fHitsMap;
   vector<Seed_t>            fSeeds;
   StiCATpcSeedFinder       *fSeedFinder;
   vector<SeedHit_t>         fSeedHits;        // hits to make seeds
-  vector<KFParticle>        fParticlesDca[3]; // 0 - east, 1 - west, 2 - all at DCA
-  vector<KFParticle>        fParticlesIn[3];  // 0 - east, 1 - west, 2 - all 
-  vector<KFParticle>        fParticlesOut[3]; // 0 - east, 1 - west, 2 - all
   static StiCATpcTrackerInterface *fgStiCATpcTrackerInterface;
   static Bool_t             fgUseCAVxFinder;
   static TVector3           fgBeamSpot;
+  static Float_t            fgBz;
   static Double_t           fgJI[5]; // jacobian integral coef
 };
 #endif //  __StiCATpcTrackerInterface_h__
