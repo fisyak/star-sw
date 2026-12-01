@@ -612,6 +612,8 @@ void FitPDraw(TString Opt = "I", TString plot = "nomuJ", TString Title = "All") 
   } else if (Name.BeginsWith("AvCurrent") || Name.BeginsWith("Qcm") || Name.BeginsWith("Voltage"))     {
     muPlot += ":y";
     TString xVar("Z");
+    if (Name.BeginsWith("Qcm")) xVar = "[#muC/cm]";
+    if (Name.BeginsWith("AvCurrent")) xVar = "#muA";
     if (Opt == "" || Opt == "I") {
       if (Name.BeginsWith("Voltage")) xVar = "Voltage - 1170 (V)";
       MuDraw(muPlot.Data(),"VI", ny, yMin, yMax, "(i&&j&&dmu>0&&dmu<0.1&&(i-1)%8+1<=4)", "prof", -1.4,  1.4, Title, xVar, "#mu");

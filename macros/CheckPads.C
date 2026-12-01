@@ -12,6 +12,8 @@ foreach d (`ls -1dt *`)
 end
 
   mkdir empty
+--------------------------------------------------------------------------------
+old:
   mv `grep 'Pvxyz entries' 2*.list | awk '{if ($4 < 1000) print $0}' | awk -F: '{print $1}'` empty
   grep Dead 2*.list  | awk -F\{ '{print "{"$2}' | tee  DeadFEE2.list
   sort -u DeadFEE2.list | tee  DeadFEE.listSorted
@@ -27,7 +29,32 @@ end
   grep -E '(Dead|Alive)' DeadOrAlived_Runs.sorted $STAR/StarDb/Calibrations/tpc/tpcExtraGainCorrection.y2023.C | awk -F: '{print $2}' | sort | tee DeadOrAlived_Runs.merged
   grep -E '(Dead|Alive)' DeadOrAlived_Runs.sorted $STAR/StarDb/Calibrations/tpc/tpcExtraGainCorrection.y2021.C | awk -F: '{print $2}' | sort | tee DeadOrAlived_Runs.merged
 
-  getRunList.pl 23001002 23001034
+ sort -t, -k5,11 DeadOrAlived_Runs.sorted | grep Dead | tee Dead.sortedFEE
+ grep Dead   DeadOrAlived_Runs.sorted | sort -t, -k5,11 | tee Dead.sortedFEE
+ sort -t, -k3,4  tee Dead.sortedFEE | Dead.sortedFEE.run
+  
+ sort -t, -k3,3 Dead.sortedFEE.HOLD | tee Dead.sortedFEE.run
+--------------------------------------------------------------------------------
+ sort -t, -k5,11n DeadFeeRuns.sorted | sort -t, -k3,3n |  tee DeadFeeRuns.sorted.FEE.run
+--------------------------------------------------------------------------------
+11/28/2026
+   size <= 1.5K
+   mv `grep 'Pvxyz entries' 2*.list | awk '{if ($4 < 2000) print $0}' | awk -F: '{print $1}'` empty
+
+  grep Dead 2*.list  | awk -F\{ '{print "{"$2}' | tee  DeadFEE2.list
+  sort -u DeadFEE2.list | tee  DeadFEE.listSorted
+  MergeDeadFee.pl DeadFEE.listSorted | tee DeadFeeRuns
+  sort DeadFeeRuns | tee DeadFeeRuns.sorted
+
+  grep Alive 2*.list | awk -F\{ '{print "{"$2}' | tee AliveFEE2.list
+  sort -u AliveFEE2.list | tee AliveFEE.sorted
+  MergeDeadFee.pl AliveFEE.sorted  | tee AliveFeeRuns
+  sort AliveFeeRuns | tee AliveFeeRuns.sorted
+  cat *Runs.sorted | sort -u | tee DeadOrAlived_Runs.sorted
+  
+  sort -u DeadFeeRuns.sorted | sort -t, -k5,11n | sort -t, -k3,3n | tee DeadFeeRuns.sorted.FEE.run
+--------------------------------------------------------------------------------
+  getRunList.pl 23001002 23001034 
 */
 //________________________________________________________________________________
 #if !defined(__CINT__) || defined(__MAKECINT__)

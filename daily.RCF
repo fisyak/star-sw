@@ -22996,3 +22996,1048 @@ pdg = 1000020040        pInTpc = 1.08
 p(   1,   0,   0) x:  -0.013+/- 0.046 y:  -2.188+/- 0.372 z: 198.048+/- 0.900 px:   0.461+/- 0.009 py:  -0.003+/- 0.010 pz:  -0.975+/- 0.006 p:   1.078+/-  0.005       pi+ Q: 1  chi2/NDF :   -1.00/ 1
    1 massFit  p(   1,   0,   0) x:  -0.013+/- 0.046 y:  -2.188+/- 0.372 z: 198.048+/- 0.900 px:   0.461+/- 0.009 py:  -0.003+/- 0.010 pz:  -0.975+/- 0.006 p:   1.078+/-  0.005       pi+ Q: 1  chi2/NDF :   87.37/93
    1 massFit  p(   1,   0,   0) x:  -0.002+/- 0.086 y:  -2.264+/- 0.428 z: 198.808+/- 1.028 px:   1.002+/- 0.036 py:  -0.001+/- 0.038 pz:  -2.122+/- 0.017 p:   2.347+/-  0.010     Alpha Q: 2  chi2/NDF :   88.07/93
+
+================================================================================
+
+
+
+
+[cvmfswrite06] ~/bin $ grep -i lumi Run*.pm | awk -F\' '{print $4}' | sort -u 
+AuAu_2025_HiLumi
+OO_highlumi_2026
+OO_lowlumi_2026
+OO_lowlumi_2026b
+pAl200_2015_lowlumi
+pp200_HighLuminosity
+pp200_lowlumi
+pp200_LowLuminosity
+sTGC_Gain_pp200_LowLuminosity
+
+
+[cvmfswrite06] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG/StarDb/RunLog $ grep -ri hi runConfiguration.*.C | awk -F\" '{print $2}' | sort -u 
+
+AuAu_2025_HiLumi
+CosmicRhicClock
+OO_highlumi_2026
+pp200_HighLuminosity
+
+
+ run 'dEdx.C(0,"/star/data112/reco/production_AuAu_2025_HiLumi/ReversedFullField/P25iy_calib/2025/338/26338041/st_physics_26338041_raw_1300004.event.root","26338041_1300004_1_1000.root",2)'
+
+tChain->Draw("MuEvent.mEventSummary.L4VxWest.Mu-200:MuEvent.mEventSummary.L4VxEast.Mu-200>>WE(200,-10,10,100,-5,5)","","colz")
+root.exe [6] WE->GetCorrelationFactor()
+(const Double_t)1.05790740319782750e-01
+ FCN=23681.4 FROM MIGRAD    STATUS=CONVERGED      94 CALLS          95 TOTAL
+                     EDM=3.09035e-08    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     1.80093e+04   5.57234e+01   2.79196e+00  -3.04861e-07
+   2  Mean         5.35713e-01   1.07439e-03   8.06779e-05  -9.33800e-02
+   3  Sigma        5.20421e-01   1.19956e-03   2.91879e-05   3.74371e-01
+root.exe [8] WE->ProjectionX()->Fit("gaus")
+ FCN=39529.1 FROM MIGRAD    STATUS=CONVERGED      97 CALLS          98 TOTAL
+                     EDM=3.49796e-08    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     7.09067e+03   2.61365e+01   1.46060e+00  -5.46662e-06
+   2  Mean        -6.99938e-01   2.66743e-03   2.57421e-04  -1.32159e-02
+   3  Sigma        1.24966e+00   3.76464e-03   4.10794e-05  -4.91397e-01
+
+PHQMD:
+tChain->Draw("PrimaryTracks.mLengthInTracking:PrimaryTracks.mEta>>LenEta(100,-2.5,1.5,100,60,460)","","colz")
+root.exe [7]  WE->GetCorrelationFactor()
+(const Double_t)1.49890904621480692e-01
+root.exe [8] WE->ProjectionY()->Fit("gaus")
+ FCN=1025.11 FROM MIGRAD    STATUS=CONVERGED      70 CALLS          71 TOTAL
+                     EDM=2.23401e-09    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     4.43992e+02   4.91076e+00   5.17448e-02  -2.52041e-06
+   2  Mean        -9.03514e-01   1.26237e-02   1.94147e-04   4.80645e-03
+   3  Sigma        1.62833e+00   1.39661e-02   2.93398e-05  -9.54033e-03
+root.exe [9] WE->ProjectionX()->Fit("gaus")
+ FCN=824.509 FROM MIGRAD    STATUS=CONVERGED      65 CALLS          66 TOTAL
+                     EDM=1.88456e-07    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     4.69686e+02   4.79633e+00   4.75231e-02  -1.10636e-04
+   2  Mean        -1.33381e+00   1.17892e-02   1.65237e-04   4.09540e-02
+   3  Sigma        1.63298e+00   1.18036e-02   2.22200e-05  -1.85254e-01
+(class TFitResultPtr)85564640
+
+t_D - measured time 
+t_0 - overall offset
+VD  - drift velocity
+
+Z_WE_D = +/- (Z_GG - VD * (t_D - t0))
+================================================================================
+11/20/2026
+StiMaker:INFO  - Found in VertexZPlotAll        1 peaks
+StiMaker:INFO  - z = 200.3 with 44.6937 +/- 6.68534
+ FCN=12.6012 FROM MINOS     STATUS=SUCCESSFUL     41 CALLS         168 TOTAL
+                     EDM=8.446e-10    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     4.97274e+01   1.92946e+00   6.63911e-03  -2.38043e-06
+   2  Mean         2.00365e+02   4.89432e-02  -1.65125e-06  -5.68347e-04
+   3  Sigma        1.45828e+00   2.99057e-02   2.99057e-02  -7.03621e-02
+ FCN=12.0511 FROM MINOS     STATUS=SUCCESSFUL     31 CALLS         151 TOTAL
+                     EDM=5.48709e-10    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     4.96253e+01   1.93370e+00   5.23417e-03  -1.46762e-06
+   2  Mean         2.00360e+02   4.92144e-02   2.64762e-06   3.46505e-04
+   3  Sigma        1.46276e+00   3.06423e-02   3.06423e-02   7.52088e-02
+ Font metric w =  161  h =  15 points= 9 pixels= 12 QFont( "Arial,8.64,12,0,80,0,0,0,0,0" ) 
+StiMaker:INFO  - Found in VertexZPlotWest       1 peaks
+StiMaker:INFO  - z = 200.3 with 23.188 +/- 4.81539
+ FCN=5.53102 FROM MINOS     STATUS=SUCCESSFUL     42 CALLS         175 TOTAL
+                     EDM=9.1644e-07    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     2.55615e+01   1.38037e+00   5.42719e-03  -3.36027e-06
+   2  Mean         2.00264e+02   6.89850e-02  -3.63877e-06   1.63984e-04
+   3  Sigma        1.48371e+00   4.32068e-02   4.32068e-02   3.05569e-04
+ FCN=5.53102 FROM MINOS     STATUS=SUCCESSFUL     42 CALLS         175 TOTAL
+                     EDM=9.1644e-07    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     2.55615e+01   1.38037e+00   5.42720e-03  -3.36027e-06
+   2  Mean         2.00264e+02   6.89850e-02  -3.63886e-06   1.63976e-04
+   3  Sigma        1.48371e+00   4.32068e-02   4.32068e-02   3.05611e-04
+StiMaker:INFO  - Found in VertexZPlotEast       1 peaks
+StiMaker:INFO  - z = 200.5 with 21.5582 +/- 4.64308
+ FCN=7.32984 FROM MINOS     STATUS=SUCCESSFUL     42 CALLS         181 TOTAL
+                     EDM=3.68409e-10    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     2.42359e+01   1.35948e+00   5.80424e-03  -5.25637e-06
+   2  Mean         2.00471e+02   6.95463e-02   3.96708e-06   4.23927e-04
+   3  Sigma        1.42738e+00   4.23094e-02   4.23094e-02   8.93618e-02
+ FCN=7.32984 FROM MINOS     STATUS=SUCCESSFUL     42 CALLS         181 TOTAL
+                     EDM=3.68407e-10    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     2.42359e+01   1.35948e+00   5.80426e-03  -5.25639e-06
+   2  Mean         2.00471e+02   6.95463e-02   3.96709e-06   4.23926e-04
+   3  Sigma        1.42738e+00   4.23094e-02   4.23094e-02   8.93618e-02
+                                                                                             2.00471e+02   6.95463e-02
+side =  0       PV[side] =      p(  -1,   0,   0) x:  -0.550+/-10.000 y:  -2.381+/-10.000 z: 200.471+/-10.000 p:   0.000   Rootino Q: 0  chi2/NDF :    0.00/-3
+side =  0       PV[side] =      p(  -1,   0,   0) x:  -0.550+/-10.000 y:  -2.381+/-10.000 z: 200.471+/-10.000 p:   0.000   Rootino Q: 0  chi2/NDF :    0.00/-3
+side =  0       PV[side] =      p(  -1,   0,   0) x:  -0.445+/- 0.204 y:  -2.729+/- 0.185 z: 200.274+/- 0.810 px:  -5.499+/- 0.561 py:   0.089+/- 0.405 pz: -13.235+/- 2.066 M:   4.198+/-  1.771 p:  14.332+/-  1.730   Rootino Q:-11  chi2/NDF :    8.10/19 ND: 22:1,2,3
+
+                                                                                             2.00264e+02   6.89850e-02
+side =  1       PV[side] =      p(  -1,   0,   0) x:  -0.198+/-10.000 y:  -2.195+/-10.000 z: 200.264+/-10.000 p:   0.000   Rootino Q: 0  chi2/NDF :    0.00/-3
+side =  1       PV[side] =      p(  -1,   0,   0) x:  -0.361+/- 0.169 y:  -2.170+/- 0.096 z: 199.830+/- 0.187 px:  -2.836+/- 0.057 py:  -0.505+/- 0.079 pz: -10.633+/- 0.134 M:  11.422+/-  0.101 p:  11.017+/-  0.120   Rootino Q:-11  chi2/NDF :   13.72/19 ND: 23:12,13,14
+(gdb) p fgBeamSpot.Print("")
+TVector3 A 3D physics vector (x,y,z)=(-0.323000,-2.214000,200.608002) (rho,theta,phi)=(200.620479,0.639009,-98.300313)
+StTreeMaker:INFO  - *** StTreeMaker::Make() == StOK(0) ***
+QA :INFO  - +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+QA :INFO  - StAnalysisMaker,  Reading Event: 1  Type: Collision  Run: 1  EventId: -1
+QA :INFO  - # track nodes:      20: good globals with NFitP>=15: 16
+QA :INFO  - post (C)rossing tracks :0: (P)rompt:1: (X) membrane :4(T)of/ctb matches:7 :Emc matches(W/E): 0/0 :Only W:8 E:3
+QA :INFO  - #V[  0] :0/1/3/7/0/9/3  -0.279+/-0.057,  -2.320+/-0.052, 199.914+/-0.041, Prob/Chi2: 0.000/  27.07 Rank:  10055.0 U/T/F/G:   14,  17,  16,  15 IdT:     1 Q:  100
+QA :INFO  - # TPC hits:          798:   Bad ones (! flag):     4:       Used in Fit:      709
+QA :INFO  - # BTof hits:          14:   Bad ones (! flag):     0:        Matched with tracks:      6:   Mc 2:    Matched with tracks:      0
+QA :INFO  - # ETof hits:          4:    Bad ones (! flag):     0:        Matched with tracks:      4
+QA :INFO  - *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-
+
+swap sign of _vz in StiHit
+A :INFO  - +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+QA :INFO  - StAnalysisMaker,  Reading Event: 1  Type: Collision  Run: 1  EventId: 1
+QA :INFO  - # track nodes:      20: good globals with NFitP>=15: 16
+QA :INFO  - post (C)rossing tracks :0: (P)rompt:1: (X) membrane :4(T)of/ctb matches:7 :Emc matches(W/E): 0/0 :Only W:8 E:3
+QA :INFO  - #V[  0] :0/1/4/7/0/9/3  -0.292+/-0.061,  -2.285+/-0.061, 199.899+/-0.046, Prob/Chi2: 0.000/  27.61 Rank:  10059.0 U/T/F/G:   14,  18,  17,  16 IdT:     1 Q:  100
+QA :INFO  - # TPC hits:          798:   Bad ones (! flag):     4:       Used in Fit:      709
+QA :INFO  - # BTof hits:          14:   Bad ones (! flag):     0:        Matched with tracks:      6:   Mc 2:    Matched with tracks:      0
+QA :INFO  - # ETof hits:          4:    Bad ones (! flag):     0:        Matched with tracks:      4
+QA :INFO  - *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-
+side =  0       PV[side] =      p(  -1,   0,   0) x:  -0.550+/-10.000 y:  -2.381+/-10.000 z: 200.471+/-10.000 p:   0.000   Rootino Q: 0  chi2/NDF :    0.00/-3
+side =  0       PV[side] =      p(  -1,   0,   0) x:  -0.446+/- 0.204 y:  -2.727+/- 0.185 z: 200.166+/- 0.810 px:  -5.501+/- 0.561 py:   0.087+/- 0.405 pz: -13.208+/- 2.066 M:   4.208+/-  1.770 p:  14.307+/-  1.730   Rootino Q:-11  chi2/NDF :    8.08/19 ND: 22:1,2,3
+441       }
+side =  1       PV[side] =      p(  -1,   0,   0) x:  -0.198+/-10.000 y:  -2.195+/-10.000 z: 200.264+/-10.000 p:   0.000   Rootino Q: 0  chi2/NDF :    0.00/-3
+side =  1       PV[side] =      p(  -1,   0,   0) x:  -0.362+/- 0.169 y:  -2.170+/- 0.096 z: 199.875+/- 0.187 px:  -2.836+/- 0.057 py:  -0.504+/- 0.079 pz: -10.633+/- 0.134 M:  11.420+/-  0.101 p:  11.016+/-  0.120   Rootino Q:-11  chi2/NDF :   13.53/19 ND: 23:12,13,14
+QA :INFO  - #V[  0] :0/1/3/7/0/9/3  -0.279+/-0.057,  -2.320+/-0.052, 199.914+/-0.041, Prob/Chi2: 0.000/  27.07 Rank:  10055.0 U/T/F/G:   14,  17,  16,  15 IdT:     1 Q:  100
+
+
+side =  0       PV[side] =      p(  -1,   0,   0) x:  -0.550+/-10.000 y:  -2.381+/-10.000 z: 200.471+/-10.000 p:   0.000   Rootino Q: 0  chi2/NDF :    0.00/-3
+side =  0       PV[side] =      p(  -1,   0,   0) x:  -0.550+/-10.000 y:  -2.381+/-10.000 z: 200.471+/-10.000 p:   0.000   Rootino Q: 0  chi2/NDF :    0.00/-3
+side =  0       PV[side] =      p(  -1,   0,   0) x:  -0.446+/- 0.204 y:  -2.727+/- 0.185 z: 200.166+/- 0.810 px:  -5.501+/- 0.561 py:   0.087+/- 0.405 pz: -13.208+/- 2.066 M:   4.208+/-  1.770 p:  14.307+/-  1.730   Rootino Q:-11  chi2/NDF :    8.08/19 ND: 22:1,2,3
+
+side =  1       PV[side] =      p(  -1,   0,   0) x:  -0.198+/-10.000 y:  -2.195+/-10.000 z: 200.264+/-10.000 p:   0.000   Rootino Q: 0  chi2/NDF :    0.00/-3
+side =  1       PV[side] =      p(  -1,   0,   0) x:  -0.362+/- 0.169 y:  -2.170+/- 0.096 z: 199.875+/- 0.187 px:  -2.836+/- 0.057 py:  -0.504+/- 0.079 pz: -10.633+/- 0.134 M:  11.420+/-  0.101 p:  11.016+/-  0.120   Rootino Q:-11  chi2/NDF :   13.53/19 ND: 23:12,13,14
+441       }
+   2  Mean         2.00360e+02   4.92144e-02   2.64762e-06   3.46505e-04
+   2  Mean         2.00264e+02   6.89850e-02  -3.63886e-06   1.63976e-04
+
+side =  0       PV[side] =      p(  -1,   0,   0) x:  -0.550+/-10.000 y:  -2.381+/-10.000 z: 200.471+/-10.000 p:   0.000   Rootino Q: 0  chi2/NDF :    0.00/-3
+side =  0       PV[side] =      p(  -1,   0,   0) x:  -0.446+/- 0.204 y:  -2.727+/- 0.185 z: 200.278+/- 0.810 px:  -5.498+/- 0.561 py:   0.089+/- 0.405 pz: -13.203+/- 2.066 M:   4.263+/-  1.754 p:  14.302+/-  1.730   Rootino Q:-11  chi2/NDF :    8.09/19 ND: 22:1,2,3
+side =  1       PV[side] =      p(  -1,   0,   0) x:  -0.198+/-10.000 y:  -2.195+/-10.000 z: 200.264+/-10.000 p:   0.000   Rootino Q: 0  chi2/NDF :    0.00/-3
+side =  1       PV[side] =      p(  -1,   0,   0) x:  -0.360+/- 0.169 y:  -2.170+/- 0.096 z: 199.827+/- 0.187 px:  -2.835+/- 0.057 py:  -0.506+/- 0.079 pz: -10.640+/- 0.134 M:  11.417+/-  0.101 p:  11.023+/-  0.120   Rootino Q:-11  chi2/NDF :   13.77/19 ND: 23:12,13,14
+
+
+================================================================================
+11/22/2026 RunXXV08/AuAu_2025_HiLumi
+---------------------------------------------------------------------------------------
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:        TpcAdcCorrectionB/                            ADC/Clustering nonlinearity correction  Validity:20201220.000000 --- 20371231.120000
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:        TpcAdcCorrectionC/                alternative ADC/Clustering nonlinearity correction  Validity:20230520.023250 --- 20371231.120000
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:      TpcAdcCorrectPrompt/     alternative ADC/Clustering nonlinearity correction for Prompt  Validity:20230520.023250 --- 20380101.000000
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:                  TpcEdge/                                Gain on distance from Chamber edge  Validity:20070321.000102 --- 20371231.120000
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:      TpcAdcCorrectionMDF/                        ADC/Clustering nonlinearity correction MDF  Validity:20181220.000000 --- 20380101.000000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:     TpcAdcCorrection6MDF/         alternative ADC/Clustering nonlinearity correction MDF+4D  Validity:20230520.023250 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:               TpcdCharge/                              ADC/Clustering undershoot correction  Validity:20050111.220000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:     TpcCurrentCorrection/            Correction due to sagg of Voltage due to anode current  Validity:20241210.000000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:               TpcSecRowB/                                Gas gain correction for sector/row  Validity:20250609.072555 --- 20260121.173043
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:               TpcSecRowC/     Additional sector/row Gas gain correction for desired trigger  Validity:19950101.000000 --- 20380101.000000
+
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:                  TpcRowQ/            Gas gain correction for row versus accumulated charge,  Validity:20190225.230000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:          TpcAccumulatedQ/     Gas gain correction for HV channel versus accumulated charge,  Validity:20230520.023250 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:             tpcPressureB/                               Gain on Gas Density due to Pressure  Validity:20211215.081702 --- 20371231.120000
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:                  tpcTime/                                        Unregognized time dependce  Validity:20241210.000000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:       TpcDriftDistOxygen/                      Correction for Electron Attachment due to O2  Validity:20160618.000004 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:          TpcMultiplicity/                              Global track multiplicity dependence  Validity:19950101.000000 --- 20380101.000000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:          TpcZCorrectionC/                  Variation on drift distance with Gating Grid one  Validity:20250609.072555 --- 20260121.173043
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:          TpcZCorrectionB/               Variation on drift distance without Gating Gird one  Validity:20181220.000000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:        tpcGasTemperature/                  Gain on Gas Dens. due to Output (T5) Temperature  Validity:20151210.000100 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:          TpcPhiDirection/                                        Gain on interception angle  Validity:20060210.180000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:                  TpcTanL/                                               Gain on Tan(lambda)  Validity:20191120.180000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:         TpcdXCorrectionB/                                                     dX correction  Validity:20181220.000000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:         TpcEtaCorrection/                                             Eta*Eta correction MC  Validity:20221225.000000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:        TpcEtaCorrectionB/                                                 Eta correction RC  Validity:20241210.000000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:           TpcEffectivedX/                      dEdx correction wrt Bichsel parameterization  Validity:20170101.000000 --- 20371231.120000
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:                   TpcZDC/                                       Gain on Zdc CoincidenceRate  Validity:20170101.000000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:      TpcPadCorrectionMDF/                               Gain Variation along the anode wire  Validity:20211215.081702 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:      TpcPadCorrectionMDC/          Gain Variation along the anode wire with track curvature  Validity:20241210.000000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:                  TpcnPad/                                    Gain on cluster length in pads  Validity:19950101.000000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:                  TpcnTbk/                           Gain on cluster length in  time buckets  Validity:19950101.000000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:     TpcLengthCorrectionB/        Variation vs Track length and relative error in Ionization  Validity:20170101.000000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:   TpcLengthCorrectionMDF/  Variation vs Track length and <log2(dX)> and rel. error in dE/dx  Validity:20211215.081702 --- 20371231.120000
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:   TpcLengthCorrectionMD2/ Variation vs Track length and <log2(dX)> for pred. with fixed dx2  Validity:20000101.000001 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:   TpcLengthCorrectionMDN/ Variation vs Track length and <log2(dX)> for pred. with fixed dx2  Validity:20250609.072555 --- 20260121.173043
+StdEdxY2Maker:WARN  - StTpcdEdxCorrection:               TpcdEdxCor/                      dEdx correction wrt Bichsel parameterization  Validity:20031120.000000 --- 20371231.120000    has no significant corrections => switch it off         It is cleaned
+StdEdxY2Maker:WARN  - With TpcAdcCorrectionC activated => Deactivate TpcAdcCorrectionB
+StdEdxY2Maker:WARN  - With TpcLengthCorrectionMDN activated => Deactivate TpcLengthCorrectionMDF
+StdEdxY2Maker:WARN  - StdEdxY2Maker::InitRun Force NOT to USE dx2L in dE/dx predictions 
+StdEdxY2Maker:WARN  - StTrackCombPiD::SetdEdxErrorCut( 0.5)
+LoadTable: .L /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG/StarDb/Calibrations/tpc/tpcExtraGainCorrection.y2023.C
+StdEdxY2Maker:WARN  - St_tpcExtraGainCorrectionC::instance found table tpcExtraGainCorrection with NRows = 207 in db    Validity:20221215/0 - 20380101/0
+
+
+
+[starsub05] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG/hold $ find . -name "TpcRowQ*"
+./ROOT6/StarDb/Calibrations/tpc/TpcRowQ.root
+./ROOT6/StarDb/Calibrations/tpc/TpcRowQ.C
+./StarDb.060424/Calibrations/tpc/TpcRowQ.C
+./StarDb/Calibrations/tpc.120824/TpcRowQ.C
+./StarDb/Calibrations/tpc.RunXIX_XXI27/TpcRowQ.C
+./StarDb/Calibrations/tpc/TpcRowQ.C.BAK
+__not__used__
+
+
+[starsub05] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG/hold $ find . -name "*TpcAccumulatedQ*"
+./ROOT6/StarDb/Calibrations/tpc/TpcAccumulatedQ.C
+./ROOT6/StarDb/Calibrations/tpc/TpcAccumulatedQ.y2019.C
+./ROOT6/StarDb/Calibrations/tpc/TpcAccumulatedQ.root
+./ROOT6/StarDb/Calibrations/tpc/TpcAccumulatedQ.y2019.root
+./StRoot/StDetectorDbMaker.112124/St_TpcAccumulatedQC.h
+./StarDb.060424/Calibrations/tpc/TpcAccumulatedQ.y2019.C
+./StarDb.060424/Calibrations/tpc/TpcAccumulatedQ.C
+./StarDb/Calibrations/tpc.120824/TpcAccumulatedQ.y2019.C
+./StarDb/Calibrations/tpc.120824/TpcAccumulatedQ.C
+./StarDb/Calibrations/tpc.RunXIX_XXI27/TpcAccumulatedQ.y2019.C
+./StarDb/Calibrations/tpc.RunXIX_XXI27/TpcAccumulatedQ.C
+./StarDb/Calibrations/tpc/TpcAccumulatedQ.C.BAK
+./StarDb/Calibrations/tpc/TpcAccumulatedQ.pp500_2022.C_032525:1917.log
+./StarDb/Calibrations/tpc/TpcAccumulatedQ.pp500_2022.C.HOLD.ofl
+./Test/StRoot/StDetectorDbMaker/St_TpcAccumulatedQC.h
+
+
+[starsub05] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG/hold $ find . -name "*TpcCurrentCorrection*"
+./ROOT6/StarDb/Calibrations/tpc/TpcCurrentCorrectionX.C
+./ROOT6/StarDb/Calibrations/tpc/TpcCurrentCorrectionX.root
+./StRoot/StDetectorDbMaker.112124/St_TpcCurrentCorrectionC.h
+./StarDb.060424/Calibrations/tpc/TpcCurrentCorrectionX.C
+./StarDb/Calibrations/tpc.120824/TpcCurrentCorrectionX.C
+./StarDb/Calibrations/tpc.RunXIX_XXI27/TpcCurrentCorrectionX.C
+./StarDb/Calibrations/tpc/TpcCurrentCorrectionX.C.BAK
+./StarDb/Calibrations/tpc/TpcCurrentCorrectionX.pp500_2022.C_032525:1918.log
+./StarDb/Calibrations/tpc/TpcCurrentCorrectionX.pp200_LowLuminosity.C.HOLD.RunXXIV11
+./StarDb/Calibrations/tpc/TpcCurrentCorrectionX.pp200_LowLuminosity.C_082725:1039.log
+./StarDb/Calibrations/tpc/TpcCurrentCorrectionX.pp200_LowLuminosity.C.HOLD.ofl
+./StarDb/Calibrations/tpc/TpcCurrentCorrectionX.pp500_2022.C.HOLD.ofl
+./Test/StRoot/StDetectorDbMaker/St_TpcCurrentCorrectionC.h
+[starsub05] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG/hold $ cp -p ./StarDb/Calibrations/tpc/TpcCurrentCorrectionX.pp200_LowLuminosity.C.HOLD.ofl $STAR/StarDb/Calibrations/tpc/
+
+
+DbMap.C
+
+TpcAccumulatedQ.AuAu_2025.C
+TpcCurrentCorrectionX.AuAu_2025.C
+.x bfc.C(1,"P2025a,CorrZ,StiCA,gmt25,Agi,BEmcChkStat,MassFit,UseCAVxFinder,NoHistos,noTags,noRunco,-evout,PicoVtxFXT,FXT","/gpfs01/star/daq/2026/026/27026051/st_physics_27026051_raw_0100001.daq","st_physics_27026051_raw_0100001,10001,15000.event.root","st_physics_27026051_raw_0100001,10001,15000.tags.root")
+================================================================================
+11/23/2026
+[cvmfswrite07] ~/work/dEdx/jobs/_AuAu_2025 $ more submit.condor
+Universe         = vanilla
+Notification     = never
+Executable       = /bin/sh
+Arguments        = "-c 'exec /star/u/fisyak/work/dEdx/jobs/_AuAu_2025/schedD66CF31A6402A3410C09E0D263BD58D2_37.csh'"
+Output           = ./schedD66CF31A6402A3410C09E0D263BD58D2_37.log
+Error            = ./schedD66CF31A6402A3410C09E0D263BD58D2_37.err
+Log              = /tmp/fisyak/schedD66CF31A6402A3410C09E0D263BD58D2.condor.log
+Initialdir       = /star/u/fisyak/work/dEdx/jobs/_AuAu_2025
+kill_sig         = SIGINT
+PeriodicRemove   = (NumJobStarts >=1 && JobStatus==1) || (JobStatus == 2 && (CurrentTime - JobCurrentStartDate > (54000)) && ((RemoteUserCpu+RemoteSysCpu)/(CurrentTime-JobCurrentStartDate) < 0.10)) || (((CurrentTime - EnteredCurrentStatus) > (2*24*3600)) && JobStatus == 5) |
+| (JobRunCount >= 1 && JobStatus == 1)
+Priority         = +10
+requirements = (Microarch == "x86_64-v4")
+request_memory = 2800M 
+
+Queue
+...
+
+[cvmfswrite06] ~/work/dEdx/jobs $ more  RunXXV09_TFG_26342024_0300031_1_1000_AuAu_2025.condor
+
+Universe         = vanilla
+Notification     = never
+Executable       = /bin/csh
+Arguments        = "-c 'exec /gpfs/mnt/gpfs01/star/data100/TPC/dEdx/jobs/RunXXV09_TFG_26342024_0300031_1_1000_AuAu_2025.csh'"
+Output           = /gpfs/mnt/gpfs01/star/data100/TPC/dEdx/jobs/RunXXV09_TFG_26342024_0300031_1_1000_AuAu_2025.csh.log
+Log              = ./RunXXV09_TFG_26342024_0300031_1_1000_AuAu_2025.csh.condor.log
+Error            = ./RunXXV09_TFG_26342024_0300031_1_1000_AuAu_2025.csh.condor.err
+Initialdir       = /gpfs/mnt/gpfs01/star/data100/TPC/dEdx/jobs
+kill_sig        = SIGINT
+Accounting_group = group_star.cas
+Priority         = +10
+GetEnv           = True
+requirements     = (Microarch == "x86_64-v4")
+Queue
+--------------------------------------------------------------------------------
+east  - > i: 0  sector = 21     alpha = 0.00    DCA x = -0.03   y = 1.36        z = -199.79     Inner Z = 0.31  Outer Z = 131.63        chi2/NDF = 31.89/53
+inParticle =    p(   1,   0,   0) x:  92.457+/- 1.000 y:  11.580+/- 0.033 z:  -0.312+/- 0.155 px:   0.423+/- 0.018 py:   0.130+/- 0.007 pz:  -0.943+/- 0.042 p:   1.042+/-  0.046       pi+ Q: 1  chi2/NDF :   31.89/53
+dcaParticle =   p(   1,   0,   0) x:  -0.392+/- 0.871 y:  -1.352+/- 0.971 z: 200.567+/- 0.410 px:   0.442+/- 0.020 py:  -0.009+/- 0.007 pz:  -0.943+/- 0.042 p:   1.042+/-  0.046       pi+ Q: 1  chi2/NDF :   31.89/53
+dcaParticleB =  p(   1,   0,   0) x:  -0.305+/- 0.034 y:  -1.354+/- 0.968 z: 200.383+/- 2.269 px:   0.442+/- 0.020 py:  -0.009+/- 0.007 pz:  -0.943+/- 0.042 p:   1.042+/-  0.046       pi+ Q: 1  chi2/NDF :   31.89/53
+outParticle =   p(   1,   0,   0) x: 149.006+/- 1.000 y:  35.604+/- 0.120 z:-131.633+/- 0.187 px:   0.386+/- 0.018 py:   0.214+/- 0.007 pz:  -0.944+/- 0.041 p:   1.042+/-  0.045       pi+ Q: 1  chi2/NDF :   31.94/53
+Before dcaParticle =    p(   1,   0,   0) x:  -0.392+/- 0.871 y:  -1.352+/- 0.971 z: 200.567+/- 0.410 px:   0.442+/- 0.020 py:  -0.009+/- 0.007 pz:  -0.943+/- 0.042 p:   1.042+/-  0.046       pi+ Q: 1  chi2/NDF :   31.89/53
+dS = 294.36     dZdS = 1.10     dzPi = 0.05     dpZPi = 0.00    dzP  = 0.07     dpzP  = 0.00
+ToF   dcaParticle =     p(   1,   0,   0) x:  -0.392+/- 0.871 y:  -1.352+/- 0.971 z: 200.567+/- 0.410 px:   0.442+/- 0.020 py:  -0.009+/- 0.007 pz:  -0.943+/- 0.042 p:   1.042+/-  0.046       pi+ Q: 1  chi2/NDF :   31.89/53
+After  dcaParticle =    p(   1,   0,   0) x:  -0.392+/- 0.871 y:  -1.352+/- 0.971 z: 200.622+/- 0.410 px:   0.442+/- 0.020 py:  -0.009+/- 0.007 pz:  -0.943+/- 0.042 p:   1.042+/-  0.046       pi+ Q: 1  chi2/NDF :   31.89/53
+
+StiMassFitMaker:INFO  -  Fit pT  0.501+-  3.6, sy 0.428, x =    0.00 z =  198.81
+Dca: imp   -2.26 +/-   0.43, Z: 198.81 +/-   1.03, psi:  -0.00 +/-   0.04, pT/q:   0.50 +/-   3.6%, TanL:  -2.117 +/-   0.089
+pdg = 1000020040        pInTpc = 1.08
+   1  L  302.545 global   101P   X   NP 67 IdT:    1 Q:100 Dca: imp   -2.19 +/-   0.37, Z: 198.05 +/-   0.90, psi:  -0.01 +/-   0.02, pT/q:   0.46 +/-   2.0%, TanL:  -2.116 +/-   0.051 NF 49 chi2    0.939 gId  8 NdEdx 48  35.19 keV +/-   5.2 %
+p(   1,   0,   0) x:  -0.013+/- 0.046 y:  -2.188+/- 0.372 z: 198.048+/- 0.900 px:   0.461+/- 0.009 py:  -0.003+/- 0.010 pz:  -0.975+/- 0.006 p:   1.078+/-  0.005       pi+ Q: 1  chi2/NDF :   -1.00/ 1
+   1 massFit  p(   1,   0,   0) x:  -0.013+/- 0.046 y:  -2.188+/- 0.372 z: 198.048+/- 0.900 px:   0.461+/- 0.009 py:  -0.003+/- 0.010 pz:  -0.975+/- 0.006 p:   1.078+/-  0.005       pi+ Q: 1  chi2/NDF :   87.37/93    p/q in TPC    1.072
+   1 massFit  p(   1,   0,   0) x:  -0.002+/- 0.086 y:  -2.264+/- 0.428 z: 198.808+/- 1.028 px:   1.002+/- 0.036 py:  -0.001+/- 0.038 pz:  -2.122+/- 0.017 p:   2.347+/-  0.010     Alpha Q: 2  chi2/NDF :   88.07/93    p/q in TPC    1.075
+root.exe [2]  1.042/0.943
+(const double)1.10498409331919412e+00
+root.exe [3] 1.078/0.975
+(const double)1.10564102564102584e+00
+root.exe [5] 2.347/2.122
+(const double)1.10603204524033938e+00
+
+Check effect of beam spot
+Create StarMCSimplePrimaryGenerator(20,6,1,1,-2,0,0,6.28319,200,200,G)
+StVMCMaker:INFO  - Generate 20 primary tracks with option :G of type    13 in 1 <  pT < 1 with G
+StVMCMaker:INFO  - -2 < eta < 0
+StVMCMaker:INFO  - 0 < phi < 6.28319
+StVMCMaker:INFO  - 200 < zVer< 200
+StVMCMaker:INFO  - Use origin: -0.266   -2.304  200
+StarStack Info          Total number of particles:   20 Number of primary particles: 20 Stack size: 0
+   0:Done:0;Dau:1;Tra:1;TParticle: mu-            p: 0.693090 0.720851 -3.626000 Vertex: -2.647306e-01 -2.304274e+00 2.000018e+02    -1    -1
+   1:Done:0;Dau:1;Tra:1;TParticle: mu-            p: 0.604152 0.796869 -0.001919 Vertex: -2.647306e-01 -2.304274e+00 2.000018e+02    -1    -1
+   2:Done:0;Dau:1;Tra:1;TParticle: mu-            p: -0.796203 0.605029 -2.990137 Vertex: -2.647306e-01 -2.304274e+00 2.000018e+02    -1    -1
+   3:Done:0;Dau:1;Tra:1;TParticle: mu-            p: -0.564994 0.825095 -1.553686 Vertex: -2.647306e-01 -2.304274e+00 2.000018e+02    -1    -1
+   4:Done:0;Dau:1;Tra:1;TParticle: mu-            p: 0.919095 -0.394037 -1.521199 Vertex: -2.647306e-01 -2.304274e+00 2.000018e+02    -1    -1
+   5:Done:0;Dau:1;Tra:1;TParticle: mu-            p: -0.873857 0.486182 -0.312241 Vertex: -2.647306e-01 -2.304274e+00 2.000018e+02    -1    -1
+   6:Done:0;Dau:1;Tra:1;TParticle: mu-            p: -0.988128 -0.153630 -0.671980 Vertex: -2.647306e-01 -2.304274e+00 2.000018e+02    -1    -1
+....
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   2  Mean         2.00371e+02   4.93890e-02   3.35661e-06   2.44873e-04   All
+   2  Mean         2.00239e+02   6.94402e-02  -5.20621e-06  -4.45176e-04   West
+   2  Mean         2.00529e+02   6.95535e-02  -1.12954e-06  -5.13964e-04   East
+QA :INFO  - #V[  0] :0/1/3/7/0/9/3  -0.279+/-0.057,  -2.320+/-0.052, 199.914+/-0.041, Prob/Chi2: 0.000/  27.07 Rank:  10055.0 U/T/F/G:   14,  17,  16,  15 IdT:     1 Q:  100
+with beamSpot X&Y as parameter of vertex
+QA :INFO  - #V[  0] :0/1/3/7/0/9/3  -0.279+/-0.057,  -2.320+/-0.052, 199.914+/-0.041, Prob/Chi2: 0.000/  27.07 Rank:  10055.0 U/T/F/G:   14,  17,  16,  15 IdT:     1 Q:  100
+
+
+   0:Done:0;Dau:1;Tra:1;TParticle: mu-            p: 0.930833 0.365446 -0.851486 Vertex: -2.667703e-01 -2.303459e+00 1.999987e+02    -1    -1
+(gdb) p vtx
+$1 = (const StThreeVectorD &) @0x7ffffffe74f0: {_vptr.StThreeVector = 0x7fffef443028 <vtable for StThreeVector<double>+16>, mX1 = -0.32300001382827759, mX2 = -2.2139999866485596, mX3 = 200.14408874511719}
+QA :INFO  - #V[  0] :0/1/6/*/0/9/1  -0.286+/-0.051,  -2.258+/-0.058, 200.217+/-0.059, Prob/Chi2: 0.000/  64.54 Rank:  10071.0 U/T/F/G:   17,  21,  19,  18 IdT:     1 Q:  100
+root.exe [5] MuDst->Draw("StMuMcVertex.mXyzV.mX3[0]-PrimaryVertices.mPosition.mX3[0]>>Z","","colz")
+[cvmfswrite07] ~/TPC/reco/TFG26m/2025/RF/PHQMD.3p85GeV_fixedTarget_2025 $ root.exe lMuDst.C 'Chain.C+("*.MuDst.root")'
+root.exe [2] tChain->Draw("StMuMcVertex.mXyzV.mX3[0]-PrimaryVertices.mPosition.mX3[0]>>Z")
+root.exe [3] tChain->Draw("StMuMcVertex.mXyzV.mX3[0]-PrimaryVertices.mPosition.mX3[0]>>Z(100,-1,1)")
+root.exe [4] Z->Fit("gaus","er","",-0.2,0.4)
+ FCN=72.0454 FROM MINOS     STATUS=SUCCESSFUL     40 CALLS         188 TOTAL
+                     EDM=5.76836e-10    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     5.07915e+02   6.75013e+00  -1.15267e-01  -1.07122e-05
+   2  Mean         9.13513e-02   2.89926e-03  -6.95944e-06  -1.43645e-01  0.091 +/- 0.003
+   3  Sigma        2.16894e-01   4.19024e-03   4.19024e-03  -1.12329e-01
+
+ tChain->Draw("StMuMcVertex.mXyzV.mX1[0]-PrimaryVertices.mPosition.mX1[0]>>X(100,-1,1)")
+root.exe [6] X->Fit("gaus","er","",-0.2,0.2)
+ FCN=116.532 FROM MINOS     STATUS=SUCCESSFUL     40 CALLS         176 TOTAL
+                     EDM=3.94026e-09    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     1.20580e+03   1.34104e+01  -1.07159e-01  -7.65443e-06
+   2  Mean        -1.59853e-02   1.10941e-03  -2.26278e-06  -2.06376e-01 -0.016 +/- 0.001
+   3  Sigma        1.12743e-01   1.29301e-03   1.29301e-03  -1.05345e-01
+ tChain->Draw("StMuMcVertex.mXyzV.mX2[0]-PrimaryVertices.mPosition.mX2[0]>>Y(100,-1,1)")
+root.exe [8] Y->Fit("gaus","er","",-0.2,0.2)
+ FCN=135.736 FROM MINOS     STATUS=SUCCESSFUL     40 CALLS         194 TOTAL
+                     EDM=6.69684e-09    STRATEGY= 1      ERROR MATRIX ACCURATE 
+  EXT PARAMETER                                   STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  Constant     1.16980e+03   1.31621e+01  -1.04404e-01  -2.03480e-06
+   2  Mean        -4.53258e-02   1.26942e-03  -6.27433e-06  -1.53841e-02 -0.045 +/- 0.001
+   3  Sigma        1.11506e-01   1.35235e-03   1.35235e-03  -2.69813e-03
+================================================================================
+11/24/2026
+hint: You have divergent branches and need to specify how to reconcile them.
+hint: You can do so by running one of the following commands sometime before
+hint: your next pull:
+hint:
+hint:   git config pull.rebase false  # merge
+hint:   git config pull.rebase true   # rebase
+hint:   git config pull.ff only       # fast-forward only
+hint:
+hint: You can replace "git config" with "git config --global" to set a default
+hint: preference for all repositories. You can also pass --rebase, --no-rebase,
+hint: or --ff-only on the command line to override the configured default per
+hint: invocation.
+
+[starsub07] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG/StarDb/Calibrations/rhic $ grep row.Z *fixed*.txt | awk -F\: '{print $2"\t"$1}'
+  row.Z =    200.085; row.sigma_Z =      0.142; beamSpot.3p85GeV_fixedTarget_2019b.txt
+  row.Z =    200.085; row.sigma_Z =      0.142; beamSpot.3p85GeV_fixedTarget_2019.txt
+  row.Z =    200.033; row.sigma_Z =      0.278; beamSpot.3p85GeV_fixedTarget_2021a_P23id_calib.dEdx.txt
+  row.Z =    200.033; row.sigma_Z =      0.278; beamSpot.3p85GeV_fixedTarget_2021b_P23id_calib.dEdx.txt
+  row.Z =    199.810; row.sigma_Z =      0.141; beamSpot.3p85GeV_fixedTarget_P24ia_dEdxH3.txt
+  row.Z =    200.085; row.sigma_Z =      0.142; beamSpot.3p85GeV_fixedTarget_TFG24c.dEdxH.txt
+  row.Z =    200.533; row.sigma_Z =      0.278; beamSpot.3p85GeV_fixedTarget.xrootd3.txt
+
+  row.Z =    200.476; row.sigma_Z =      0.293; beamSpot.44p5GeV_fixedTarget_2021_P23id_calib.dEdxB.txt
+  row.Z =    200.150; row.sigma_Z =      0.161; beamSpot.4p59GeV_fixedTarget_2019.txt
+  row.Z =    200.152; row.sigma_Z =      0.162; beamSpot.4p59GeV_fixedTarget_TFG24c.dEdxH2.txt
+  row.Z =    200.150; row.sigma_Z =      0.161; beamSpot.4p59GeV_fixedTarget_TFG24d.dEdxD.txt
+  row.Z =    200.108; row.sigma_Z =      0.171; beamSpot.4p59GeV_fixedTarget_TFG24e.dEdx.D.txt
+  row.Z =    200.209; row.sigma_Z =      0.147; beamSpot.5p75GeV_fixedTarget_2020b.txt
+  row.Z =    200.209; row.sigma_Z =      0.147; beamSpot.5p75GeV_fixedTarget_2020.txt
+  row.Z =    200.209; row.sigma_Z =      0.147; beamSpot.5p75GeV_fixedTarget_TFG24c.dEdxH2.txt
+  row.Z =    200.136; row.sigma_Z =      0.175; beamSpot.7.3GeV_fixedTarget_2019b.txt
+  row.Z =    200.136; row.sigma_Z =      0.175; beamSpot.7.3GeV_fixedTarget_2019.txt
+  row.Z =    200.136; row.sigma_Z =      0.175; beamSpot.7.3GeV_fixedTarget_TFG24c.dEdxH2.txt
+  row.Z =    200.260; row.sigma_Z =      0.174; beamSpot.7p3GeV_fixedTarget_2020.txt
+  row.Z =    200.260; row.sigma_Z =      0.174; beamSpot.7p3GeV_fixedTarget_TFG24c.dEdx3.txt
+  row.Z =    200.525; row.sigma_Z =      0.170; beamSpot.8p65GeV_fixedTarget_2026.TFG26d.dEdxC.txt
+  row.Z =    200.341; row.sigma_Z =      0.138; beamSpot.8p65GeV_fixedTarget_2026.TFG26d.txt
+  row.Z =    200.608; row.sigma_Z =      0.196; beamSpot.9p8GeV_fixedTarget_2026.TFG26d.dEdxC.txt
+  row.Z =    200.463; row.sigma_Z =      0.183; beamSpot.9p8GeV_fixedTarget_2026.TFG26d.txt
+  row.Z =    200.033; row.sigma_Z =      0.278; beamSpot.9p8GeV_fixedTarget_P24ia_dEdx.txt
+  row.Z =    200.555; row.sigma_Z =      0.176; beamSpot.13p5GeV_fixedTarget_2026.TFG26d.dEdxC.txt
+  row.Z =    200.352; row.sigma_Z =      0.123; beamSpot.13p5GeV_fixedTarget_2026.TFG26d.txt
+  row.Z =    199.448; row.sigma_Z =      0.269; beamSpot.13p5GeV_fixedTarget_2026.TFG26h.dEdxA.txt
+  row.Z =    199.457; row.sigma_Z =      0.284; beamSpot.13p5GeV_fixedTarget_2026.TFG26i.dEdx.txt
+  row.Z =    200.128; row.sigma_Z =      0.381; beamSpot.13p5GeV_fixedTarget_P24ia_dEdx.B.txt
+  row.Z =    200.126; row.sigma_Z =      0.264; beamSpot.19p5GeV_fixedTarget.dEdxW.txt
+  row.Z =    200.490; row.sigma_Z =      0.296; beamSpot.26p5GeV_fixedTarget_2021_P23id_calib.dEdx.txt
+  row.Z =    200.033; row.sigma_Z =      0.278; beamSpot.31GeV_fixedTarget_2019_P24ia_dEdx.B.txt
+  row.Z =    200.143; row.sigma_Z =      0.422; beamSpot.31p2GeV_fixedTarget_P24ia_dEdx.txt
+  row.Z =    200.506; row.sigma_Z =      0.297; beamSpot.70GeV_fixedTarget_2021_P23id_calib.dEdx.txt
+  row.Z =    200.516; row.sigma_Z =      0.297; beamSpot.100GeV_fixedTarget_2021_P23id_calib.dEdx.txt
+================================================================================
+11/25/2026
+FitGP:
+  EXT PARAMETER                APPROXIMATE        STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  log(Const)   1.75395e+01   3.49434e-04   8.36351e-06   6.28440e+00
+   2  Mean        -6.67245e-01   6.35692e-05   3.51261e-07   1.25870e+00
+   3  sigma        3.14425e-01   8.01447e-05   2.76685e-07   8.25525e+00
+   4  a[0]         4.36142e+07   9.20405e+03   2.07969e+01   3.18648e-07
+   5  a[1]        -4.19899e+07   1.80643e+04   2.00224e+01  -1.61546e-07
+   6  a[2]        -4.59112e+07   1.72293e+04   2.18922e+01  -5.24331e-08
+   7  a[3]         4.28800e+07   1.48826e+04   2.04468e+01  -8.71247e-07
+   8  a[4]         4.36696e+07   1.20667e+04   2.08233e+01  -7.19005e-07
+   9  a[5]         9.26432e+06   9.09850e+03   4.60182e+00  -5.13269e-07
+ FCN=6.24682e+07 FROM HESSE     STATUS=NOT POSDEF     79 CALLS        1369 TOTAL
+                     EDM=6.06579e-07    STRATEGY= 1      ERR MATRIX NOT POS-DEF
+  EXT PARAMETER                APPROXIMATE        STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  log(Const)   1.81079e+01   3.53988e-05   1.00540e-04  -1.48323e+01
+   2  Mean        -4.36164e-01   1.65126e-05   1.96340e-04   6.51557e+00
+   3  sigma        5.34814e-01   1.70145e-05   1.65883e-04  -9.40006e+00
+   4  a[0]         1.12883e+07   4.61167e+01   2.00473e+01   5.17616e-06
+   5  a[1]        -5.23221e+06   1.20807e+01   4.21115e+00   2.35321e-05
+   6  a[2]        -7.42712e+05   2.66745e+00   8.80157e-01   1.07166e-04
+   7  a[3]         7.80525e+05   5.52089e-01   3.72184e-01   4.96420e-04
+   8  a[4]        -1.45291e+05   1.08568e-01   6.92802e-02   2.30937e-03
+   9  a[5]         8.53576e+03   1.99690e-02   7.88217e-03   1.06867e-02
+f1_1
+ FCN=32775.7 FROM HESSE     STATUS=NOT POSDEF     79 CALLS        1041 TOTAL
+                     EDM=7.68091e-09    STRATEGY= 1      ERR MATRIX NOT POS-DEF
+  EXT PARAMETER                APPROXIMATE        STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  log(Const)   1.07536e+01   1.10132e-03   7.46059e-05  -7.60490e-02
+   2  Mean        -6.26409e-01   7.46341e-04   1.84270e-04  -5.01270e-02
+   3  sigma        7.37711e-01   7.42509e-04   3.64247e-04  -1.38367e-02
+   4  a[0]         3.45652e+03   3.59792e+00   3.97943e-02  -9.55824e-05
+   5  a[1]        -4.89589e+01   1.12013e+00   9.02094e-03  -4.26180e-04
+   6  a[2]        -7.83090e+02   2.63113e-01   2.01315e-03  -1.92222e-03
+   7  a[3]         6.80231e+01   5.80119e-02   4.44754e-04  -8.76829e-03
+   8  a[4]         4.62516e+01   1.20857e-02   9.75563e-05  -3.95474e-02
+   9  a[5]        -6.78409e+00   2.28537e-03   2.12835e-05  -1.78628e-01
+FitGP:
+f1_1
+BFC:INFO  - Fit : Abnormal termination of minimization.
+ FCN=31.379 FROM MIGRAD    STATUS=CALL LIMIT   2310 CALLS        2311 TOTAL
+                     EDM=0.195096    STRATEGY= 1      ERR MATRIX NOT POS-DEF
+  EXT PARAMETER                APPROXIMATE        STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  log(Const)   1.04900e+01   6.79911e-02  -1.76254e-02   2.27987e+02
+   2  Mean        -9.38153e-01   2.46466e-03   2.44064e-04  -1.06877e+02
+   3  sigma        3.75117e-01   7.33643e-03  -4.17489e-03   3.03693e+02
+   4  a[0]         3.03150e+04   3.43080e+02   7.35234e+01   1.26967e-02
+   5  a[1]        -2.18922e+04   1.78919e+03  -4.71101e+00  -1.32145e-02
+   6  a[2]        -2.08851e+04   9.38802e+03   2.71911e+03   1.61552e-02
+   7  a[3]         6.50343e+04   1.12749e+04   3.14037e+03  -1.96353e-02
+   8  a[4]         6.25440e+04   3.97589e+03   1.07667e+03   2.24600e-02
+   9  a[5]         1.47156e+04   3.79120e+02   9.41344e+01  -2.25949e-02
+1/1 1.000000/1.000000 mean -0.399295 rms = 0.762555 entries = 1791117.000000 mu = -0.938153 sigma = 0.375117 chisq = 31.378996 prob = 0.347780
+new FITGT
+ FCN=58.7627 FROM MIGRAD    STATUS=CALL LIMIT   2323 CALLS        2324 TOTAL
+                     EDM=0.0530995    STRATEGY= 1  ERROR MATRIX UNCERTAINTY  34.2 per cent
+  EXT PARAMETER                APPROXIMATE        STEP         FIRST   
+  NO.   NAME      VALUE            ERROR          SIZE      DERIVATIVE 
+   1  log(Const)   1.10329e+01   6.40186e-02   3.08216e-03   2.79883e+02
+   2  Mean        -9.19332e-01   2.95346e-03  -3.36325e-04  -2.03865e+01
+   3  sigma        5.12700e-01   6.58628e-03   9.40190e-04   2.32297e+01
+   4  a[0]         1.96280e+04   1.19342e+03  -5.79726e+01   3.87382e-03
+   5  a[1]         1.41630e+04   3.24968e+03   1.55200e+02  -5.27079e-03
+   6  a[2]        -4.02167e+04   2.34895e+03  -9.71714e+01   4.93384e-03
+   7  a[3]        -2.07999e+04   2.33632e+03  -1.02395e+02  -4.94732e-03
+   8  a[4]         7.07340e+03   9.76020e+02   4.43612e+01   4.31508e-03
+   9  a[5]         3.34196e+03   5.85243e+02   2.56632e+01  -2.83067e-03
+================================================================================
+11/26/2026
+[starsub07] ~/work/Histograms/RunXXI/RunXXI314 $ root.exe NPoints*.root Res.C
+#sigma(@41 npts) =  6.43% for 70- 7p7GeV_2021
+#sigma(@41 npts) =  6.59% for 70+ 7p7GeV_2021
+#sigma(@41 npts) =  6.42% for 70U- 7p7GeV_2021
+#sigma(@41 npts) =  6.56% for 70U+ 7p7GeV_2021
+#sigma(@61 npts) =  6.14% for E- 7p7GeV_2021
+#sigma(@61 npts) =  6.08% for E+ 7p7GeV_2021
+#sigma(@61 npts) =  6.17% for EU- 7p7GeV_2021
+#sigma(@61 npts) =  6.16% for EU+ 7p7GeV_2021
+
+#sigma(@61 npts) =  6.21% for F- 7p7GeV_2021
+#sigma(@61 npts) =  6.37% for F+ 7p7GeV_2021
+
+#sigma(@61 npts) =  6.22% for FU- 7p7GeV_2021
+#sigma(@61 npts) =  6.32% for FU+ 7p7GeV_2021
+
+#sigma(@61 npts) =  5.31% for N- 7p7GeV_2021
+#sigma(@61 npts) =  5.32% for N+ 7p7GeV_2021
+
+#sigma(@61 npts) =  5.31% for NU- 7p7GeV_2021
+#sigma(@61 npts) =  5.42% for NU+ 7p7GeV_2021
+
+#mu = -0.68% for 70- 7p7GeV_2021
+#mu = -1.42% for 70+ 7p7GeV_2021
+#mu =  1.95% for 70U- 7p7GeV_2021
+#mu =  2.22% for 70U+ 7p7GeV_2021
+#mu = -1.64% for E- 7p7GeV_2021
+#mu = -2.03% for E+ 7p7GeV_2021
+#mu = -9.93% for EU- 7p7GeV_2021
+#mu = -10.55% for EU+ 7p7GeV_2021
+
+#mu = -0.68% for F- 7p7GeV_2021
+#mu = -1.37% for F+ 7p7GeV_2021
+
+#mu =  0.63% for FU- 7p7GeV_2021
+#mu =  0.66% for FU+ 7p7GeV_2021
+
+#mu = -1.38% for N- 7p7GeV_2021
+#mu = -1.77% for N+ 7p7GeV_2021
+
+#mu = -8.59% for NU- 7p7GeV_2021
+#mu = -9.15% for NU+ 7p7GeV_2021
+[starsub07] ~/work/Histograms/RunXXI/RunXXI314 $ root.exe SecRow3N*.root FitPDraw.C+
+  0 : min/max =   -6.34/   0.00 rms    2.43 (%) mean   -3.29 (%) SecRow3NCGG7p7GeV_2021.root
+  1 : min/max =   -7.93/   0.00 rms    2.47 (%) mean   -4.99 (%) SecRow3NCGT7p7GeV_2021.root
+
+  2 : min/max =  -40.84/   0.00 rms    6.68 (%) mean  -29.86 (%) SecRow3NGG7p7GeV_2021.root
+  3 : min/max =  -43.03/   0.00 rms    7.31 (%) mean  -31.62 (%) SecRow3NGT7p7GeV_2021.root
+
+
+[starsub07] ~/work/Histograms/RunXXV/RunXXV10 $ root.exe SecRo*.root FitPDraw.C+
+  0 : min/max =    0.00/  22.98 rms    4.96 (%) mean    5.65 (%) SecRow3NCGGAuAu_2025_HiLumi.root
+  1 : min/max =   -8.15/   2.91 rms    5.58 (%) mean   -2.40 (%) SecRow3NCGGAuAu_2025_LowLumi.root
+  2 : min/max =   -0.02/  16.38 rms    3.83 (%) mean    3.87 (%) SecRow3NCGGAuAu_2025.root
+
+  3 : min/max =   -3.24/   6.96 rms    2.49 (%) mean   -0.31 (%) SecRow3NCGTAuAu_2025_HiLumi.root
+  4 : min/max =   -8.85/   0.00 rms    4.68 (%) mean   -5.98 (%) SecRow3NCGTAuAu_2025_LowLumi.root
+  5 : min/max =   -3.67/   0.40 rms    1.73 (%) mean   -1.35 (%) SecRow3NCGTAuAu_2025.root
+
+  6 : min/max = -122.41/   0.00 rms   31.91 (%) mean  -82.10 (%) SecRow3NGGAuAu_2025_HiLumi.root
+  7 : min/max = -127.56/   0.00 rms   27.83 (%) mean  -90.15 (%) SecRow3NGGAuAu_2025_LowLumi.root
+  8 : min/max = -123.06/   0.00 rms   30.58 (%) mean  -83.89 (%) SecRow3NGGAuAu_2025.root
+  9 : min/max = -125.50/   0.00 rms   29.98 (%) mean  -86.79 (%) SecRow3NGTAuAu_2025_HiLumi.root
+ 10 : min/max = -129.58/   0.00 rms   27.71 (%) mean  -91.81 (%) SecRow3NGTAuAu_2025_LowLumi.root
+ 11 : min/max = -126.33/   0.00 rms   29.41 (%) mean  -87.75 (%) SecRow3NGTAuAu_2025.root
+
+[starsub07] ~/work/Histograms/RunXXV/RunXXV10 $ root.exe SecRow3NCGT*.root FitPDraw.C+
+  0 : min/max =   -3.24/   6.96 rms    2.49 (%) mean   -0.31 (%) SecRow3NCGTAuAu_2025_HiLumi.root
+  1 : min/max =   -8.85/   0.00 rms    4.68 (%) mean   -5.98 (%) SecRow3NCGTAuAu_2025_LowLumi.root
+  2 : min/max =   -3.67/   0.40 rms    1.73 (%) mean   -1.35 (%) SecRow3NCGTAuAu_2025.root
+
+[starsub07] ~/work/Histograms/RunXXV/RunXXV10 $ root.exe Qcm*NCGT*.root FitPDraw.C+
+  0 : min/max =  -14.49/  43.81 rms   10.89 (%) mean    3.30 (%) QcmNCGTAuAu_2025_HiLumi.root
+  1 : min/max =   -7.08/  25.66 rms   12.83 (%) mean   -0.74 (%) QcmNCGTAuAu_2025_LowLumi.root
+  2 : min/max =  -23.50/  36.99 rms   10.73 (%) mean    2.39 (%) QcmNCGTAuAu_2025.root
+[starsub07] ~/work/Histograms/RunXXV/RunXXV10 $ root.exe Qcm*GT*.root FitPDraw.C+
+  0 : min/max =  -14.49/  43.81 rms   10.89 (%) mean    3.30 (%) QcmNCGTAuAu_2025_HiLumi.root
+  1 : min/max =   -7.08/  25.66 rms   12.83 (%) mean   -0.74 (%) QcmNCGTAuAu_2025_LowLumi.root
+  2 : min/max =  -23.50/  36.99 rms   10.73 (%) mean    2.39 (%) QcmNCGTAuAu_2025.root
+  3 : min/max =  -25.83/  39.33 rms   12.41 (%) mean  -14.68 (%) QcmNGTAuAu_2025_HiLumi.root
+  4 : min/max =  -34.02/  22.31 rms   18.01 (%) mean  -17.34 (%) QcmNGTAuAu_2025_LowLumi.root
+  5 : min/max =  -25.04/  32.27 rms   13.19 (%) mean  -14.23 (%) QcmNGTAuAu_2025.root
+  6 : min/max =  -15.06/  47.03 rms   12.54 (%) mean    3.94 (%) QcmPCGTAuAu_2025_HiLumi.root
+  7 : min/max =   -7.29/  21.73 rms   14.07 (%) mean   -0.47 (%) QcmPCGTAuAu_2025_LowLumi.root
+  8 : min/max =  -12.68/  40.69 rms   12.11 (%) mean    2.83 (%) QcmPCGTAuAu_2025.root
+  9 : min/max =  -24.23/  42.57 rms   13.64 (%) mean  -14.10 (%) QcmPGTAuAu_2025_HiLumi.root
+ 10 : min/max =  -34.72/  20.11 rms   18.87 (%) mean  -17.05 (%) QcmPGTAuAu_2025_LowLumi.root
+ 11 : min/max =  -25.14/  37.22 rms   14.15 (%) mean  -13.79 (%) QcmPGTAuAu_2025.root
+[starsub07] ~/work/Histograms/RunXXV/RunXXV10 $ root.exe NPoints*.root Res.C
+#sigma(@41 npts) =  6.86% for 70- AuAu_2025_HiLumi
+#sigma(@41 npts) = 11.66% for 70- AuAu_2025_LowLumi
+#sigma(@41 npts) = 12.05% for 70- AuAu_2025
+#sigma(@41 npts) = 10.06% for 70+ AuAu_2025_HiLumi
+#sigma(@41 npts) = 11.91% for 70+ AuAu_2025_LowLumi
+#sigma(@41 npts) = 11.62% for 70+ AuAu_2025
+#sigma(@41 npts) = 10.46% for 70U- AuAu_2025_HiLumi
+#sigma(@41 npts) = 11.69% for 70U- AuAu_2025_LowLumi
+#sigma(@41 npts) = 12.18% for 70U- AuAu_2025
+#sigma(@41 npts) =  9.73% for 70U+ AuAu_2025_HiLumi
+#sigma(@41 npts) = 11.48% for 70U+ AuAu_2025_LowLumi
+#sigma(@41 npts) = 11.84% for 70U+ AuAu_2025
+
+#sigma(@61 npts) =  9.66% for E- AuAu_2025_HiLumi
+#sigma(@61 npts) = 11.50% for E- AuAu_2025_LowLumi
+#sigma(@61 npts) = 11.19% for E- AuAu_2025
+#sigma(@61 npts) =  8.94% for E+ AuAu_2025_HiLumi
+#sigma(@61 npts) = 11.54% for E+ AuAu_2025_LowLumi
+#sigma(@61 npts) = 10.87% for E+ AuAu_2025
+#sigma(@61 npts) =  9.52% for EU- AuAu_2025_HiLumi
+#sigma(@61 npts) = 11.74% for EU- AuAu_2025_LowLumi
+#sigma(@61 npts) = 11.51% for EU- AuAu_2025
+#sigma(@61 npts) =  8.86% for EU+ AuAu_2025_HiLumi
+#sigma(@61 npts) = 11.87% for EU+ AuAu_2025_LowLumi
+#sigma(@61 npts) = 10.95% for EU+ AuAu_2025
+
+#sigma(@61 npts) = 11.69% for F- AuAu_2025_HiLumi
+#sigma(@61 npts) = 11.53% for F- AuAu_2025_LowLumi
+#sigma(@61 npts) = 12.26% for F- AuAu_2025
+#sigma(@61 npts) = 10.26% for F+ AuAu_2025_HiLumi
+#sigma(@61 npts) = 11.43% for F+ AuAu_2025_LowLumi
+#sigma(@61 npts) = 11.96% for F+ AuAu_2025
+
+#sigma(@61 npts) = 10.53% for FU- AuAu_2025_HiLumi
+#sigma(@61 npts) = 11.35% for FU- AuAu_2025_LowLumi
+#sigma(@61 npts) = 12.41% for FU- AuAu_2025
+#sigma(@61 npts) =  9.98% for FU+ AuAu_2025_HiLumi
+#sigma(@61 npts) = 10.87% for FU+ AuAu_2025_LowLumi
+#sigma(@61 npts) = 12.18% for FU+ AuAu_2025
+
+#sigma(@61 npts) = 10.81% for N- AuAu_2025_HiLumi
+#sigma(@61 npts) = 10.01% for N- AuAu_2025_LowLumi
+#sigma(@61 npts) =  9.76% for N- AuAu_2025
+#sigma(@61 npts) =  8.31% for N+ AuAu_2025_HiLumi
+#sigma(@61 npts) =  9.58% for N+ AuAu_2025_LowLumi
+#sigma(@61 npts) =  9.70% for N+ AuAu_2025
+
+#sigma(@61 npts) =  8.74% for NU- AuAu_2025_HiLumi
+#sigma(@61 npts) =  9.92% for NU- AuAu_2025_LowLumi
+#sigma(@61 npts) =  9.77% for NU- AuAu_2025
+#sigma(@61 npts) =  8.12% for NU+ AuAu_2025_HiLumi
+#sigma(@61 npts) =  9.86% for NU+ AuAu_2025_LowLumi
+#sigma(@61 npts) =  9.77% for NU+ AuAu_2025
+
+
+[starsub07] ~/work/Histograms/RunXXV/RunXXV10 $ root.exe Av*GT*.root FitPDraw.C+
+  0 : min/max =  -20.71/  28.33 rms   13.08 (%) mean   -7.71 (%) AvCurrentNCGTAuAu_2025_HiLumi.root
+  1 : min/max =  -19.28/  29.53 rms   12.31 (%) mean   -5.84 (%) AvCurrentNCGTAuAu_2025_LowLumi.root
+  2 : min/max =  -20.74/  28.33 rms   12.62 (%) mean   -8.58 (%) AvCurrentNCGTAuAu_2025.root
+
+  3 : min/max =  -12.03/  49.52 rms    9.76 (%) mean   -7.77 (%) AvCurrentNGTAuAu_2025_HiLumi.root
+  4 : min/max =  -15.11/  35.82 rms    9.74 (%) mean   -7.88 (%) AvCurrentNGTAuAu_2025_LowLumi.root
+  5 : min/max =  -13.52/  49.45 rms    9.22 (%) mean   -8.49 (%) AvCurrentNGTAuAu_2025.root
+  6 : min/max =  -20.86/  27.03 rms   13.24 (%) mean   -8.04 (%) AvCurrentPCGTAuAu_2025_HiLumi.root
+  7 : min/max =  -19.16/  20.09 rms   12.36 (%) mean   -5.77 (%) AvCurrentPCGTAuAu_2025_LowLumi.root
+  8 : min/max =  -20.95/  27.03 rms   12.69 (%) mean   -8.89 (%) AvCurrentPCGTAuAu_2025.root
+  9 : min/max =  -12.09/  30.45 rms    9.51 (%) mean   -8.12 (%) AvCurrentPGTAuAu_2025_HiLumi.root
+ 10 : min/max =  -15.05/  25.64 rms    9.85 (%) mean   -7.86 (%) AvCurrentPGTAuAu_2025_LowLumi.root
+ 11 : min/max =  -13.44/  30.45 rms    8.93 (%) mean   -8.83 (%) AvCurrentPGTAuAu_2025.root
+
+================================================================================
+
+[cvmfswrite06] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG $ dir StarDb/Calibrations/tpc/tpcElectronics.*
+-rw-r--r--+ 1 fisyak rhstar 773 Aug 30  2025 StarDb/Calibrations/tpc/tpcElectronics.C
+-rw-r--r--+ 1 fisyak rhstar 773 Aug 30  2025 StarDb/Calibrations/tpc/tpcElectronics.y2001.C
+-rw-r--r--+ 1 fisyak rhstar 773 Aug 30  2025 StarDb/Calibrations/tpc/tpcElectronics.y2003.C
+-rw-r--r--+ 1 fisyak rhstar 773 Aug 30  2025 StarDb/Calibrations/tpc/tpcElectronics.y2004.C
+-rw-r--r--+ 1 fisyak rhstar 773 Aug 30  2025 StarDb/Calibrations/tpc/tpcElectronics.y2005.C
+-rw-r--r--+ 1 fisyak rhstar 797 Aug 30  2025 StarDb/Calibrations/tpc/tpcElectronics.y2006.C
+-rw-r--r--+ 1 fisyak rhstar 797 Aug 30  2025 StarDb/Calibrations/tpc/tpcElectronics.y2007.C
+-rw-r--r--+ 1 fisyak rhstar 797 Aug 30  2025 StarDb/Calibrations/tpc/tpcElectronics.y2008.C
+-rw-r--r--+ 1 fisyak rhstar 797 Aug 30  2025 StarDb/Calibrations/tpc/tpcElectronics.y2019.C
+ root.exe lDb.C 'CheckDb.C("StarDb/Calibrations/tpc/tpcElectronics",20010501,     0)'
+Db table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/db/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1   Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.4344 : MHz, not used,  overwritten by starClockOnl
+double  tZero            -1.0599 : us (microseconds)  
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+MySQL table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/dbMySQL/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1      Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.3826 : MHz, not used,  overwritten by starClockOnl
+double  tZero                  0 : us (microseconds)                            <<<<<<<<<<<<<<<
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+[cvmfswrite07] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG $ root.exe lDb.C 'CheckDb.C("StarDb/Calibrations/tpc/tpcElectronics",20021215,     1'
+Validity:20021105/1 -----   20031228/0
+Get from dbMySQL NRows = 1
+Content is different
+Db table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/db/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1   Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.4344 : MHz, not used,  overwritten by starClockOnl
+double  tZero            -1.0599 : us (microseconds)  
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+MySQL table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/dbMySQL/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1      Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.3826 : MHz, not used,  overwritten by starClockOnl
+double  tZero                  0 : us (microseconds)                              <<<<<<<<<<<<<<<
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+[cvmfswrite07] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG $ root.exe lDb.C 'CheckDb.C("StarDb/Calibrations/tpc/tpcElectronics",20031216,     0)'
+Content is different
+Db table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/db/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1   Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.4344 : MHz, not used,  overwritten by starClockOnl
+double  tZero            -1.0599 : us (microseconds)  
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+MySQL table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/dbMySQL/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1      Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.3826 : MHz, not used,  overwritten by starClockOnl
+double  tZero                  0 : us (microseconds)                              <<<<<<<<<<<<<<< 
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+
+[cvmfswrite07] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG $ root.exe lDb.C 'CheckDb.C("StarDb/Calibrations/tpc/tpcElectronics",20041201,     6)'
+Validity:20041024/0 -----   20050105/54707
+Get from dbMySQL NRows = 1
+Table are the same
+[cvmfswrite07] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG $ root.exe lDb.C 'CheckDb.C("StarDb/Calibrations/tpc/tpcElectronics",20051201,     5)'
+Db table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/db/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1   Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.4344 : MHz, not used,  overwritten by starClockOnl
+double  tZero                  0 : us (microseconds)  
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+MySQL table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/dbMySQL/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1      Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.3867 : MHz, not used,  overwritten by starClockOnl
+double  tZero           0.002558 : us (microseconds)                              <<<<<<<<<<<<<<< 
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+[cvmfswrite07] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG $ root.exe lDb.C 'CheckDb.C("StarDb/Calibrations/tpc/tpcElectronics", 20061105,     5)'          
+[cvmfswrite07] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG $ root.exe lDb.C 'CheckDb.C("StarDb/Calibrations/tpc/tpcElectronics", 20061105,     5)'          
+Validity:20060210/184001 -----   20111220/1
+Get from dbMySQL NRows = 1
+Content is different
+Db table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/db/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1   Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.4344 : MHz, not used,  overwritten by starClockOnl
+double  tZero                  0 : us (microseconds)  
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+MySQL table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/dbMySQL/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1      Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.3832 : MHz, not used,  overwritten by starClockOnl <<<<<
+double  tZero                  0 : us (microseconds)  
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+same
+
+[cvmfswrite07] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG $ root.exe lDb.C 'CheckDb.C("StarDb/Calibrations/tpc/tpcElectronics", 20071101,     0)'
+Validity:20060210/184001 -----   20111220/1
+Get from dbMySQL NRows = 1
+Content is different
+Db table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/db/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1   Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.4344 : MHz, not used,  overwritten by starClockOnl
+double  tZero                  0 : us (microseconds)  
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+MySQL table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/dbMySQL/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1      Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.3832 : MHz, not used,  overwritten by starClockOnl <<<<
+double  tZero                  0 : us (microseconds)  
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+same
+[cvmfswrite07] /gpfs01/star/subsys-tpc/fisyak/STAR/star/packages/TFG $ root.exe lDb.C 'CheckDb.C("StarDb/Calibrations/tpc/tpcElectronics", 20181215,     0)'
+Validity:20151220/100 -----   20371231/120000
+Get from dbMySQL NRows = 1
+Content is different
+Db table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/db/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1   Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.4344 : MHz, not used,  overwritten by starClockOnl
+double  tZero                  0 : us (microseconds)  
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+MySQL table ===========================
+
+ ---------------------------------------------------------------------------------------
+ bfc/.make/dbMySQL/.const/StarDb/Calibrations/tpc/.tpcElectronics/tpcElectronics  Allocated rows: 1      Used rows: 1    Row size: 72 bytes
+ Table: tpcElectronics_st            [0] :
+ ======================================================================================
+int     numberOfTimeBins             512 : 
+double  nominalGain       82.065 : mV/fC  
+double  samplingFrequency         9.3832 : MHz, not used,  overwritten by starClockOnl <<<<<<<<<
+double  tZero                  0 : us (microseconds)  
+double  adcCharge           0.12 : fC/adc count  
+double  adcConversion          2 : mV/adc count  
+double  averagePedestal       50 : adc counts  
+double  shapingTime          180 : ns  
+double  tau                   55 : ns  
+---------------------------------------------------------------------------------------
+same
+================================================================================
+11/28/2026
+mysql> select * from tpcElectronics where deactive = 0 order by beginTime;
++--------+---------------------+---------------------+--------+---------------+
+| dataID | entryTime           | beginTime           | flavor | tZero         |
++--------+---------------------+---------------------+--------+---------------+
+|     26 | 2005-10-26 19:34:33 | 1973-06-29 23:03:31 | ofl    |  0.0025580000 |
+|      1 | 1999-12-29 01:29:20 | 1996-12-01 23:59:59 | ofl    | -0.8000000000 |
+|      2 | 2000-02-25 02:04:35 | 1997-01-01 00:00:00 | ofl    | -1.7124200000 |
+|      3 | 1999-12-29 01:29:20 | 1999-01-01 00:00:00 | ofl    | -1.7000000000 |
+|      4 | 2000-02-25 01:42:02 | 1999-06-15 00:00:00 | ofl    | -1.7124200000 |
+|      6 | 2000-06-02 22:45:35 | 2000-02-17 00:00:00 | ofl    |  0.0000000000 |
+|      9 | 2000-06-02 21:52:29 | 2000-05-01 00:00:00 | ofl    | -1.0599500000 |
+|     10 | 2000-06-02 21:52:29 | 2000-05-01 00:00:00 | sim    | -1.0599500000 |
+|     11 | 2000-06-13 20:18:40 | 2000-06-01 00:00:00 | ofl    | -1.0599500000 |
+|     12 | 2000-06-14 00:41:36 | 2000-06-12 00:00:00 | ofl    |  0.0000000000 |
+|     13 | 2000-08-17 04:35:34 | 2000-07-24 00:00:00 | ofl    |  0.0000000000 |
+|     44 | 2026-11-28 22:38:30 | 2001-05-01 00:00:00 | sim    | -1.0599500000 | <<<<<<<<<<
+|     14 | 2001-08-10 04:29:29 | 2001-07-17 00:00:00 | ofl    |  0.0000000000 |
+|     15 | 2001-11-28 21:37:38 | 2001-11-25 18:55:00 | ofl    |  0.0000000000 |
+|     16 | 2001-11-28 21:37:38 | 2001-11-26 12:00:00 | ofl    |  0.0000000000 |
+|     18 | 2002-12-11 21:18:35 | 2002-11-05 00:00:00 | sim    | -1.0599500000 |
+|     17 | 2002-12-12 19:59:02 | 2002-11-05 00:00:01 | ofl    |  0.0000000000 |
+|     45 | 2026-11-28 22:38:33 | 2002-12-15 00:00:01 | sim    | -1.0599500000 | <<<<<<<<<<
+|     46 | 2026-11-28 22:38:34 | 2003-12-16 00:00:00 | sim    | -1.0599500000 | <<<<<<<<<<
+|     19 | 2004-04-03 00:00:00 | 2003-12-28 00:00:00 | ofl    |  0.0000000000 |
+|     20 | 2004-04-03 00:00:00 | 2004-03-24 17:45:52 | ofl    |  0.0000000000 |
+|     21 | 2004-11-03 18:19:42 | 2004-10-24 00:00:00 | sim    | -1.0599500000 |
+|     22 | 2005-01-13 11:27:22 | 2005-01-05 05:47:07 | ofl    |  0.0000000000 |
+|     25 | 2005-10-26 19:34:00 | 2005-01-05 05:47:08 | ofl    |  0.0025580000 |
+|     23 | 2005-06-27 14:32:49 | 2005-03-22 19:19:14 | ofl    |  0.0000000000 |
+|     27 | 2005-10-26 19:34:57 | 2005-03-22 19:19:15 | ofl    |  0.0025580000 |
+|     24 | 2005-06-27 14:36:57 | 2005-03-24 17:17:06 | ofl    |  0.0000000000 |
+|     28 | 2005-10-26 19:35:23 | 2005-03-24 17:17:07 | ofl    |  0.0025580000 |
+|     47 | 2026-11-28 22:38:36 | 2005-12-01 00:00:05 | sim    |  0.0000000000 | <<<<<<<<<<
+|     29 | 2006-03-20 21:28:19 | 2006-02-10 18:40:00 | ofl    |  0.0000000000 |
+|     30 | 2006-03-20 21:38:51 | 2006-02-10 18:40:01 | ofl    |  0.0000000000 |
+|     32 | 2012-02-13 15:35:02 | 2011-12-20 00:00:01 | ofl    |  0.0000000000 |
+|     33 | 2013-02-08 14:31:42 | 2012-12-20 00:01:00 | ofl    |  0.0000000000 |
+|     34 | 2014-01-02 15:29:52 | 2013-12-20 00:01:00 | ofl    |  0.0000000000 |
+|     36 | 2014-02-26 21:27:04 | 2013-12-20 00:02:00 | ofl    | -0.2740000000 |
+|     38 | 2014-03-17 04:05:46 | 2013-12-20 00:03:00 | ofl    | -0.1100000000 |
+|     41 | 2014-05-14 19:56:59 | 2013-12-20 00:03:02 | ofl    | -0.1020000000 |
+|     35 | 2014-02-26 21:27:03 | 2014-02-12 00:00:00 | ofl    | -0.2660000000 |
+|     37 | 2014-03-17 01:00:15 | 2014-02-12 00:00:01 | ofl    | -0.1100000000 |
+|     39 | 2014-03-28 20:51:49 | 2014-02-12 00:00:02 | ofl    | -0.1020000000 |
+|     40 | 2014-04-04 21:39:46 | 2014-03-12 00:00:00 | ofl    | -0.1190000000 |
+|     42 | 2015-01-09 14:18:25 | 2014-12-20 00:01:00 | ofl    |  0.0000000000 |
+|     43 | 2015-12-14 18:49:49 | 2015-12-20 00:01:00 | ofl    |  0.0000000000 |
++--------+---------------------+---------------------+--------+---------------+
+43 rows in set (0.00 sec)
+git ci -m "Move to MySQL" tpcElectronics.C tpcElectronics.y2001.C tpcElectronics.y2003.C tpcElectronics.y2004.C tpcElectronics.y2005.C tpcElectronics.y2006.C tpcElectronics.y2007.C tpcElectronics.y2008.C tpcElectronics.y2019.C
+================================================================================
+11/30/2026
+Mode 1E: 197Au79+ on 197Au79+ at 13.5 GeV/nucleon particle energy on fixed target 197Au foil inside STAR (5.20 GeV/nucleon COM energy) <-
+Mode 1D: 197Au79+ on 197Au79+ at 8.65 GeV/nucleon particle energy on fixed target 197Au foil inside STAR (4.24 GeV/nucleon COM energy)
+Mode 1C: 197Au79+ on 197Au79+ at  9.8 GeV/nucleon particle energy on fixed target 197Au foil inside STAR (4.49 GeV/nucleon COM energy) <-
+
+
+
+[starsub01] ~/work/Histograms/RunXIX_XXII/RunXIX_XXII_105 $ root.exe  [0-9]*fixed*.root 'GetEntries.C("NPointsN","NPointsNP")'
+3p85GeV_fixedTarget_2021.root   NPointsN = 1.41024e+06  NPointsNP = 9.47844e+06 NPointsN/NPointsNP = 0.148783
+4p59GeV_fixedTarget_2019.root   NPointsN = 2.32028e+06  NPointsNP = 1.20085e+07 NPointsN/NPointsNP = 0.193219
+5p75GeV_fixedTarget_2020.root   NPointsN = 2.07265e+06  NPointsNP = 8.17855e+06 NPointsN/NPointsNP = 0.253425
+7.3GeV_fixedTarget_2019.root    NPointsN = 1.73878e+06  NPointsNP = 5.60016e+06 NPointsN/NPointsNP = 0.310487
+7p3GeV_fixedTarget_2020.root    NPointsN = 2.7327e+06   NPointsNP = 8.76408e+06 NPointsN/NPointsNP = 0.311807
+
+9p8GeV_fixedTarget_2020.root    NPointsN = 3.93739e+06  NPointsNP = 1.0386e+07  NPointsN/NPointsNP = 0.379105    0.372388  0.377026
+13p5GeV_fixedTarget_2020.root   NPointsN = 2.8053e+06   NPointsNP = 6.37992e+06 NPointsN/NPointsNP = 0.439708    0.445563
+19p5GeV_fixedTarget_2020.root   NPointsN = 3.77496e+06  NPointsNP = 7.60578e+06 NPointsN/NPointsNP = 0.496328
+26p5GeV_fixedTarget_2020.root   NPointsN = 2.92427e+06  NPointsNP = 5.35804e+06 NPointsN/NPointsNP = 0.545772
+26p5GeV_fixedTarget_2021.root   NPointsN = 98558        NPointsNP = 211757      NPointsN/NPointsNP = 0.46543
+31GeV_fixedTarget_2019.root     NPointsN = 1.16663e+06  NPointsNP = 2.13441e+06 NPointsN/NPointsNP = 0.546581
+31p2GeV_fixedTarget_2020.root   NPointsN = 4.98181e+06  NPointsNP = 9.0785e+06  NPointsN/NPointsNP = 0.548749
+44p5GeV_fixedTarget_2021.root   NPointsN = 617001       NPointsNP = 1.07642e+06 NPointsN/NPointsNP = 0.573199
+70GeV_fixedTarget_2021.root     NPointsN = 411383       NPointsNP = 693216      NPointsN/NPointsNP = 0.593441
+100GeV_fixedTarget_2021.root    NPointsN = 386782       NPointsNP = 636951      NPointsN/NPointsNP = 0.60724
+
+[starsub01] ~/work/Histograms/RunXXVI/RunXXVI62 $ root.exe [0-9]*fixed*.root 'GetEntries.C("NPointsNN","NPointsNP")'
+8p65GeV_fixedTarget_2026.root   NPointsNN = 1.77669e+07 NPointsNP = 5.02101e+07 NPointsNN/NPointsNP = 0.353852
+9p8GeV_fixedTarget_2026a.root   NPointsNN = 3.31116e+06 NPointsNP = 8.8917e+06  NPointsNN/NPointsNP = 0.372388
+9p8GeV_fixedTarget_2026b.root   NPointsNN = 1.31729e+07 NPointsNP = 3.49388e+07 NPointsNN/NPointsNP = 0.377026
+9p8GeV_fixedTarget_2026.root    NPointsNN = 3.70691e+07 NPointsNP = 1.03623e+08 NPointsNN/NPointsNP = 0.35773
+13p5GeV_fixedTarget_2026.root   NPointsNN = 2.73505e+07 NPointsNP = 6.13842e+07 NPointsNN/NPointsNP = 0.445563
+
+[starsub01] ~/work/Histograms/RunXXV/RunXXV14 $ root.exe AuAu*.root 'GetEntries.C("NPointsNN","NPointsNP")'
+AuAu_2025_HiLumi.root   NPointsNN = 2.4768e+09  NPointsNP = 2.53788e+09 NPointsNN/NPointsNP = 0.97593
+AuAu_2025_LowLumi.root  NPointsNN = 3.63592e+08 NPointsNP = 3.7626e+08  NPointsNN/NPointsNP = 0.966334
+AuAu_2025.root          NPointsNN = 2.84039e+09 NPointsNP = 2.91414e+09 NPointsNN/NPointsNP = 0.974691

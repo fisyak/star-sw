@@ -7,9 +7,12 @@ if ($#ARGV < 0) {
 my $debug = 0;
 my $run1 = $ARGV[0]; $run1 =~ s/,//;
 my $run2 = $run1; 
-if ($#ARGV  == 1) {$run2 = $ARGV[1];}
-if ($#ARGV  == 2) {$run2 = $ARGV[2];}
+my $sector = 1;
+if ($#ARGV  >= 1) {$run2 = $ARGV[1];}
+if ($#ARGV  >= 2) {$sector = $ARGV[2];}
 $run2 =~ s/,//;
+$sector =~ s/,//;
+#print "run1 = $run1, run2 = $run2, sector = $sector\n";
 my @files = glob "*/2*.root";
 my $List = "";
 foreach my $file (@files) {
@@ -21,4 +24,4 @@ foreach my $file (@files) {
 #  $List .= " */" . $run . "*.root";
   $List .= " " . $file; # */" . $run . "*.root";
 }
-print "root.exe $List 'CheckPads.C+(1)'\n";
+print "root.exe $List 'CheckPads.C+(". $sector . ")'\n";

@@ -70,8 +70,8 @@ void DrawSignalBg_HL34(TString nSt="") {
   double elab[NFiles] = { 3.85, 4.55, 7.3, 0, 0, 0, 0, 0 };
   TString energyName[NFiles] = { "3.0", "3.2", "3.9", "7.7", "9.1", "14.5", "19", "27" };
 #endif
-
-  const int NParticles = 2;
+  //  const int NParticles = 2;
+  enum : int { NParticles = 2};
   
 //  TFile *f1 = new TFile(inputFileName[12].Data(),"read");
 //  TFile* efficiencyFile = new TFile(efficiencyFileName[4].Data(),"read");
@@ -109,12 +109,12 @@ void DrawSignalBg_HL34(TString nSt="") {
       hEff_CT[i] = (TH1D*) efficiencyFile->Get(Eff_CT[i].data());
   }
 #else 
-  TFile *f1 = gDirectory;
+  TFile *f1 = (TFile *) gDirectory;
 #endif
 
 
 
-  TH1D **hPart = new TH1*[NParticles];
+  TH1D **hPart = new TH1D*[NParticles];
   TF1  **fPart = new TF1*[NParticles];
 #if 0
   TH1D *hPart[NParticles], *hPartCT_SR[NParticles], *hPartCT_BGR[NParticles], *hPartCT_S[NParticles], *hPartCT_SCorr[NParticles];
@@ -423,10 +423,7 @@ void DrawSignalBg_HL34(TString nSt="") {
     pt->Draw();
     
 //    if(i<3)fPart[i] -> Draw("same");
-    TString sss="S/B ";
-    char sss1[6];
-    sprintf(sss1,"%6.3f",sigB[i]);
-    sss += sss1;
+    TString sss = Form("S/B %6.3f",sigB[i]);
     TLatex sb;
     TLatex pn;
     pn.SetTextSize(0.04);

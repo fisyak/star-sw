@@ -246,7 +246,9 @@ Double_t landauZ(Double_t *x, Double_t *par) {
   // MP shift correction
   Double_t mpc = TMath::Exp(meand) - mpshift * sigmad; 
   Double_t xx = TMath::Exp(xd);
-  return xx*TMath::Landau(xx,mpc,sigmad);
+  Double_t Value = xx*TMath::Landau(xx,mpc,sigmad);
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
 }
 #ifdef __USE_ROOFIT__
 #include "dEdxRooFit.C"
@@ -255,7 +257,9 @@ Double_t landauZ(Double_t *x, Double_t *par) {
 //________________________________________________________________________________
 Double_t student(Double_t *x, Double_t *p) {
   Double_t t = (x[0] - p[1])/p[2];
-  return p[0]*ROOT::Math::tdistribution_pdf(t,p[3]);
+  Double_t Value = p[0]*ROOT::Math::tdistribution_pdf(t,p[3]);
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
 }
 //________________________________________________________________________________
 TF1 *Student() {
@@ -309,16 +313,17 @@ Double_t fithfcn(Double_t *x,Double_t *par) {
   Double_t z   = x[0];
   Double_t sigma = par[0];
   Double_t norm = 1./TMath::Sqrt(2*TMath::Pi())/sigma;
-  Double_t value = 0;
+  Double_t Value = 0;
   //  Int_t    hyp   = (Int_t) par[1+2*NH];
   //  Double_t ref = par[hyp+1];
   for (int k = 0; k < NH; k++) {
     Double_t mu = par[k+1];
     //    if (k != hyp) mu -= ref;
     Double_t dev = (z - mu)/sigma;
-    value += norm*TMath::Exp(par[k+1+NH]-dev*dev/2.);
+    Value += norm*TMath::Exp(par[k+1+NH]-dev*dev/2.);
   }
-  return value;
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
 }
 //________________________________________________________________________________
 void FitH(const Char_t *set="z", Int_t Hyp = -1, Int_t Bin=-1) {
@@ -522,6 +527,13 @@ void FitH(const Char_t *set="z", Int_t Hyp = -1, Int_t Bin=-1) {
 
 
 //________________________________________________________________________________
+Double_t gauspol3(Double_t *x, Double_t *p) {
+  Double_t Value = p[0]*TMath::Gaus(x[0],p[1],p[2]);
+  Value += p[3] + x[0]*(p[4] + x[0]*(p[5] + x[0]*p[6]));
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
+}
+//________________________________________________________________________________
 TH2F *Project(TH3F *hist) {
   if (!hist) return 0;
   Int_t nx = hist->GetNbinsX();
@@ -533,7 +545,7 @@ TH2F *Project(TH3F *hist) {
 		     ny,hist->GetYaxis()->GetXmin(),hist->GetYaxis()->GetXmax());
   Double_t params[5];
   Double_t error;
-  TF1 *g = new TF1("g","gaus(0)+pol1(3)");
+  TF1 *g = new TF1("g",gauspol3,7);
   for (int i=1;i<=nx;i++){
     for (int j=1;j<=ny;j++){
       TH1D *proj = hist->ProjectionZ("f_11",i,i,j,j);
@@ -630,7 +642,9 @@ TH2F *ProjectX(TH3F *hist, const Char_t *Name="_yz",const Int_t binx1=0,const In
 } 
 //________________________________________________________________________________
 Double_t funFreq(Double_t *x, Double_t *par) {
-  return par[3] + TMath::Exp(par[0])*TMath::Freq(-(x[0]-par[1])*par[2]);
+  Double_t Value =  par[3] + TMath::Exp(par[0])*TMath::Freq(-(x[0]-par[1])*par[2]);
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
 }
 //________________________________________________________________________________
 TF1 *FunFreq() {
@@ -647,12 +661,13 @@ TF1 *FunFreq() {
 }
 //________________________________________________________________________________
 Double_t funPstep(Double_t *x, Double_t *par) {
-  Double_t value = par[3];
+  Double_t Value = par[3];
   if (par[2] > 0) {
     Double_t t = (x[0] - par[1])/par[2];
-    if (t > 0) value += TMath::Exp(par[0])*(1 - TMath::Exp(-t));
+    if (t > 0) Value += TMath::Exp(par[0])*(1 - TMath::Exp(-t));
   }
-  return value;
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
 }
 //________________________________________________________________________________
 TF1 *FunPStep() {
@@ -666,7 +681,9 @@ TF1 *FunPStep() {
 }
 //________________________________________________________________________________
 Double_t funFreqp2(Double_t *x, Double_t *par) {
-  return TMath::Exp(par[0])*TMath::Freq(-(x[0]-par[1])*par[2])  + par[3] +  x[0]*(par[4] + x[0]*par[5]);
+  Double_t Value =  TMath::Exp(par[0])*TMath::Freq(-(x[0]-par[1])*par[2])  + par[3] +  x[0]*(par[4] + x[0]*par[5]);
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
 }
 //________________________________________________________________________________
 TF1 *FunFreqP2() {
@@ -724,8 +741,9 @@ Double_t funcLN(Double_t *x, Double_t *p = 0) {
   Double_t mu    = p[1];
   Double_t sigma = p[2];
   Double_t dev    = (lnX - mu)/sigma;
-  Double_t val = Norm*Sqrt2piI/sigma*TMath::Exp(-dev*dev/2. - lnX);
-  return val;
+  Double_t Value = Norm*Sqrt2piI/sigma*TMath::Exp(-dev*dev/2. - lnX);
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
 }
 //________________________________________________________________________________
 TF1 *LogNor(Double_t Mean, Double_t RMS) {
@@ -1011,23 +1029,11 @@ Double_t lgausT5(Double_t *x, Double_t *p) {
   return Value;
 }
 //________________________________________________________________________________
-TF1 *FitGT(TH1 *proj, Option_t *opt="RQ", TH1D *proj20 = 0, Double_t nSigma=3, Int_t pow=3, Double_t zmin = -5, Double_t zmax = 5) {
+TF1 *FitGT(TH1 *proj, Option_t *opt="RQ", Double_t nSigma=3, Int_t pow=3, Double_t zmin = -5, Double_t zmax = 5) {
   if (! proj) return 0;
   if (! canvas && ! gROOT->IsBatch() ) {
     canvas = new TCanvas("FitGT","FitGT Canvas");
     canvas->SetGrid();
-  }
-  if (proj20) {
-#if 0
-    proj20->Fit("gaus");
-    TF1 *gaus = (TF1 *) proj20->GetListOfFunctions()->FindObject("gaus");
-    if (gaus) {
-      mean20 = gaus->GetParameter(1);
-      RMS20  = gaus->GetParameter(2);
-    }
-#endif
-    SafeDelete(fgITH1);
-    fgITH1 = ITH1(proj20);
   }
   Double_t params[9] = {0};
 #if 0
@@ -1068,10 +1074,8 @@ TF1 *FitGT(TH1 *proj, Option_t *opt="RQ", TH1D *proj20 = 0, Double_t nSigma=3, I
     }
     g->SetParameters(params);
     if (sigma > 0) {
-#if 0
       g->SetRange(params[1]-sigma,params[1]+sigma);
       g->SetRange(params[1]-sigma,params[1]+sigma);
-#endif
       g->SetParLimits(1, params[1]-params[2], params[1]+params[2]);
       g->SetParLimits(2, 1e-3, proj->GetRMS());
     }
@@ -1304,7 +1308,9 @@ Double_t langaufun(Double_t *x, Double_t *par) {// $ROOTSYS/tutorials/fit/langau
          sum += fland * TMath::Gaus(x[0],zz,par[3]);
       }
 
-      return (par[2] * step * sum * invsq2pi / par[3]);
+      Double_t Value =  (par[2] * step * sum * invsq2pi / par[3]);
+      if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+      return Value;
 }
 
 //________________________________________________________________________________
@@ -1342,7 +1348,9 @@ Double_t gfL5Func(Double_t *x, Double_t *par) {
     Value += frac[i]*langaufun(x,parLI); 
     //    cout << "i\t" << i << "\tx = " << x[0] << " frac " << frac[i] << "\t" << Value << endl;
   }
-  return par[7]*TMath::Exp(par[0])*Value;
+  Value *=  par[7]*TMath::Exp(par[0]);
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
 }
 //________________________________________________________________________________
 TF1 *FitL5(TH1 *proj, Option_t *opt="", Int_t nhyps = 5) { // fit by 5 landau convoluted with gauss
@@ -1457,7 +1465,9 @@ Double_t gbFunc(Double_t *x, Double_t *par) {
     Value += frac[i]*Prob;
     //    cout << "i\t" << i << "\tx = " << x[0] << " frac " << frac[i] << "\t" << Value << endl;
   }
-  return par[7]*TMath::Exp(par[0])*Value;
+  Value *=  par[7]*TMath::Exp(par[0]);
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
 }
 //________________________________________________________________________________
 TF1 *FitGB(TH1 *proj, Option_t *opt="", Double_t dX = 2.364) {
@@ -1663,7 +1673,9 @@ Double_t crystalBall(Double_t *x, Double_t *p) {
   Double_t n     = p[3];
   Double_t alpha = p[4];
   //  return TMath::Exp(normL)*crystalball_function(x[0], alpha, n, sigma, mu);
-  return TMath::Exp(normL)*crystalball_pdf(x[0], alpha, n, sigma, mu);
+  Double_t Value =  TMath::Exp(normL)*crystalball_pdf(x[0], alpha, n, sigma, mu);
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
 }
 //________________________________________________________________________________
 TF1 *CrystalBall() {
@@ -1763,6 +1775,7 @@ Double_t ggaus2(Double_t *x, Double_t *p) {
   if (dnormL > -9) {
     Value += TMath::Exp(dnormL)*TMath::Gaus(X, mu + dmu, dsigma, kTRUE);
   }
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
   return Value;
 }
 //________________________________________________________________________________
@@ -1778,22 +1791,10 @@ TF1 *GG2() {
   return f;
 }
 //________________________________________________________________________________
-TF1 *FitGG(TH1 *proj, Option_t *opt="RQ", TH1D *proj20 = 0) {
+TF1 *FitGG(TH1 *proj, Option_t *opt="RQ") {
   if (! proj) return 0;
-  if (proj20) {
   if (! canvas && ! gROOT->IsBatch() ) {
     canvas = new TCanvas("canvas","FitGG");
-  }
-#if 0
-    proj20->Fit("gaus");
-    TF1 *gaus = (TF1 *) proj20->GetListOfFunctions()->FindObject("gaus");
-    if (gaus) {
-      mean20 = gaus->GetParameter(1);
-      RMS20  = gaus->GetParameter(2);
-    }
-#endif
-    SafeDelete(fgITH1);
-    fgITH1 = ITH1(proj20);
   }
   Double_t params[9];
   proj->Fit("gaus");
@@ -2243,7 +2244,9 @@ Double_t gf4EFunc(Double_t *x, Double_t *par) {
     Double_t pars[4] = {0, Mu, parMIP[i][sign][IO][2] + sigma, parMIP[i][sign][IO][3]};
     Value += frac[i]*g->EvalPar(x, pars);
   }
-  return par[7]*TMath::Exp(par[0])*Value;
+  Value *= par[7]*TMath::Exp(par[0]);
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
 }
 //________________________________________________________________________________
 TF1 *FitG4E(TH1 *proj, Option_t *opt="", Int_t IO = 2, Int_t Sign = 2) {
@@ -2986,14 +2989,15 @@ Double_t gmp(Double_t *x, Double_t *p) {
   Double_t gamma = p[3];
   Double_t grass = p[4];
   Double_t sign  = p[5];
-  Double_t val   = grass;
+  Double_t Value   = grass;
   if (sigma > 0 && gamma > 1) {
     Double_t t = sign*(x[0] - nu)/sigma + (gamma - 1);
     if (t > 0) { 
-      val += TMath::Exp(normL)*TMath::GammaDist(t,gamma,0.,1.);
+      Value += TMath::Exp(normL)*TMath::GammaDist(t,gamma,0.,1.);
     }
   }
-  return val;
+  if (fgITH1)         Value *= fgITH1->Interpolate(x[0]);
+  return Value;
 }
 //________________________________________________________________________________
 TF1 *GMP() { // Fit Gamma + grass
@@ -3909,6 +3913,7 @@ void dEdxFit(const Char_t *histName,const Char_t *FitName = "GP",
   Double_t params[20] = {0};
   TH1D *proj = 0;
   TH1D *proj20 = 0;
+  SafeDelete(fgITH1);
   TF1 *g = 0;
   Int_t ix1 = 0;
   Int_t ix2 = nx-mergeX+1;
@@ -3976,6 +3981,7 @@ void dEdxFit(const Char_t *histName,const Char_t *FitName = "GP",
 	cout<<"Histogram "<<proj->GetName()<<" was created"<<endl;
 	if (proj20) {
 	  proj20->SetTitle(title.Data());
+	  fgITH1 = ITH1(proj20);
 	  cout<<"Histogram "<<proj20->GetName()<<" was created"<<endl;
 	}
       } else {
@@ -3994,6 +4000,11 @@ void dEdxFit(const Char_t *histName,const Char_t *FitName = "GP",
       else if (Opt.Contains("B4",TString::kIgnoreCase)) {proj->Rebin(4); if (proj20) proj20->Rebin(4);}
       else if (Opt.Contains("B5",TString::kIgnoreCase)) {proj->Rebin(5); if (proj20) proj20->Rebin(5);}
       else if (Opt.Contains("B6",TString::kIgnoreCase)) {proj->Rebin(6); if (proj20) proj20->Rebin(6);}
+      if (proj20) {
+	proj20->SetTitle(title.Data());
+	fgITH1 = ITH1(proj20);
+	cout<<"Histogram "<<proj20->GetName()<<" was created"<<endl;
+      }
       //      continue;
       memset (&Fit, 0, sizeof(Fitx_t));
       Fit.i = (2.*i+mergeX-1.)/2;
@@ -4061,7 +4072,7 @@ void dEdxFit(const Char_t *histName,const Char_t *FitName = "GP",
       else if (TString(FitName) == "GEX1") g = FitGEX1(proj,opt, &Fit);
       else if (TString(FitName) == "GEX2") g = FitGEX2(proj,opt, &Fit);
       else if (TString(FitName) == "GEX3") g = FitGEX3(proj,opt, &Fit);
-      else if (TString(FitName) == "GG") g = FitGG(proj,opt,proj20);
+      else if (TString(FitName) == "GG") g = FitGG(proj,opt);
       else if (TString(FitName) == "GG2") g = FitGG2(proj,opt, Fit.x, Fit.y);
       else if (TString(FitName) == "GG3") g = FitGG3(proj,opt, Fit.x, Fit.y);
       else if (TString(FitName) == "GG4") g = FitGG4(proj,opt, Fit.x, Fit.y);
@@ -4071,8 +4082,8 @@ void dEdxFit(const Char_t *histName,const Char_t *FitName = "GP",
 	g = FitGG5(proj,opt, Fit.x, IO);
       }
       else if (TString(FitName) == "Freq") g = FitFreq(proj,opt,zmin,zmax);
-      else if (TString(FitName) == "GF") g = FitGF(proj,opt,proj20);
-      else if (TString(FitName) == "G4F") g = FitG4F(proj,opt,proj20);
+      else if (TString(FitName) == "GF") g = FitGF(proj,opt);
+      else if (TString(FitName) == "G4F") g = FitG4F(proj,opt);
       else if (TString(FitName) == "G4E" || TString(FitName) == "G4EX" || TString(FitName) == "G4EY" || TString(FitName) == "G4EG") {
 	Int_t Sign = 2;
 	Int_t IO = 1;
@@ -4097,7 +4108,7 @@ void dEdxFit(const Char_t *histName,const Char_t *FitName = "GP",
 	}
 	if (TString(FitName) == "G4E")  	g = FitG4E(proj,opt,IO, Sign);
 	if (TString(FitName) == "G4EX") 	g = FitG4EX(proj,opt,IO, Sign);
-	if (TString(FitName) == "G4EY") 	g = FitG4EY(proj,opt,IO, Sign, proj20);
+	if (TString(FitName) == "G4EY") 	g = FitG4EY(proj,opt,IO, Sign);
 	if (TString(FitName) == "G4EG") 	g = FitG4EG(proj,opt,IO, Sign);
       }
       else if (TString(FitName) == "L5") g = FitL5(proj,opt,5);
@@ -4120,7 +4131,7 @@ void dEdxFit(const Char_t *histName,const Char_t *FitName = "GP",
 	Double_t dX = 2.0; // <dX> Outer
 	g = FitGB(proj,opt,dX);
       }
-      else if (TString(FitName) == "GT")   g = FitGT(proj,opt,proj20,nSigma,pow,zmin,zmax);
+      else if (TString(FitName) == "GT")   g = FitGT(proj,opt,nSigma,pow,zmin,zmax);
 
       else {cout << FitName << " has not been definded" << endl; break;}
       if ( g ) {
@@ -4177,12 +4188,14 @@ void dEdxFit(const Char_t *histName,const Char_t *FitName = "GP",
       if (FitP)  FitP->Fill(&Fit.i);
       fOut->cd();
       proj->Write();
+      
       if (canvas) {
 	canvas->Update();
 	if (Ask()) goto ENDL;
       }
       SafeDelete(proj);
       SafeDelete(proj20);
+      SafeDelete(fgITH1);
     }
   }
  ENDL:

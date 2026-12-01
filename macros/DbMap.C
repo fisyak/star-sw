@@ -2,7 +2,8 @@
 foreach db (tpcAcCharge TpcAccumulatedQ TpcAdcCorrection3MDF TpcAdcCorrection4MDF TpcAdcCorrection5MDF TpcAdcCorrection6MDF TpcAdcCorrectionB TpcAdcCorrectionC TpcAdcCorrectionMDF TpcAdcI tpcBXT0CorrEPD TpcCurrentCorrectionX TpcdCharge TpcdEdxCor TpcDriftDistOxygen tpcDriftVelocity TpcDriftVelRowCor TpcdXCorrectionB TpcdXdY TpcdZdY TpcEdge TpcEffectivedX TpcEtaCorrection TpcEtaCorrectionB tpcExtraGainCorrection tpcGainCorrection tpcGasTemperature TpcLengthCorrectionB TpcLengthCorrectionMDF TpcLengthCorrectionMDN tpcMethaneIn TpcMultiplicity TpcnPad TpcnTbk TpcPadCorrection TpcPadCorrectionMDC TpcPadCorrectionMDF TpcPhiDirection tpcPressureB TpcrCharge tpcRDOMap tpcRDOT0offset TpcResponseSimulator TpcRowQ TpcSecRowB tpcSectorT0offset tpcSlewing TpcSpaceCharge tpcStatus tpcT0 tpcT0BX TpcTanL tpcTimeBucketCor tpcTimeDependence tpcWaterOut TpcZCorrectionB TpcZCorrectionC TpcZDC) 
   mysql -h robinson.star.bnl.gov --port=3306 -u "fisyak" Calibrations_tpc -e 'select entryTime, beginTime, flavor, elementID, deactive from '${db}'  where elementID=1 and  deactive = 0 order by beginTime;' | tee ${db}.txt
 end
-  
+   find . -size 0 -exec rm {} \;
+
   root.exe -q -b DbMap.C+ >& DbMap.log
 
   DbMap("TpcAdcCorrection6MDF.txt");   >> TpcAdcCorrection6MDF.log

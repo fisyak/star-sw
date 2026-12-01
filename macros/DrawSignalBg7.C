@@ -31,7 +31,7 @@ void DrawSignalBg7(TString nSt="") {
 
   TFile *f1 = new TFile(name1.Data(),"read");
 #else
-  TFile *f1 = gDirectory;
+  TFile *f1 = (TFile *) gDirectory;
 #endif
   const int NParticles = 22;
 

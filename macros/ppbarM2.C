@@ -40,8 +40,10 @@ void ppbarM2() {
       path +=  BEtof[be];
       p2[i] = (TH2F *) gDirectory->Get(path);
       if (! p2[i]) {
-	cout << "Cpundn't find histogram: " << path.Data() << endl;
+	cout << "Coundn't find histogram: " << path.Data() << endl;
 	continue;
+      } else {
+	cout << "has histogram: " << path.Data() << endl;
       }
       p2[i]->Draw("colz");
       l[be][i] = new TLegend(0.1,0.8,0.2,0.9);
@@ -71,7 +73,7 @@ void ppbarM2() {
     l[be][2] = new TLegend(0.2,0.2,0.6,0.4);
     for (Int_t i = 0; i < 2; i++) {
       TF1 *func = (TF1*) m2p[i]->GetListOfFunctions()->FindObject("func");
-      if (func->GetParameter(2) < 1.0) {
+      if (func && func->GetParameter(2) < 1.0) {
 	TString Title = Form("%4s: %4.1f + %4.1f log_{10}P(%%)",ppbarName[i],100*func->GetParameter(1), 100*func->GetParameter(2));
 	l[be][2]->AddEntry(m2p[i],Title);
 	m2p[i]->Draw("same");

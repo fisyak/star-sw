@@ -16,6 +16,7 @@ $ENV{STARFPE} = "NO";
 my @histG  = ();
 my @histGF = (); #SecRow3NC);
 my @histGP = ();
+my @histGT = ();
 my @histG0P = ();
 my @histRL5 = ();
 my @histNF = ();
@@ -33,7 +34,7 @@ my $all = 1;
 my $time = 0;
 my $adc = 0;
 my $debug = 0;
-my @FitOptions = qw (G GF GDP RL5 NF NX ADC G4F G4E G4EX G4EY G4EG GG GG2 GG3 GG4 GP);
+my @FitOptions = qw (G GF GDP RL5 NF NX ADC G4F G4E G4EX G4EY G4EG GG GG2 GG3 GG4 GP GT);
 my %Opts  = ();
 my @opt;
 foreach my $arg (@ARGV) {
@@ -108,6 +109,14 @@ NPointsNP NPointsNN
 NPointsNUP NPointsNUN 
 NPointsEP NPointsEN 
 NPointsEUP NPointsEUN 
+AvCurrentN AvCurrentP 
+AvCurrentNC AvCurrentPC 
+QcmN QcmP 
+QcmNC QcmPC 
+			     SecRow3N SecRow3NC
+			     Z3N Z3P  Z3N+Z3P  Z3NC Z3PC Z3NC+Z3PC	
+);
+ push  @{ $Opts{GT} },  qw (
                              Time TimeC TimeF TimeFP 
 AvCurrentN AvCurrentP 
 AvCurrentNC AvCurrentPC 

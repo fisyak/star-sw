@@ -2499,6 +2499,7 @@ if ($#ARGV >= 0) {
 #$hist = "RunXXI312"; $NEvents = 10000; $disk = "data*/"; $RECO = "reco/production_17p3GeV_2021/*FullField/";  $Production = "P23id_calib"; $year = "/2021/*/*/"; $FILE = "st_"; $STAR_LEVEL = "SL23d"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";#  08/15/2023 split TpcSecRowB  dAu to A (day 180-182) and B (183-188) check MySQL
 ####################   RunXX + RunXXI
 #$hist = "RunXXI313"; $NEvents = 10000; $disk = "data*/"; $RECO = "reco/production_7p7GeV_202?/*FullField/";  $Production = "P25iy_calib"; $year = "/202?/*/*/"; $FILE = "st_"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";#  09/17/2026 check dE/dx calibration
+#$hist = "RunXXI314"; $NEvents = 10000; $disk = "data*/"; $RECO = "reco/production_7p7GeV_202?/*FullField/";  $Production = "P25iy_calib"; $year = "/202?/*/*/"; $FILE = "st_"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";#  11/25/2026  check dE/dx calibration
 
 ################################################################################
 # Run XXII pp510_2022
@@ -2852,7 +2853,16 @@ if ($#ARGV >= 0) {
 #$hist = "RunXXV03"; $NEvents = 50000; $disk = "/gpfs01/star/subsysg/TFG/TFG25k/"; $RECO = "";  $Production = "2025/AuAu_2025/RF/"; $year = "*/*/"; $FILE = "st_phys*"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 12/14/2025  Add TpcSecRowB for nominal Vltage, Voltage Scan
 #$hist = "RunXXV04"; $NEvents = 50000; $disk = "/gpfs01/star/subsysg/TFG/TFG25k/"; $RECO = "";  $Production = "2025/AuAu_2025/RF/"; $year = "*/*/"; $FILE = "st_phys*"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 12/16/2025  Add TpcSecRowB for nominal Vltage, Voltage Scan, change histogram binning
 #$hist = "RunXXV05";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 06/16/2026 check status
-$hist = "RunXXV06";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/17/2026 TpcSecRowB.AuAu_2025_All.root
+#$hist = "RunXXV06";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/17/2026 TpcSecRowB.AuAu_2025_All.root
+#$hist = "RunXXV07";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/20/2026 TpcSecRowB.AuAu_2025_All.root restore dX calculation from Helix
+#$hist = "RunXXV08";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/21/2026 TpcSecRowB.AuAu_2025_All.root from GG, GP has no correction for Adc20 yet
+#$hist = "RunXXV09";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/22/2026 add TpcAccumulatedQ.AuAu_2025.C TpcCurrentCorrectionX.AuAu_2025.C
+#$hist = "RunXXV10";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/25/2026 SecRow3NGT* => TpcSecRowB
+#$hist = "RunXXV11";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/26/2026 TpcSecRowB.AuAu_2025.root, TpcAccumulatedQ.AuAu_2025.C, TpcCurrentCorrectionX.AuAu_2025.C
+#$hist = "RunXXV12";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/27/2026 reset all corrections
+#$hist = "RunXXV13";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/28/2026 TpcSecRowB
+#$hist = "RunXXV14";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/29/2026 TpcAccumulatedQ.AuAu_2025.C & TpcCurrentCorrectionX.AuAu_2025.C from LowLumi
+$hist = "RunXXV15";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/29/2026 remove  TpcCurrentCorrectionX.AuAu_2025.C, new TpcSecRowB.AuAu_2025.root -> TpcSecRowB.AuAu_2025_LowLumi.root
 ############################### 2026 #################################################
 #$hist = "RunXXVI01"; $NEvents = 5000; $disk = "/hlt/cephfs/"; $RECO = "/";  $Production = "reco/TFG26a/2025/RF/9p8GeV_fixedTarget_2026/"; $year = "*/*/"; $FILE = "hlt_"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 01/21/2026 reset to default 
 #$hist = "RunXXVI02"; $NEvents = 5000; $disk = "/hlt/cephfs/"; $RECO = "";  $Production = "reco/TFG26a/2025/RF/9p8GeV_fixedTarget_2026/"; $year = "*/*/"; $FILE = "hlt_"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 01/22/2026 TpcSecRowB from GP
@@ -2968,8 +2978,22 @@ else {
     }
   } else { die "Production has not been defined";}
 }
-print "glb = $glb\n";
-my @Files = glob "$glb"; 
+my @Files = ();
+# [cvmfswrite06] ~/work/dEdx/jobs $ ls -1d /star/data*/reco/production_*_2025_HiLumi/*/P25iy_calib/2025/*/*/st*.event.root | tee 2025_HiLumi_P25iy_calib_2025.list
+# [cvmfswrite06] ~/work/dEdx/jobs $ ls -1d /star/data*/reco/production_*_2025/*/P25iy_calib/2025/*/*/st*.event.root | tee 2025_P25iy_calib_2025.list
+my @file_list = glob "*.list";
+if ($#file_list >= 0) {
+  foreach my $list (@file_list) {
+    open (IN,$list) or die "Cann't open $list";
+    while (my $file = <IN>) {
+      push @Files, $file;
+    }
+    close(IN);
+  }
+} else {
+  print "glb = $glb\n";
+  @Files = glob "$glb"; 
+}
 print "Files $glb:  $#Files\n";
 my $count = 0;
 my $fileno = 0;
@@ -3064,21 +3088,21 @@ if ($#badruns > -1) {$badruns = join "|", @badruns; print "Badruns: $badruns\n";
     if ($#FilesRun < 0) {next;}
 #    print "$dd => @FilesRun\n";
     my $scrr = $scr . $dd . "/"; print "scrr = $scrr\n";
-    my $XML = "jobs." . $prod . "_" . $dd . ".xml";
-    open (XML,">$XML") or die "Can't open $XML";
-    print XML '<?xml version="1.0" encoding="utf-8" ?>'; 
-    print XML "\n";
-    if ($STAR_HOST_SYS =~ /^al/) {
-      print XML '<job maxFilesPerProcess="1" filesPerHour="1" simulateSubmission="true" fileListSyntax="paths" copyInputLocally="false">';
-    } else {
-      print XML '<job maxFilesPerProcess="1" filesPerHour="1" simulateSubmission="false" fileListSyntax="paths" copyInputLocally="false">';
-    }
-    print XML '
-  	 <command>
-         cd ${SUBMITTINGDIRECTORY}
-if ($?INPUTFILE0) ' . $apptainer . ' csh -x $INPUTFILE0
-         </command>
-';
+#     my $XML = "jobs." . $prod . "_" . $dd . ".xml";
+#     open (XML,">$XML") or die "Can't open $XML";
+#     print XML '<?xml version="1.0" encoding="utf-8" ?>'; 
+#     print XML "\n";
+#     if ($STAR_HOST_SYS =~ /^al/) {
+#       print XML '<job maxFilesPerProcess="1" filesPerHour="1" simulateSubmission="true" fileListSyntax="paths" copyInputLocally="false">';
+#     } else {
+#       print XML '<job maxFilesPerProcess="1" filesPerHour="1" simulateSubmission="false" fileListSyntax="paths" copyInputLocally="false">';
+#     }
+#     print XML '
+#   	 <command>
+#          cd ${SUBMITTINGDIRECTORY}
+# if ($?INPUTFILE0) ' . $apptainer . ' csh -x $INPUTFILE0
+#          </command>
+# ';
     foreach my $file (@FilesRun) {
       my $dir = File::Basename::dirname($file);
       my $fff = File::Basename::basename($file);
@@ -3134,51 +3158,52 @@ if ($?INPUTFILE0) ' . $apptainer . ' csh -x $INPUTFILE0
 	  goto ENDL;
 	} # skip all except each "keep"-th file
 	print "Create $SCRIPT\n";
-	print XML "<input URL=\"file:" . $DIR . "/" .  $SCRIPT ."\" />\n";
-	open (OUT,">$SCRIPT") or die "Can't open $SCRIPT";
-    print OUT "#! /usr/bin/env tcsh 
-# Default value for path if not defined.
-if ( ! \$?PATH ) then
-   setenv PATH /usr/local/bin:/bin:/usr/bin
-endif
-#echo \"--------------------------------------------------------------------------------\"
-if ( ! \$?USER ) then
-    echo \"USER is not defined\"
-    set USER=`id | sed \"s/).*//\" | sed \"s/.*(//\"`
-endif
-if ( ! \$?HOME ) then
-    echo \"HOME is not defined\"
+# 	print XML "<input URL=\"file:" . $DIR . "/" .  $SCRIPT ."\" />\n";
+ 	open (OUT,">$SCRIPT") or die "Can't open $SCRIPT";
+     print OUT "#! /usr/bin/env tcsh 
+ # Default value for path if not defined.
+ if ( ! \$?PATH ) then
+    setenv PATH /usr/local/bin:/bin:/usr/bin
+ endif
+ #echo \"--------------------------------------------------------------------------------\"
+ if ( ! \$?USER ) then
+     echo \"USER is not defined\"
+     set USER=`id | sed \"s/).*//\" | sed \"s/.*(//\"`
+ endif
+ if ( ! \$?HOME ) then
+     echo \"HOME is not defined\"
 
-    if ( -x /usr/bin/getent ) then
-        # we have getent, should not be on aix, bsd, Tru64 however
-        # will work for Linux
-        echo \"Using getent method\"
-#        setenv HOME `/usr/bin/getent passwd $USER | /bin/awk -F: '{print $6}'`
-        setenv HOME `/usr/bin/getent passwd \$USER | /bin/sed 's|.*\\:.*\\:.*\\:.*\\:\\([^\\:]*\\):.*|\\1|'`
-    endif
-endif
-echo \"HOME is now $HOME\"
+     if ( -x /usr/bin/getent ) then
+         # we have getent, should not be on aix, bsd, Tru64 however
+         # will work for Linux
+         echo \"Using getent method\"
+ #        setenv HOME `/usr/bin/getent passwd $USER | /bin/awk -F: '{print $6}'`
+         setenv HOME `/usr/bin/getent passwd \$USER | /bin/sed 's|.*\\:.*\\:.*\\:.*\\:\\([^\\:]*\\):.*|\\1|'`
+     endif
+ endif
+ echo \"HOME is now $HOME\"
 
 
-/usr/bin/test -r $HOME/.cshrc && source $HOME/.cshrc
+ /usr/bin/test -r $HOME/.cshrc && source $HOME/.cshrc
 
-#env
-";
-	if ($STAR_LEVEL ne "^\.DEV2" and $STAR_LEVEL ne "^TFG") {
-	  if ($STAR_LEVEL != "^TFG") {print OUT "source $STAR/unsetupDEV2.csh\n";}
-          print OUT "starver $STAR_LEVEL\n";    
-# 	  print OUT "
-# setenv AFS_RHIC  /star/nfs4/AFS
-# setenv STAR_BASE_PATH ""
-# setenv USE_NFS4 1
-# setenv GROUP_DIR ${AFS_RHIC}/star/group
-# source $GROUP_DIR/star_cshrc.csh
-# unset  noclobber
-# setup  64bits
-# setenv NODEBUG yes
-# starver $STAR_LEVEL
+ #env
+ ";
+# 	if (! ($STAR_LEVEL =~ "^\.DEV2" or $STAR_LEVEL =~ "^TFG")) {
+# 	  print OUT "source $STAR/unsetupDEV2.csh\n";
+#  	  print OUT "
+#  setenv AFS_RHIC  /star/nfs4/AFS
+#  setenv STAR_BASE_PATH \"\"
+#  setenv USE_NFS4 1
 # ";
-	} 
+# 	}
+ 	  print OUT "
+ setenv GROUP_DIR ${AFS_RHIC}/star/group
+ source $GROUP_DIR/star_cshrc.csh
+ unset  noclobber
+ setup  64bits
+ setenv NODEBUG yes
+ starver $STAR_LEVEL
+ ";
 	print OUT "setenv STARFPE NO; setenv NODEBUG yes\n";
 	print OUT " /usr/bin/test -d $scrr || mkdir -p $scrr\n";
 	my $cmd = "/usr/bin/test ! -r " . $root . " &&  hostname >>& $log  && root.exe -q -b  '" . $macro;
@@ -3189,33 +3214,35 @@ echo \"HOME is now $HOME\"
 	$countperdd++;
 	close (OUT); $opened = 0; #$count = 0;
 	chmod 0755, $SCRIPT;
-	my $CONDOR = $BCRIPT . ".condor";
-	open (OUT,">$CONDOR") or die "Can't open $CONDOR";
-	print OUT "
-Universe         = vanilla
-Notification     = never
-Executable       = /bin/csh
-Arguments        = \"-c 'exec " . $DIR . "/" . $SCRIPT . "'\"
-Output           = " . $DIR . "/" . $SCRIPT . ".log
-Log              = ./" . $SCRIPT . ".condor.log
-Error            = ./" . $SCRIPT . ".condor.err
-Initialdir       = " . $DIR . "
-kill_sig        = SIGINT
-Accounting_group = group_star.cas
-Priority         = +10
-GetEnv           = True
-requirements     = (Microarch == \"x86_64-v4\")
-Queue
-";
+# 	my $CONDOR = $BCRIPT . ".condor";
+# # Accounting_group = group_star.cas
+# 	open (OUT,">$CONDOR") or die "Can't open $CONDOR";
+# 	print OUT "
+# Universe         = vanilla
+# Notification     = never
+# Executable       = /bin/csh
+# Arguments        = \"-c 'exec " . $DIR . "/" . $SCRIPT . "'\"
+# Output           = " . $DIR . "/" . $SCRIPT . ".log
+# Log              = ./" . $SCRIPT . ".condor.log
+# Error            = ./" . $SCRIPT . ".condor.err
+# Initialdir       = " . $DIR . "
+# kill_sig        = SIGINT
+# PeriodicRemove   = (NumJobStarts >=1 && JobStatus==1) || (JobStatus == 2 && (CurrentTime - JobCurrentStartDate > (54000)) && ((RemoteUserCpu+RemoteSysCpu)/(CurrentTime-JobCurrentStartDate) < 0.10)) || (((CurrentTime - EnteredCurrentStatus) > (2*24*3600)) && JobStatus == 5) || (JobRunCount >= 1 && JobStatus == 1)
+# Priority         = +10
+# GetEnv           = True
+# requirements     = (Microarch == \"x86_64-v4\")
+# request_memory   = 2800M 
+# Queue
+# ";
       }
   ENDL:
     }
-print XML '
-<stdout URL="file:./sched$JOBID.log" />
-<stderr URL="file:./sched$JOBID.err" />
-</job>
-';
-close (XML);
+# print XML '
+# <stdout URL="file:./sched$JOBID.log" />
+# <stderr URL="file:./sched$JOBID.err" />
+# </job>
+# ';
+# close (XML);
 # <!--
 #  <ResourceUsage>
 #     <Memory>
@@ -3223,7 +3250,7 @@ close (XML);
 #     </Memory>
 #   </ResourceUsage>
 # -->
-    if ($countperdd < 1) {unlink $XML;}
+#     if ($countperdd < 1) {unlink $XML;}
   }
 
 #close (CONDOR);

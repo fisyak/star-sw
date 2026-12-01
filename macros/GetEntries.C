@@ -31,3 +31,25 @@ void GetEntries(const Char_t *histName = "PVxyzC") {
     cout << F.Data() << " histogram " << histName << "\t has " << h->GetEntries() << " entries" << endl;
   }
 }
+//`________________________________________________________________________________
+// GetEntries.C("TPointsFN","TPointsFP")
+void GetEntries(const Char_t *histName1, const Char_t *histName2) {
+  TSeqCollection *files = gROOT->GetListOfFiles();
+  if (! files) return;
+  TIter next(files);
+  TFile *f = 0;
+  const Char_t *histNames[2] = {histName1, histName2};
+  while ( (f = (TFile *) next()) ) { 
+    TString F(f->GetName());
+    Double_t entries[2] = {0};
+    cout << F.Data();
+    for (Int_t j = 0; j < 2; j++) {
+      TH1 *h = (TH1 *) f->Get(histNames[j]);
+      if (! h) continue;
+      entries[j] = h->GetEntries();
+      cout << "\t" << histNames[j] << " = " << entries[j];
+    }
+    if (entries[1] > 0) cout << "\t" << histNames[0]  << "/" << histNames[1] << " = " << entries[0]/entries[1];
+    cout << endl;
+  }
+}

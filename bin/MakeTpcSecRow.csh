@@ -596,8 +596,26 @@
 #    mv TpcSecRowB.20350101.000001.root TpcSecRowB.${b}.root
 #end
 # 04/02/2026
-foreach f (`ls -1d SecRow3NGG*.root`) 
-    set b = `echo ${f} | sed -e 's/SecRow3NGG//' -e 's/.root//'`
-    root.exe -q -b lDb.C ${f} 'MakeTpcSecRowB.C+(20350101,1,"TpcSecRowB",0)' >& MakeTpcSecRowB.${b}.log
+#foreach f (`ls -1d SecRow3NGG*.root`) 
+#    set b = `echo ${f} | sed -e 's/SecRow3NGG//' -e 's/.root//'`
+#    root.exe -q -b lDb.C ${f} 'MakeTpcSecRowB.C+(20350101,1,"TpcSecRowB",0)' >& MakeTpcSecRowB.${b}.log
+#    mv TpcSecRowB.20350101.000001.root TpcSecRowB.${b}.root
+#end
+# 11/21/2026
+#foreach f (`ls -1d SecRow3NGG*.root`) 
+#    set b = `echo ${f} | sed -e 's/SecRow3NGG//' -e 's/.root//'`
+#    root.exe -q -b lDb.C ${f} 'MakeTpcSecRowB.C+(20350101,1,"TpcSecRowB",0)' >& MakeTpcSecRowB.${b}.log
+#    mv TpcSecRowB.20350101.000001.root TpcSecRowB.${b}.root
+#end
+## 11/25/2026
+#foreach f (`ls -1d SecRow3NGT*.root`) 
+#    set b = `echo ${f} | sed -e 's/SecRow3NGT//' -e 's/.root//'`
+#    root.exe -q -b lDb.C ${f} 'MakeTpcSecRowB.C+(20350101,1,"TpcSecRowB",0)' >& MakeTpcSecRowB.${b}.log
+#    mv TpcSecRowB.20350101.000001.root TpcSecRowB.${b}.root
+#end
+# 11/30/2026
+foreach f (`ls -1d SecRow3NCGT*.root`) 
+    set b = `echo ${f} | sed -e 's/SecRow3NCGT//' -e 's/.root//'`
+    root.exe -q -b lDb.C ${f} $STAR/StarDb/Calibrations/tpc/TpcSecRowB.AuAu_2025.root   'MakeTpcSecRowB.C+(20350101,1,"TpcSecRowB",0)' >& MakeTpcSecRowB.${b}.log
     mv TpcSecRowB.20350101.000001.root TpcSecRowB.${b}.root
 end
