@@ -534,8 +534,15 @@ int StMinuitVertexFinder::fit(StEvent* event)
 	mMinuit->mnparm(0, "z", seed_z, step[2], 0, 0, mStatusMin);
       }
       else {
+#ifndef __TFG__VERSION__ 
 	mMinuit->mnparm(0, "x",      0, step[0], 0, 0, mStatusMin);
 	mMinuit->mnparm(1, "y",      0, step[1], 0, 0, mStatusMin);
+#else /* __TFG__VERSION__ */ 
+	static Double_t xBeam = St_beamSpotC::instance()->X();
+	static Double_t yBeam = St_beamSpotC::instance()->Y();
+	mMinuit->mnparm(0, "x",  xBeam, step[0], 0, 0, mStatusMin);
+	mMinuit->mnparm(1, "y",  yBeam, step[1], 0, 0, mStatusMin);
+#endif /* ! __TFG__VERSION__ */
 	mMinuit->mnparm(2, "z", seed_z, step[2], 0, 0, mStatusMin);
       }
 
