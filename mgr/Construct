@@ -261,17 +261,6 @@ if (! $env->{Packages}->{fastjet}->{LIBS}) {
 #push @items, "GenFit";
 # closing exclusion list
 my $items = "";# print "items $#items  = @items\n";
-
-if ( defined($SKIP_DIRS) ) {
-  $items = join("|", split(" ", $SKIP_DIRS));
-} else {
-  $items = "StShadowMaker|PWGTools";
-}
-
-if ( $#items > -1){
-  if (!$items) {$items  =       join("|",@items);}
-  else         {$items .= "|" . join("|",@items);}
-}
 if ( defined($SKIP_DIRS) ){ 
   if ($items) {$items .= "|";}
   $items .= join("|",split(" ",$SKIP_DIRS));
