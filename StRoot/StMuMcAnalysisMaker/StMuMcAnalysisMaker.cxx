@@ -2349,11 +2349,14 @@ void StMuMcAnalysisMaker::Draw(Option_t *option){
 #endif
     DrawToF();
   }
+  if (IAttr("VertexPlots")) {
 #if 0
-  out << "<H1>2. Vertices</H1>" << endl;
-  Chapter = "2.1"; // nPng = 0;
-  EndHtml();
+    out << "<H1>2. Vertices</H1>" << endl;
+    Chapter = "2.1"; // nPng = 0;
 #endif
+    DrawVertices();
+  }
+  EndHtml();
 }
 //________________________________________________________________________________
 TString StMuMcAnalysisMaker::DirPath(const TH1 * hist) {
@@ -2854,8 +2857,24 @@ std::vector<int> StMuMcAnalysisMaker::GetTofPID(double m2, double p, int q) {
   
   return tofPID;
 }
-// 
-// $Id: StMuMcAnalysisMaker.cxx,v 1.18 2007/10/27 17:42:59 fine Exp $
-// $Log: StMuMcAnalysisMaker.cxx,v $
-/*
- */
+//________________________________________________________________________________
+void StMuMcAnalysisMaker::DrawVertices() {
+  // kMcVx = 0, kRecoVx, kCloneVx   , kGhostVx   , kLostVx
+  for (Int_t t = kMcVx; t <= kLostVx; t++) {
+    MatchType type = (MatchType ) t;
+    for (Int_t sp = 0; sp <= 1; sp++) {
+      for (Int_t  l = 0; l < kTotalQAVx; l++) {
+	if (! hVX[sp][type][l]) continue;
+	TString &Name = FormName(hVX[sp][type][l]);
+	TCanvas *c = (TCanvas *) gROOT->GetListOfCanvases()->FindObject(Name);
+	if (c)   c->Clear();
+	else     c = new TCanvas(Name.Data(),Name.Data(),400,400); //,700,500);
+	c->SetLogz(1);
+	hVX[sp][type][l]->Draw("colz");
+	c->Update();
+	DrawPng(c);
+	delete c;
+      }
+    }
+  }
+}

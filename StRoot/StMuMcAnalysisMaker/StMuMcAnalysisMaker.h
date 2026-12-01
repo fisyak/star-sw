@@ -176,6 +176,7 @@ class StMuMcAnalysisMaker : public StMaker {
   void           DrawEff(Double_t ymax=1.0, Double_t pTmin = -1, Int_t animate=0);
   void           DrawdEdx(Double_t lenMin=40);
   void           DrawToF();
+  void           DrawVertices();
   void           DrawPng(TCanvas *c);
   void           DrawH3s(TH3F *h3s[2], Int_t animate = 0, Double_t min = 1e9, Double_t max = -1e9, Int_t np = 2, Int_t xy = -1);
   void           MinMax(TH1 *h, Double_t &min, Double_t &max, Double_t amax = 1000);
