@@ -163,6 +163,7 @@ class StTpcHitMaker : public StRTSBaseMaker {
     
  public:
   static void AfterBurner(StTpcHitCollection *hitCollection);
+  static void AfterBurner23(StTpcHitCollection *hitCollection); // for TPC23 
   static  StTpcHit* StTpcHitFlag(const StThreeVectorF& p,
              const StThreeVectorF& e,
              UInt_t hw, float q, UChar_t c,

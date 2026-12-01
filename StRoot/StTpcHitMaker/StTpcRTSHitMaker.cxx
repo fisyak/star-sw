@@ -720,7 +720,12 @@ Int_t StTpcRTSHitMaker::Make() {
               << ") starting at time bin 0. Skipping event." << endm;
     return kStSkip;
   }
-  if (! IAttr("NoTpxAfterBurner")) StTpcHitMaker::AfterBurner(hitCollection);
+  if (hitCollection && ! IAttr("NoTpxAfterBurner")) {
+    if (GetDate() < 20230101)
+      StTpcHitMaker::AfterBurner(hitCollection);
+    else 
+      StTpcHitMaker::AfterBurner23(hitCollection);
+  }
 #ifdef __BENCHMARK__
   myBenchmark->Stop("StTpcRTSHitMaker::Make");
   myBenchmark->Show("StTpcRTSHitMaker::Make");
