@@ -1,18 +1,19 @@
 #include <utility>
 #include <vector>
 #include <map>
-#include <array>
-#include <algorithm>
-
-#include "StEvent.h"
-#include "StEnumerations.h"
 
 #include "StFttClusterPointMaker.h"
 
+// Every StEvent header is PACKAGE-QUALIFIED on purpose. A bare "StEvent.h"
+// resolves through $STAR's flat include directory, and from there StEvent's own
+// siblings (StEnumerations.h in particular) resolve as $STAR's copies too, so a
+// local change to them is silently ignored in this translation unit and the
+// library fails at dlopen rather than at compile time. Upstream star-sw#706.
+#include "StEvent/StEvent.h"
+#include "StEvent/StEnumerations.h"
 #include "StEvent/StFttRawHit.h"
 #include "StEvent/StFttCluster.h"
 #include "StEvent/StFttPoint.h"
-#include "StEvent/StEvent.h"
 #include "StEvent/StFttCollection.h"
 
 #include "StFttDbMaker/StFttDb.h"
@@ -76,6 +77,22 @@ Int_t StFttClusterPointMaker::Make() {
         return kStOk;
     }
 
+    // GEANT MODE RETURNS BELOW, AND SKIPS TWO THINGS.
+    //
+    // (a) mFttDb is never looked up, so it stays nullptr for the whole job. That
+    //     is safe only because MakeGeantPoints() asks the DB nothing: it takes
+    //     the hit position straight from g2t in global cm and smears it with
+    //     hardcoded constants. Anything added there that needs real geometry --
+    //     a per-strip length, the pentagon offsets, the diagonal frame -- must
+    //     do the dynamic_cast<StFttDb*> below FIRST, or it will dereference null
+    //     on the first event.
+    // (b) the already-has-points guard further down. In data the collection
+    //     comes fresh from StEvent each event; in a sim chain another FTT point
+    //     maker (StFttFastSimMaker, StFttPointMaker) can have run first, and
+    //     this path would then append to its points instead of replacing them.
+    //     Deliberately left alone: the two sim makers are not run together
+    //     today, and changing what a sim chain does is not this PR's business.
+    //
     // if set to use as a fast sim, bypass real data mode
     if (mUseGeantData) {
 
@@ -561,6 +578,18 @@ void StFttClusterPointMaker::MakeGeantPoints() {
         }
 
         point->setCov(covMatrix);
+        // The SCALAR accessors, to match MakeLocalPoints()/MakeGlobalPoints().
+        // Nothing in StRoot reads sigmaX()/sigmaY()/sigmaXY() today -- the only
+        // consumer of an FTT point's errors is StFwdHitLoader, which reads
+        // cov(), and StMuFttPoint carries no error fields at all -- but their
+        // default is -99, not 0, so a future reader would get a NEGATIVE sigma
+        // here and a NaN out of the first sqrt rather than an obviously wrong
+        // number. UNITS: unlike MakeLocalPoints these are already CENTIMETRES,
+        // because g2t positions are cm and this path returns before
+        // MakeGlobalPoints() does the mm->cm rescaling.
+        point->setSigmaX( sqrt(covMatrix[0][0]) );
+        point->setSigmaY( sqrt(covMatrix[1][1]) );
+        point->setSigmaXY( covMatrix[0][1] ); // a covariance, not a sigma: no sqrt
         point->setXYZ(StThreeVectorD(point->x(), point->y(), z));
 
         mFttCollection->addPoint(point);

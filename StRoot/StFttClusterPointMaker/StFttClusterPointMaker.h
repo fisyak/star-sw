@@ -1,16 +1,15 @@
 #ifndef STFTTCLUSTERPOINTMAKER_H
 #define STFTTCLUSTERPOINTMAKER_H
-#include "StMaker.h"
 #include <vector>
-#include <map>
+
+#include "StMaker.h"
+// Not a forward declaration: clustersPerRob below is sized with
+// StFttDb::nRob / nStripOrientations, so the definition has to be complete here.
 #include "StFttDbMaker/StFttDb.h"
 
-
-// class StFttDb;
 class StEvent;
 class StFttCollection;
 class StFttCluster;
-class StFttPoint;
 
 class StFttClusterPointMaker: public StMaker {
 
