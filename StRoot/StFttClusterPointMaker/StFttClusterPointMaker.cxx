@@ -243,7 +243,7 @@ void StFttClusterPointMaker::MakeLocalPoints(UChar_t Rob) {
     }
 
     //loop over x clusters; clustersPerRob[Rob][kFttVertical][iClu_X]
-    for (int iClu_X=0; iClu_X < nClusters_X; iClu_X++) {
+    for (size_t iClu_X=0; iClu_X < nClusters_X; iClu_X++) {
         StFttCluster* clu_x = clustersPerRob[(UChar_t)Rob][oX][iClu_X];
 
         // Off-axis (along-strip) coordinate: the ROW BAND CENTRE. See the note on
@@ -280,7 +280,7 @@ void StFttClusterPointMaker::MakeLocalPoints(UChar_t Rob) {
     }
 
     //loop over y clusters; clustersPerRob[Rob][kFttHorizontal][iClu_Y]
-    for (int iClu_Y=0; iClu_Y < nClusters_Y; iClu_Y++) {
+    for (size_t iClu_Y=0; iClu_Y < nClusters_Y; iClu_Y++) {
         StFttCluster* clu_y = clustersPerRob[(UChar_t)Rob][oY][iClu_Y];
 
         // Off-axis coordinate: the row band centre, exactly as in the vertical loop
@@ -316,7 +316,7 @@ void StFttClusterPointMaker::MakeLocalPoints(UChar_t Rob) {
     }
 
     //loop over dx clusters; clustersPerRob[Rob][kFttDiagonalV][iClu_DX]
-    for (int iClu_DX=0; iClu_DX<nClusters_DX; iClu_DX++){
+    for (size_t iClu_DX=0; iClu_DX<nClusters_DX; iClu_DX++){
         StFttCluster* clu_dx = clustersPerRob[(UChar_t)Rob][oDX][iClu_DX];
 
         point = new StFttPoint();
@@ -362,7 +362,7 @@ void StFttClusterPointMaker::MakeLocalPoints(UChar_t Rob) {
     }
 
     //loop over dy clusters; clustersPerRob[Rob][kFttDiagonalH][iClu_DY]
-    for (int iClu_DY=0; iClu_DY<nClusters_DY; iClu_DY++){
+    for (size_t iClu_DY=0; iClu_DY<nClusters_DY; iClu_DY++){
         StFttCluster* clu_dy = clustersPerRob[(UChar_t)Rob][oDY][iClu_DY];
 
         point = new StFttPoint();
