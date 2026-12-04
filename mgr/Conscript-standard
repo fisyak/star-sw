@@ -46,7 +46,10 @@ my $NOOPTIMIZED = $DEBUG; $NOOPTIMIZED =~ s/-O2//g; $NOOPTIMIZED =~ s/-O//g; pri
 my $CXXFLAGS= $env->{CXXFLAGS}; #print "CXXFLAGS = $CXXFLAGS --------------------------------------------------------------------------------\n";
 if ($STAR_SYS =~ /^al9/ && $ROOT_LEVEL =~ /^5/) {
   $ROOTCINT_CPPFLAGS .= " -D_BITS_TYPES_H=1 -D_STDINT_H=1";
-  $CXXFLAGS.= " -Wno-register";
+  $CXXFLAGS .= " -Wno-register";
+}
+if ( $ROOT_LEVEL =~ /^6/) {
+  $CXXFLAGS .= " -Wno-error=cpp";
 }
 my $EXTRA_CXXFLAGS= $env->{EXTRA_CXXFLAGS}; 
 my $CFLAGS  = $env->{CFLAGS};
@@ -172,13 +175,13 @@ if ( $pkg eq "GenFit"
   #    print "CXXFLAGS = $CXXFLAGS ================================================================================\n";
 } elsif ($pkg =~  /StBTofMatchMaker/ or $pkg =~ /StTofrMatchMaker/) {
   $WarnOff .= " -Wno-error=maybe-uninitialized";
-  $EXTRA_CXXFLAGS .= $WarnOff;xs
+  $EXTRA_CXXFLAGS .= $WarnOff;
 # } elsif ($pkg =~ /StDaqLib/) {
 #   $WarnOff .= " -Wno-error=array-bounds ";
-#   $EXTRA_CXXFLAGS .= $WarnOff;xs
+#   $EXTRA_CXXFLAGS .= $WarnOff;
 } elsif ($pkg =~  /StDbBroker/ or $pkg =~ /StDbLib/) {
   $WarnOff .= "" . $stringop_truncation;
-  $EXTRA_CXXFLAGS .= $WarnOff;xs
+  $EXTRA_CXXFLAGS .= $WarnOff;
 } elsif ($Dir =~ m/StSpinPool/) {
   $WarnOff .= " -Wno-error=maybe-uninitialized";
   $EXTRA_CXXFLAGS .= $WarnOff;
@@ -283,6 +286,7 @@ if ( $pkg eq "GenFit"
   $WarnOff .= " -Wno-isleading-indentation";
   $EXTRA_CXXFLAGS .= $WarnOff;
 }
+
 #if ($ROOT_LEVEL =~ /^6/) {
   if ($pkg eq 'StMuDSTMaker' or $pkg eq 'StHbtMaker' or $pkg eq 'StBFChain') {
     $CPPFLAGS .= " -D__NO_STRANGE_MUDST__";
