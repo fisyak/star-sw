@@ -21,7 +21,7 @@
 /// \author Marian Ivanov, Uni. of Bratislava, ivanov@fmph.uniba.sk
 
 #include <RVersion.h>
-#include <Riostream.h>
+#include <Stiostream.h>
 #include <TCanvas.h>
 #include <TClass.h>
 #include <TF2.h>

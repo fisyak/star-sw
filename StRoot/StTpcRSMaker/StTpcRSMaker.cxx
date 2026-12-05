@@ -949,10 +949,11 @@ Int_t StTpcRSMaker::Make(){  //  PrintInfo();
 			       BField[2]*kilogauss,charge);  
 	StThreeVectorD unit = TrackSegmentHits[iSegHits].dirLS.position().unit();
 	Double_t *cxyz = unit.xyz();
-	TRMatrix L2L(3,3, 
+	Double_t temp[9] = {
 		     cxyz[2], - cxyz[0]*cxyz[2]                  , cxyz[0],
 		     cxyz[0], - cxyz[1]*cxyz[2]                  , cxyz[1],
-		     0.0    ,   cxyz[0]*cxyz[0] + cxyz[1]*cxyz[1], cxyz[2]);
+		     0.0    ,   cxyz[0]*cxyz[0] + cxyz[1]*cxyz[1], cxyz[2]};;
+	TRMatrix L2L(3,3, temp);
 #ifdef __DEBUG__
 	if (Debug() > 11) PrPP(Make,track);
 #endif	
@@ -1127,7 +1128,8 @@ Int_t StTpcRSMaker::Make(){  //  PrintInfo();
 					    xyzC.z()+gRandom->Gaus(0,sigmaL), sector, row);
 	    if (xRange > 0) {
 	      Double_t xR = rs[ie]*xRange;
-	      TRVector xyzRangeL(3, xR*rX, xR*rY, 0.);
+	      Double_t temp[3] = { xR*rX, xR*rY, 0.};
+	      TRVector xyzRangeL(3, temp);
 	      TRVector xyzR(L2L,TRArray::kAxB,xyzRangeL);
 #ifdef __DEBUG__
 	      if (Debug() > 13) {
