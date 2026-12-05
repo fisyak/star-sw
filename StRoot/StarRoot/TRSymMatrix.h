@@ -17,9 +17,11 @@ class TRSymMatrix : public TRArray {
   TRSymMatrix(const TRMatrix& A,ETRMatrixCreatorsOp kop,const TRSymMatrix& S);
   TRSymMatrix(const TRSymMatrix& Q,ETRMatrixCreatorsOp kop,const TRSymMatrix& T);
   TRSymMatrix(const TRMatrix& A,ETRMatrixCreatorsOp kop);
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
 #if !defined(__CINT__) && !defined(__CLING__)
   TRSymMatrix (Int_t nrows, Double_t a0, ...);
 #endif
+#endif /* < ROOT 6.42.00 */
   virtual ~TRSymMatrix() {}
   void  Inverse() { TCL::trsinv(fArray,fArray, fNrows);}
   Int_t GetNrows()  const       {return fNrows;} 

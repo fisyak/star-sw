@@ -5,7 +5,7 @@
 #include "TApplication.h"
 #include "TFile.h"
 #include "TError.h"
-#include "Riostream.h"
+#include "Stiostream.h"
 #include <exception>
 StCloseFileOnTerminate *StCloseFileOnTerminate::fgCloseFileOnTerminate = 0;
 //_________________________________________________________

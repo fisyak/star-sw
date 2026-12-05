@@ -1,4 +1,5 @@
 #include <iomanip>
+#include "Stiostream.h"
 #include "TRMatrix.h"
 #include "TMath.h"
 #include "TError.h"
@@ -30,12 +31,14 @@ TRMatrix::TRMatrix(const TRMatrix &S, Int_t NI, Int_t NJ, Int_t I, Int_t J){
 TRMatrix &TRMatrix::operator=(const TRMatrix &rhs) {
     if (this != &rhs) SetMatrix(rhs.GetNrows(),rhs.GetNcols(),rhs.GetArray());
     return *this;
-  }
-//________________________________________________________________________________
+}
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
+//______________________________________________ __________________________________
 TRMatrix::TRMatrix(Int_t nrows,Int_t ncols,Double_t a0, ...) : 
   TRArray(nrows*ncols), fNrows(nrows), fNcols(ncols) {
   __VA_LIST__(a0);
 }
+#endif /*  < ROOT 6.42.00 */
 //________________________________________________________________________________
 void TRMatrix::SetMatrix(Int_t nrows,Int_t ncols,const  Double_t *array) {   
   fNrows = nrows; fNcols = ncols; Set(fNrows*fNcols,array);

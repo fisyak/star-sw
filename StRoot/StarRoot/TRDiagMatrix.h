@@ -10,9 +10,12 @@ class TRDiagMatrix : public TRArray {
   TRDiagMatrix(Int_t nrows,const Float_t *Array) : TRArray(nrows,Array), fNrows(nrows) {}
   TRDiagMatrix(Int_t nrows,const Char_t *s) : TRArray(nrows,s), fNrows(nrows) {}
   TRDiagMatrix(const TRDiagMatrix& W,ETRMatrixCreatorsOp kop);
+
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
 #if !defined(__CINT__) && !defined(__CLING__)
   TRDiagMatrix (Int_t nrows, Double_t a0, ...);
 #endif
+#endif /*  < ROOT 6.42.00 */
   virtual ~TRDiagMatrix() {}
   void  Inverse() { TCL::trsinv(fArray,fArray, fNrows);}
   Int_t GetNrows()  const       {return fNrows;} 

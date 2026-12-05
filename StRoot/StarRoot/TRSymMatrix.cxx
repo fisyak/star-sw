@@ -5,11 +5,13 @@
 #include "TRDiagMatrix.h"
 #include "TError.h"
 ClassImp(TRSymMatrix);
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
 //________________________________________________________________________________
 TRSymMatrix::TRSymMatrix(Int_t nrows,Double_t a0, ...) : 
   TRArray(nrows*(nrows+1)/2), fNrows(nrows) {
   __VA_LIST__(a0);
 }
+#endif /* < ROOT 6.42.00 */
 //________________________________________________________________________________
 TRSymMatrix::TRSymMatrix(Int_t nrows,const Double_t *Array) : TRArray() {
   fNrows = TMath::Abs(nrows);

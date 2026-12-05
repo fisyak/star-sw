@@ -1,18 +1,23 @@
 #ifndef ROOT_TRArray
 #define ROOT_TRArray
 #include <assert.h>
-#include "Riostream.h"
-#include "Rstrstream.h"
 #include "Rtypes.h" 
 #include "TObject.h"
 #include "TArrayD.h"
 #include "TMath.h"
+#include "TVersionCheck.h"
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
 #include "Varargs.h"
+#include "Stiostream.h"
+#include "Rstrstream.h"
+#endif /* < ROOT 6.42.00 */
 #if ROOT_VERSION_CODE < 331013
 #include "TCL.h"
 #else
 #include "TCernLib.h"
 #endif
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
+
 #if !defined(__CINT__) && !defined(__CLING__)
 #define __VA_LIST__(name) \
   va_list args;     \
@@ -23,6 +28,7 @@
   } \
   va_end(args); 
 #endif
+#endif /*  >= ROOT 6.42.00 */
 
 
 
@@ -41,9 +47,11 @@ class TRArray : public TArrayD {
   };
   TRArray(Int_t N=0):  TArrayD(N), fValid(kTRUE), fIsNotOwn(kFALSE) {}
   //  TRArray(Int_t N,Double_t scalar):  TArrayD(N) {if (scalar != 0) Reset(scalar);}
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
 #if !defined(__CINT__) && !defined(__CLING__)
   TRArray(Int_t N,Double_t a0, ...);
 #endif
+#endif /* < ROOT 6.42.00 */
   TRArray(Int_t N,const Double_t *Array):  TArrayD(N,Array), fValid(kTRUE), fIsNotOwn(kFALSE) {}
   TRArray(Int_t N,const Float_t *Array);
   TRArray(const TRArray &A,const Double_t fA, TRArray &B,const Double_t fB): TArrayD(0), fValid(kTRUE), fIsNotOwn(kFALSE)  {

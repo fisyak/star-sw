@@ -30,9 +30,11 @@ class TRMatrix : public TRArray {
   TRMatrix(const TRMatrix& A, ETRMatrixCreatorsOp kop,const TRSymMatrix &S);
   TRMatrix(const TRSymMatrix &S);
   TRMatrix(const TRMatrix &S, Int_t NI, Int_t NJ=0, Int_t I=1, Int_t J=1);
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
 #if !defined(__CINT__) && !defined(__CLING__)
   TRMatrix(Int_t nrows,Int_t ncols,Double_t a0, ...);
 #endif
+#endif /*  < ROOT 6.42.00 */
   TRMatrix    &operator=(const TRMatrix &rhs);
   virtual ~TRMatrix(){;}
   Int_t GetNrows()  const       {return fNrows;} 

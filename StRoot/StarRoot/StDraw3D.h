@@ -4,7 +4,9 @@
 // *-- Author :    Valery Fine(fine@bnl.gov)   27/04/2008
 
 #include "TObject.h"
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
 #include "Gtypes.h"
+#endif /*  < ROOT 6.42.00 */
 #include "TString.h"
 #include "TMath.h"
 #include <map>

@@ -3,11 +3,14 @@
 #include "TRDiagMatrix.h"
 #include "TError.h"
 ClassImp(TRDiagMatrix);
+#if ROOT_VERSION_CODE < 331013
 //________________________________________________________________________________
 TRDiagMatrix::TRDiagMatrix(Int_t nrows,Double_t a0, ...) : 
   TRArray(nrows), fNrows(nrows) {
   __VA_LIST__(a0);
 }
+#endif /*  < ROOT 6.42.00 */
+
 //________________________________________________________________________________
 TRDiagMatrix::TRDiagMatrix(const TRDiagMatrix& S,ETRMatrixCreatorsOp kop) {
   Int_t i;

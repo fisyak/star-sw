@@ -1,12 +1,8 @@
-#include <stdarg.h>
+#include <cstdarg>
+#include <iostream>
 #include <iomanip>
 #include "TRArray.h"
 #include "TString.h"
-#if ROOT_VERSION_CODE < 331013
-#include "TCL.h"
-#else
-#include "TCernLib.h"
-#endif
 #include "TObjString.h"
 #include "TObjArray.h"
 using namespace std;
@@ -15,10 +11,13 @@ ClassImp(TRArray);
 TRArray::TRArray(Int_t N,const Float_t *Array):  TArrayD(N), fValid(kTRUE), fIsNotOwn(kFALSE) {
   TCL::ucopy(Array,fArray,N);
 }
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
 //________________________________________________________________________________
 TRArray::TRArray(Int_t N,Double_t va_(a0), ...) : TArrayD(N), fValid(kTRUE), fIsNotOwn(kFALSE) {
   __VA_LIST__(a0);
 }
+#endif /* < ROOT 6.42.00 */
+
 //________________________________________________________________________________
 TRArray::TRArray(Int_t N,const Char_t *s): TArrayD(N), fValid(kTRUE), fIsNotOwn(kFALSE) {
   static TString separator = "([^\t ;,]+)";

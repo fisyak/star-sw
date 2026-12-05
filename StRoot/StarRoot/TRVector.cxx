@@ -47,10 +47,12 @@ TRVector::TRVector(const TRSymMatrix &S, ETRMatrixCreatorsOp kop,const TRVector&
 //________________________________________________________________________________
 TRVector::TRVector(const TRVector& A, ETRMatrixCreatorsOp kop,const TRSymMatrix &S) :
     TRMatrix(A,kop,S) {;}
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
 //________________________________________________________________________________
 TRVector::TRVector(Int_t nrows,Double_t a0, ...) : TRMatrix(nrows,1) {
   __VA_LIST__(a0);
 } 
+#endif /* < ROOT 6.42.00 */
 //________________________________________________________________________________
 TRVector::TRVector(const TVector3& A) :TRMatrix(3,1) {
   Double_t xyz[3];

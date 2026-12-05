@@ -28,9 +28,12 @@ class TRVector : public TRMatrix {
   friend TRVector operator+(Double_t scalar, const TRVector &source) {TRVector s(source); s += scalar; return s;}
   friend TRVector operator-(const TRVector &source, Double_t scalar) {TRVector s(source); s -= scalar; return s;}
   friend TRVector operator-(Double_t scalar, const TRVector &source) {TRVector s(source); s -= scalar; return s;}
+
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
 #if !defined(__CINT__) && !defined(__CLING__)
   TRVector(Int_t nrows,Double_t a0, ...);
 #endif
+#endif /* < ROOT 6.42.00 */
   virtual ~TRVector(){}
   ETRMatrixType GetMatrixType() const {return kVector;}
   //  void Add(const TRMatrix& A, ETRMatrixCreatorsOp kop,con.xst  TRVector& B); 
