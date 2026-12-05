@@ -15,7 +15,7 @@
 #include <TVirtualMC.h>
 #include <TLorentzVector.h>
 
-#include <Riostream.h>
+#include <Stiostream.h>
 
 ClassImp(TG3Application)
 

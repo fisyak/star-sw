@@ -1,7 +1,7 @@
 // $Id: StMCSimplePrimaryGenerator.cxx,v 1.2 2010/10/26 19:39:57 jwebb Exp $
 #include <stdio.h>
 #include <assert.h>
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "StMCSimplePrimaryGenerator.h"
 #include "TString.h"
 #include "TDatabasePDG.h"

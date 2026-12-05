@@ -1,6 +1,6 @@
 // $Id: StarMCParticle.cxx,v 1.1.1.1 2008/12/10 20:45:52 fisyak Exp $
 #include "StarMCParticle.h"
-#include "Riostream.h"
+#include "Stiostream.h"
 
 using namespace std;
 
