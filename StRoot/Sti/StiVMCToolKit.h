@@ -1,7 +1,7 @@
 #ifndef StiVMCToolKit_h
 #define StiVMCToolKit_h
 #include <vector>
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TString.h"
 #include "TGeoManager.h"
 #include "TGeoPhysicalNode.h"

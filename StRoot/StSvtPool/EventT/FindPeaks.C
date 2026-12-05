@@ -14,7 +14,7 @@
 //  root > .x peaks.C(-20)
 //
 //Author: Rene Brun
-#include "Riostream.h"
+#include "Stiostream.h"
 #include <stdio.h>
 #include "TSystem.h"
 #include "TCanvas.h"

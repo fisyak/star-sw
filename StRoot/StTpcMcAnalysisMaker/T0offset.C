@@ -11,7 +11,7 @@
 #include "TROOT.h"
 #include "TSystem.h"
 #include "TMath.h"
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TH1.h"
 #include "TH2.h"
 #include "TFile.h"

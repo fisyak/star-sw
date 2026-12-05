@@ -60,7 +60,7 @@ end
 #if !defined(__CINT__) || defined(__MAKECINT__)
 #include <assert.h>
 #include <map>
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TH1.h"
 #include "TH2.h"
 #include "TH3.h"
@@ -71,7 +71,7 @@ end
 #include "TF1.h"
 #include "TF2.h"
 #include "TLegend.h"
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TSystem.h"
 #include "TMath.h"
 #include "TGraphErrors.h"

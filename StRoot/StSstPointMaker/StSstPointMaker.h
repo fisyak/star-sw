@@ -53,7 +53,7 @@
  */
 #ifndef STAR_StSstPointMaker
 #define STAR_StSstPointMaker
-#include "Riostream.h"
+#include "Stiostream.h"
 #ifndef StMaker_H
 #include "StMaker.h"
 #endif

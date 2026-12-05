@@ -8,7 +8,7 @@
 //
 #ifndef laserino_H
 #define laserino_H
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TString.h"
 struct RaftPosition_t {
   Int_t Raft, Sector;

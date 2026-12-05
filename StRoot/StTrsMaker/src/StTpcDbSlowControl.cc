@@ -44,7 +44,7 @@
         using std::invalid_argument;
 #   endif
 #endif
-#include "Riostream.h"
+#include "Stiostream.h"
 using std::cerr;
 using std::ios;
 

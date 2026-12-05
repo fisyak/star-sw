@@ -15,7 +15,7 @@
 #if !defined(__CINT__) || defined(__MAKECINT__)
 #include <stdio.h>
 #include <string.h>
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TString.h"
 #include "TMath.h"
 #include "TROOT.h"

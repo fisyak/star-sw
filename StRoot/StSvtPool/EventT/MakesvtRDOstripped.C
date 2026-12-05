@@ -9,7 +9,7 @@
 #endif
 //________________________________________________________________________________
 #if !defined(__CINT__) || defined(__MAKECINT__)
-#include "Riostream.h"
+#include "Stiostream.h"
 #include <stdio.h>
 #include <string.h>
 #include "TROOT.h"

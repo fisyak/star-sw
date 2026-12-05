@@ -620,6 +620,7 @@
 #include "TPGON.h"
 #include "TPCON.h"
 #include "TELTU.h"
+#include "TRotMatrix.h"
 //     #include "THYPE.h"
 #include "TGTRA.h"
 #include "TCTUB.h"

@@ -1,7 +1,7 @@
 #ifndef PI0ANALYSIS_H
 #define PI0ANALYSIS_H
 
-#include <Riostream.h>
+#include <Stiostream.h>
 
 #include <TObject.h>
 #include <TClonesArray.h>

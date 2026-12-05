@@ -2,7 +2,7 @@
 //   example of macro to read data from an ascii file and
 //   create a root file with an histogram and an ntuple.
 gROOT->Reset();
-#include "Riostream.h"
+#include "Stiostream.h"
  
 ifstream in0;
 

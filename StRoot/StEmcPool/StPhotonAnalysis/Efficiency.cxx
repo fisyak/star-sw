@@ -14,7 +14,7 @@
 #include <TVector3.h>
 #include <TLorentzVector.h>
 #include <TMath.h>
-#include <Riostream.h>
+#include <Stiostream.h>
 
 #include <StEmcPool/StPhotonCommon/MyEvent.h> 
 #include <StEmcPool/StPhotonCommon/MyPoint.h> 

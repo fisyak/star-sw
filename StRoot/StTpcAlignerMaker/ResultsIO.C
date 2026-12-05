@@ -16,7 +16,7 @@
 #endif
 //________________________________________________________________________________
 #if !defined(__CINT__) || defined(__MAKECINT__)
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TROOT.h"
 #include "TSystem.h"
 #include "TMath.h"
@@ -56,7 +56,7 @@
 //#include "StTpcAlignerMaker/IOSectorParPass22.h"   /* Half step, with angles, from Pass21 */
 #endif
 #include "THStack.h"
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "Rtypes.h"
 #include "TString.h"
 #include "TMath.h"

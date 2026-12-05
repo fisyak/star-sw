@@ -10,7 +10,7 @@
 #include "TRSymMatrix.h"
 #include "HftT.h"
 #include "TKey.h"
-#include "Riostream.h"
+#include "Stiostream.h"
 ClassImp(HftT);
 static Int_t _debug = 0;
 struct Geometry_t {

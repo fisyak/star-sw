@@ -1,6 +1,6 @@
 //#define TSPECTRA
 #if !defined(__CINT__) || defined(__MAKECINT__)
-#include "Riostream.h"
+#include "Stiostream.h"
 #include <stdio.h>
 #include "TSystem.h"
 #include "TMath.h"

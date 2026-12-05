@@ -9,7 +9,7 @@
 //                                                                      //
 //////////////////////////////////////////////////////////////////////////
 
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TObject.h"
 #include "TClonesArray.h"
 #include "StTpcPixel.h"

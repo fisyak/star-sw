@@ -13,7 +13,7 @@
 #endif
 //________________________________________________________________________________
 #if !defined(__CINT__) || defined(__MAKECINT__)
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TROOT.h"
 #include "TSystem.h"
 #include "TMath.h"

@@ -79,7 +79,7 @@
  **************************************************************************/
 #ifndef StVertex_hh
 #define StVertex_hh
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "StMeasuredPoint.h"
 #include "StEnumerations.h"
 #include "StMatrixF.hh"

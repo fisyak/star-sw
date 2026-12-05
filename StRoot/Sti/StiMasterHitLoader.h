@@ -3,7 +3,7 @@
 #include <assert.h>
 #include <stdexcept>
 #include <vector>
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "StiHitLoader.h"
 #include "Sti/StiTrackContainer.h"
 #include "StEvent.h"

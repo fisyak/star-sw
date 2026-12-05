@@ -9,7 +9,7 @@
 // Based on StChallenger by                                             //
 // Alexandre V. Vaniachine <AVVaniachine@lbl.gov>                       //
 //////////////////////////////////////////////////////////////////////////
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TROOT.h"
 #include "TClass.h"
 #include "StGridCollector.h"

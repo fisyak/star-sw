@@ -4,7 +4,7 @@
 #include <TNamed.h>
 #include <TList.h>
 #include <TGraph.h>
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "vector"
 
 // ROOT classes
@@ -25,7 +25,7 @@
 #include "TCanvas.h"
 #include "TGraphErrors.h"
 #include "TProfile.h"
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TSystem.h"
 #include "TInterpreter.h"
 

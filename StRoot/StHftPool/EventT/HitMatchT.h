@@ -1,7 +1,7 @@
 #ifndef HitMatchT_h
 #define HitMatchT_h
 
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TObject.h"
 #include "TString.h"
 class HitMatchT : public TObject

@@ -30,7 +30,7 @@ root.exe 'lMuDst.C(-1,"st_physics_20180009_raw_1500003,1,4893.MuDst.root","RMuDs
 root.exe 'lMuDst.C(-1,"st_physics_20180009_raw_1500003,1,4893.MuDst.root","RMuDst,mysql,magF,eemcDb,emcAtoE,Epc,nodefault,picoWrite,PicoVtxDefault,quiet,PicoVtxFXT,FXT")'  'makePicoDst.C("y2019")'
  */
 #include "TSystem.h"
-#include "Riostream.h"
+#include "Stiostream.h"
 #if !defined(__CINT__) &&  !defined(__CLING__)
 #include "StChain/StMaker.h"
 #include "StBFChain/StBFChain.h" 

@@ -8,7 +8,7 @@
 #ifndef StMessageStream
 #define StMessageStream
 
-#include "Riostream.h"
+#include "Stiostream.h"
 
 static std::ostream& myout(std::cout);
 static std::ostream& myerr(std::cerr);

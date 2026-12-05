@@ -12,7 +12,7 @@
 #include "TChain.h"
 #include "TFile.h"
 #include "TRef.h"
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TBase.h"
 class HybridFit_t;
 class TT : public TBase {

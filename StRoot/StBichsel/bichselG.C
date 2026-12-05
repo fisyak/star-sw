@@ -73,7 +73,7 @@
 #endif
 //________________________________________________________________________________
 #if !defined(__CINT__) || defined(__MAKECINT__)
-#include "Riostream.h"
+#include "Stiostream.h"
 #include <stdio.h>
 #include "TF1.h"
 #include "TMath.h"

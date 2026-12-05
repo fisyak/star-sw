@@ -131,7 +131,7 @@
  */
 #ifndef STAR_StSsdPointMaker
 #define STAR_StSsdPointMaker
-#include "Riostream.h"
+#include "Stiostream.h"
 #ifndef StMaker_H
 #include "StMaker.h"
 #endif

@@ -4,7 +4,7 @@
 #include <TNamed.h>
 #include <TList.h>
 #include <TGraph.h>
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "vector"
 
 // ROOT classes

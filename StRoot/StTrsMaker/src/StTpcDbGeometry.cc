@@ -56,7 +56,7 @@
 #ifndef ST_NO_EXCEPTIONS
 #include <stdexcept>
 #endif
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "SystemOfUnits.h"
 #ifndef ST_NO_NAMESPACES
 using namespace units;

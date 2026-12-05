@@ -10,7 +10,7 @@
 //#if !defined(__CINT__) && !defined(__CLING__) && defined(__MAKECINT__)
 // code that should be seen ONLY by the compiler
 
-#include "Riostream.h"
+#include "Stiostream.h"
 #include <stdio.h>
 #include "TSystem.h"
 #include "TMath.h"

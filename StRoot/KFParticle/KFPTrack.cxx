@@ -22,7 +22,7 @@
 #include "KFPTrack.h"
 
 #ifdef __ROOT__
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TString.h"
 #include "TMath.h"
 #endif

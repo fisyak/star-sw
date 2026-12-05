@@ -2,7 +2,7 @@
 // Compare with Kolmogorov test set of QA Histogram into *.hist.root files
 //________________________________________________________________________________
 #if !defined(__CINT__) || defined(__MAKECINT__)
-#include "Riostream.h"
+#include "Stiostream.h"
 #include <stdio.h>
 #include "TROOT.h"
 #include "TSystem.h"

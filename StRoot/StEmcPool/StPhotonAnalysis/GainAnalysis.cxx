@@ -6,7 +6,7 @@
 #include <TFile.h>
 #include <TCanvas.h>
 #include <TVector3.h>
-#include <Riostream.h>
+#include <Stiostream.h>
 #include <TMath.h>
 
 #include <StEmcPool/StPhotonCommon/MyEvent.h> 

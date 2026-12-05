@@ -1,6 +1,6 @@
 #ifndef __StTPCCAInterface_h__
 #define __StTPCCAInterface_h__
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TPCCATracker/AliHLTTPCCAGBTracker.h"
 #include "TPCCATracker/AliHLTTPCCAGBTracker.h"
 #include "Sti/StiTrackContainer.h"

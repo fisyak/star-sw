@@ -36,7 +36,7 @@
 #include "TRVector.h"
 #include "TRMatrix.h"
 	       // ROOT
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TROOT.h"
 #include "TSpectrum2.h"
 #include "TCanvas.h"

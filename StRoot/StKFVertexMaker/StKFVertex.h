@@ -1,7 +1,7 @@
 #ifndef __StKFVertex_h__
 #define __StKFVertex_h__
 // $Id: StKFVertex.h,v 2.5 2015/12/20 01:06:39 fisyak Exp $
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TObject.h"
 #include "TList.h"
 #include "StKFTrack.h"

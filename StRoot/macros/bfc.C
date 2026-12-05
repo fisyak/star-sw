@@ -10,6 +10,7 @@
 #if defined(__CLING__)
 #pragma cling load("StarRoot")
 //#pragma cling load("libmysqlclient")
+#pragma cling load("libTable")
 #pragma cling load("St_base")
 //#pragma cling load("liblog4cxx")
 //#pragma cling load("libStStarLogger")

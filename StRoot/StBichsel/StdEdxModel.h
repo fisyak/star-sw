@@ -1,7 +1,7 @@
 #ifndef StdEdxModel_h
 #define StdEdxModel_h
 #include <assert.h>
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TROOT.h"
 #include "TSystem.h"
 #include "TMath.h"

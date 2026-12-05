@@ -8,7 +8,7 @@
 #include "TRMatrix.h"
 #include "TRSymMatrix.h"
 #include "T.h"
-#include "Riostream.h"
+#include "Stiostream.h"
 ClassImp(TT);
 struct Geometry_t {
   Int_t Barrel;

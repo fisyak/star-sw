@@ -5,7 +5,7 @@
 //
 #if !defined(__CINT__) || defined(__MAKECINT__)
 //#include <ostream>
-#include "Riostream.h"
+#include "Stiostream.h"
 #include <stdio.h>
 #include "TROOT.h"
 #include "TSystem.h"

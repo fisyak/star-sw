@@ -10,7 +10,7 @@
 #include <assert.h>
 #include <map>
 #include <utility>
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "Rtypes.h"
 #include "TROOT.h"
 #include "TSystem.h"
