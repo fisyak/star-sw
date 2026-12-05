@@ -82,6 +82,7 @@ $CPPPATH .= $main::PATH_SEPARATOR . $env->{Packages}->{MYSQL}->{INCDIR};
 $CPPPATH .= $main::PATH_SEPARATOR . $env->{ENV}->{CERN_ROOT} . "/include";
 $CPPPATH .= $main::PATH_SEPARATOR . $env->{ENV}->{CERN_ROOT} . "/src/pawlib/paw/ntuple";
 $CPPPATH .= $main::PATH_SEPARATOR . $env->{Packages}->{ROOT}->{INCDIR};
+$CPPPATH .= $main::PATH_SEPARATOR . $INCLUDE;
 $CPPFLAGS  .= " -DCERNLIB_DZDOC -DCERNLIB_NONEWL -DCERNLIB_SHL -DCERNLIB_HADRON -DCERNLIB_BSLASH -DCERNLIB_HIGZ -DCERNLIB_CG";
 my $DEBUG = $env->{DEBUG}; $DEBUG = "-g";
 my $FDEBUG = $env->{FDEBUG}; $FDEBUG = $DEBUG;
