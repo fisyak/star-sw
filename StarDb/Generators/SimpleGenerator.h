@@ -1,5 +1,5 @@
 #ifndef __ROOTCINT__
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TMath.h"
 #include "TDatabasePDG.h"
 #include "TSystem.h"

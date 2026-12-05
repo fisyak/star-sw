@@ -1,5 +1,5 @@
 #ifndef __CINT__
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TString.h"
 #include "tables/St_starTriggerDelay_Table.h"
 #endif

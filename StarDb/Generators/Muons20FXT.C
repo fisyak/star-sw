@@ -1,6 +1,6 @@
-#include "Riostream.h"
+#include "Stiostream.h"
 #include "TMath.h"
-#ifndef __CINT__
+#if !defined( __CINT__ ) && ! defined(__CLING__)
 // #include "StarVMC/geant3/TGeant3/TGeant3f77.h"
 // #include "StarVMC/geant3/TGeant3/TGeant3TGeo.h"
 // #include "StarVMC/geant3/TGeant3/TGeant3.h"
@@ -8,6 +8,10 @@
 // #include "StarVMC/StarVMCApplication/StarVMCApplication.h"
 // #include "StarVMC/StarVMCApplication/StarMCPrimaryGenerator.h"
 // #include "StarVMC/StarVMCApplication/StarMCSimplePrimaryGenerator.h"
+#endif
+#if defined(__CLING__)
+#pragma cling load("StVMCMaker")
+#pragma cling load("StarVMCApplication")
 #endif
 TDataSet *CreateTable() {
   Int_t    iD     =   6; 
@@ -20,7 +24,7 @@ TDataSet *CreateTable() {
   Double_t Zlow   = 200; 
   Double_t Zhigh  = 200; 
   Int_t    Npart  =  20;
-#ifdef __CINT__
+#if !defined( __CINT__ ) && ! defined(__CLING__)
   if ( gClassTable->GetID("TGiant3") >= 0) { // root4star
     if (gClassTable->GetID("St_geant_Maker") < 0) {
       cout << "You have to use root4star with St_geant_Maker already loaded" << endl; 
