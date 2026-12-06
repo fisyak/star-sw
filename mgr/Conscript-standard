@@ -1144,6 +1144,7 @@ if ($pkg =~ /^StStarLogger$/) {
 if ($pkg =~ /^Ag.*Geometry/){# and  $STAR_SYS =~ /sl.._gcc485/ ) {
   printf( "Run Conscript-standard in %-45s  for %-32s %s\n", $Dir,
 	  $pkg, $WarnOff )	unless ($param::quiet);
+  extra_cxxflag_print($pkg,$CXXFLAGS);
   my @versionList = ();
   my %tagList = ();
   my %xgeomList = ();
@@ -1527,6 +1528,7 @@ if ( $#src > -1 ) {
   my  $envPlain = $env2;
    printf( "Run Conscript-standard in %-45s  for %-32s %s\n", $Dir, $PKG, $WarnOff )
      unless ($param::quiet);
+  extra_cxxflag_print($PKG,$WarnOff . " " . $EXTRA_CXXFLAGS);
   if ($LIBPKG) {
     Library $env2 $LIBPKG, @src;
     Install $env2 $LIB,    $LIBPKG;
@@ -1549,6 +1551,7 @@ if ( $#src > -1 ) {
 #      $SO_PKG_PLAIN = $libPrefix . $pkg . "NoDict";
       $SO_PKG_PLAIN = $pkg . "NoDict";
       printf( "Run Conscript-standard in %-45s  for %-32s %s\n", $Dir, $SO_PKG_PLAIN, $WarnOff );
+      extra_cxxflag_print($pkg,$WarnOff . " " . $EXTRA_CXXFLAGS);
       $SO_PKG_PLAIN .= "." . $env2->{SUFSOLIB};
     }
     if ($pkg =~ m/^geometry/ ){
@@ -1560,6 +1563,7 @@ if ( $#src > -1 ) {
     if ($pkg =~ m/^StGenericVertexMaker$/) { # For Stv no Sti 
       $SO_PKG_PLAIN = $libPrefix . $pkg . "NoSti";
       printf( "Run Conscript-standard in %-45s  for %-32s %s\n", $Dir, $SO_PKG_PLAIN, $WarnOff );
+      extra_cxxflag_print($pkg,$WarnOff . " " . $EXTRA_CXXFLAGS);
       if ($DEBUG =~ /-O/ and $STAR_SYS =~ /gcc485/) { # hack for ScintHitList
 	$envNoDeb = $env->clone('DEBUG' => $NOOPTIMIZED, 
 				'CPPPATH'  => $CPPPATH
@@ -1747,6 +1751,7 @@ sub script::Tables {
       my $LIBPKGT = $SO_PKGT;
       printf( "Run Conscript-standard in %-45s  for %-32s %s\n", $Dir,
 	      $PKGT, $WarnOff )	unless ($param::quiet);
+      extra_cxxflag_print($PKGT,$WarnOff . " " . $EXTRA_CXXFLAGS);
       my $ROOTCINT_CPP =
 	$INCLUDE . $main::PATH_SEPARATOR . $INCLUDE . "/tables";
       $ROOTCINT_CPP .= $main::PATH_SEPARATOR . $env1->{ENV}->{ROOTSRC};
@@ -1819,6 +1824,7 @@ sub script::TablesCLING {
     } else {
       printf( "Run Conscript-standard in %-45s  for %-32s %s\n", $Dir,
 	      $PKGT, $WarnOff )	unless ($param::quiet);
+      extra_cxxflag_print($PKGT,$WarnOff . " " . $EXTRA_CXXFLAGS);
     }
   } else {
     return;
@@ -1863,4 +1869,15 @@ sub script::TablesCLING {
     LinkedModule $env3 $SO_PKGT, @sourcesT;
     Install $env3 $LIB, $SO_PKGT;
   }
+}
+#________________________________________________________________________________
+sub script::extra_cxxflag_print($$) {
+  my ($pkg,$warn) = @_;
+  $warn =~ s/disable -Werror//;
+#   if ($warn ne " ") {
+#     my $warnfile = "wanroff.txt";
+#     open (OUT, ">>$warnfile") or die "Cannot open $warnfile";
+#     print OUT "$pkg : $warn\n";
+#     close (OUT);
+#   }
 }
