@@ -14,8 +14,8 @@
 //////////////////////////////////////////////////////////////////////////
 
 // #include "StTypeDefs.h"
-#include <TObject.h>
-#include <Gtypes.h>
+#include "TObject.h"
+#include "Rtypes.h"
 
 class StObjArray;
 class StGlobalTrack;

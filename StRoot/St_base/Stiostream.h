@@ -33,7 +33,15 @@
 */
 #ifndef STIOSTREAM_H
 #define STIOSTREAM_H
+#include "TVersionCheck.h"
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
 #include "Riostream.h"
+#else /*  >= ROOT 6.42.00 */
+#   include <fstream>
+#   include <iostream>
+#   include <iomanip>
+    using namespace std;
+#endif /* < ROOT 6.42.00 */
 /* using namespace std; */
 using std::istream;
 using std::ostream;

@@ -9,7 +9,12 @@
 #ifndef STSSTREAM_H
 #define STSSTREAM_H
 #include <ctype.h>
+#include "TVersionCheck.h"
+#if ROOT_VERSION_CODE < 403968 /* < ROOT 6.42.00 */
 #include "Rstrstream.h"
+#else /*  >= ROOT 6.42.00 */
+#    include <sstream>
+#endif /* < ROOT 6.42.00 */
 #ifdef R__SSTREAM
 using std::streamsize;
 
