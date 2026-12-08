@@ -365,7 +365,7 @@ select firstInnerSectorAnodeWire,lastInnerSectorAnodeWire,numInnerSectorAnodeWir
       fgTimeShape3[io]->GetYaxis()->SetTitle("signal");
       fgTimeShape3[io]->SetNpx(200);
       fgTimeShape3[io]->Save(timeBinMin*TimeBinWidth,timeBinMax*TimeBinWidth, 0,0,0,0);
-      if (GetTFile()) fgTimeShape3[io]->Write();
+      if (GetTFile()) GetTFile()->Add(fgTimeShape3[io]);
     }
     if (! fgTimeShape0[io]) {// new electronics only integration
       fgTimeShape0[io] = new TF1(Form("TimeShape0%s",Names[io]),
@@ -379,7 +379,7 @@ select firstInnerSectorAnodeWire,lastInnerSectorAnodeWire,numInnerSectorAnodeWir
       fgTimeShape0[io]->GetYaxis()->SetTitle("signal"); 
       fgTimeShape3[io]->SetNpx(200);
       fgTimeShape0[io]->Save(timeBinMin*TimeBinWidth,timeBinMax*TimeBinWidth, 0,0,0,0);
-      if (GetTFile()) fgTimeShape0[io]->Write();
+      if (GetTFile()) GetTFile()->Add(fgTimeShape0[io]);
     }
     //                             w       h         s      a       l   i
     //  Double_t paramsI[6] = {0.2850, 0.2000,  0.4000, 0.0010, 1.1500, 0};
@@ -426,7 +426,7 @@ select firstInnerSectorAnodeWire,lastInnerSectorAnodeWire,numInnerSectorAnodeWir
 	Double_t x = 2.5;//cm   xmaxP;
 	mPadResponseFunction[io][sector-1]->SetRange(-x,x);
 	mPadResponseFunction[io][sector-1]->Save(xminP,xmaxP,0,0,0,0);
-	if (GetTFile()) mPadResponseFunction[io][sector-1]->Write();
+	if (GetTFile()) GetTFile()->Add(mPadResponseFunction[io][sector-1]);
       }
        // check if the function has been created
       Double_t paramsRow[6] = {0};
@@ -474,7 +474,7 @@ select firstInnerSectorAnodeWire,lastInnerSectorAnodeWire,numInnerSectorAnodeWir
 	}
 	mChargeFraction[io][sector-1]->SetRange(-x,x);
 	mChargeFraction[io][sector-1]->Save(xminP,xmaxP,0,0,0,0); 
-	if (GetTFile()) mChargeFraction[io][sector-1]->Write();
+	if (GetTFile()) GetTFile()->Add(mChargeFraction[io][sector-1]);
       }
       Int_t l = 0;
       if (St_tpcAltroParamsC::instance()->Table()->GetNRows() > sector) l = sector - 1;
@@ -545,7 +545,7 @@ select firstInnerSectorAnodeWire,lastInnerSectorAnodeWire,numInnerSectorAnodeWir
       }
       mShaperResponses[io][sector-1]->SetRange(timeBinMin,t);
       mShaperResponses[io][sector-1]->Save(timeBinMin,t,0,0,0,0);
-      if (GetTFile()) mShaperResponses[io][sector-1]->Write();
+      if (GetTFile()) GetTFile()->Add(mShaperResponses[io][sector-1]);
     } // sector
   } // io
   if (Debug()) Print();
