@@ -1728,14 +1728,8 @@ void StBFChain::SetFlags(const Char_t *Chain)
       }
       if (GetOption("GenIn")) SetOption("AgStar","GenIn,TGiant3");
     } else {                                  // root
-      if (GetOption("fzin") || GetOption("fzinSDT")) {
-	gMessMgr->Error() << "Option fzin cannot be used in root.exe. Use root4star" << endm;
-	abort();
-      }
-      if (GetOption("ntin")) {
-	gMessMgr->Error() << "Option ntin cannot be used in root.exe. Use root4star" << endm;
-	abort();
-      }
+      if (GetOption("fzin") || GetOption("fzinSDT")) 	assert(0 && "Option fzin cannot be used in root.exe. Use root4star");
+      if (GetOption("ntin"))                     	assert(0 && "Option ntin cannot be used in root.exe. Use root4star");
       if (! (GetOption("Stx") )) {
 	if (GetOption("gstar") || GetOption("pythia")) {
 	  SetOption("VMC","Default,-TGiant3,gstar");
@@ -1763,19 +1757,10 @@ void StBFChain::SetFlags(const Char_t *Chain)
       //      if (GetOption("Stx") && ! GetOption("simu")) SetOption("VmcPassive","Stx,-simu");
     }
     if (GetOption("ITTF") && ! (GetOption("Sti") || GetOption("StiCA") || GetOption("Stx"))) {
-      TString STAR_LEVEL(gSystem->Getenv("STAR_LEVEL"));
-      if (STAR_LEVEL == ".DEV2")  SetOption("StiCA","Default,ITTF");
-      else                        SetOption("Sti"  ,"Default,ITTF");
+      SetOption("StiCA","Default,ITTF");
     }  
-#if 0
-    if (TString(SAttr("GeneratorFile")) != "") {
-      SetOption("geant","GeneratorFile");
-      SetOption("-fzin","GeneratorFile");
-      SetOption("-fzinSDT","GeneratorFile");
-    }
-#endif
+    if (! GetOption("AgML") && ! GetOption("VmcGeo") && ! GetOption("Agi")) SetOption("Agi","Default Geometry");
   }
-  if (! GetOption("AgML") && ! GetOption("VmcGeo") && ! GetOption("Agi")) SetOption("Agi","Default Geometry");
   if (!GetOption("Eval") && GetOption("AllEvent"))  SetOption("Eval","-Eval,AllEvent");
   if ( GetOption("Stx") && ! GetOption("KeepStiLib")) {
     for (k = 1; k<fNoChainOptions;k++) {
