@@ -16,9 +16,9 @@ void lMuDst(Int_t Last = -2, const Char_t *input = "", const Char_t *copt = "StE
   }
 #if !defined(__CLING__)
   gROOT->LoadMacro("bfc.C");
-  bfc(-1,Chain,input,ofile,tfile); 
+  bfc(Last,Chain,input,ofile,tfile); 
 #else
-  StBFChain* chain = bfc(-1,Chain,input,ofile,tfile); 
+  StBFChain* chain = bfc(Last,Chain,input,ofile,tfile); 
 #endif
   if (Last < 0) return;
   gSystem->Load("libEG");
