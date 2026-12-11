@@ -1,5 +1,6 @@
 /*
-  root.exe  lMuDst.C Pico.C+
+  root.exe  'lMuDst.C(0, "*picoDst.root", "RpicoDst,detDb,LdEdxY2,quiet,nodefault","picoAna.root")', Pico.C+
+  root.exe  'lMuDst.C(0, "../21028013A.list", "RpicoDst,detDb,LdEdxY2,quiet,nodefault","picoAna.root")', Pico.C+
   
   PicoDst->Draw("Track->gMom().Phi():Track->gMom().Eta()","Track->isPrimary()&&Track->nHits()>15&&Track->charge()<0","colz")
   gStyle->SetOptStat(0)
@@ -14,7 +15,7 @@
   l->Draw()
   l->AddEntry(N_pfx,"Negative")
 */
-#define __VxOnly__
+//#define __VxOnly__
 //#define DEBUG
 //#define __TFG__VERSION__
 #if !defined(__CINT__) || defined(__MAKECINT__)
@@ -67,6 +68,7 @@
 #include "StProbPidTraits.h"
 #include "StdEdxY2Maker/dEdxHist.h"
 #include "StdEdxY2Maker/StTrackCombPiD.h"
+#include "StBFChain.h"
 #undef  StMessMgr
 #undef ClassStMessMgr
 #else
@@ -176,6 +178,15 @@ enum EVar {
   kZ,
   NoDim
 };
+#ifdef __TFG__VERSION__
+#define  __Use_dNdx__
+#define __fit__
+#endif /* __TFG__VERSION__ */
+#ifdef     __Use_dNdx__
+  enum  {kTotalMethods = 3};
+#else
+  enum  {kTotalMethods = 1};
+#endif
 TLegend *leg = 0;
 #ifndef __APPLE__
 Int_t nPng = 0;
@@ -231,22 +242,13 @@ Int_t IndexH(const Char_t *name) {
   //  if (index >= 0) cout << "Found " << Name << "\t" << PidNames[index] << "\tindex\t" << index << endl;      
   return index;
 }
-#if 1
 //________________________________________________________________________________
-void Pico(const Char_t *files ="./*.picoDst.root",
-	      const Char_t *Out = "Pico.root"){
-#ifndef __CINT__
-  //  static const Double_t sigmaB[2] = {6.26273e-01, -5.80915e-01}; // Global Tracks, wrt Bichsel
-  if (!m_Bichsel) {
-    gSystem->Load("libStBichsel"); 
-    gSystem->Load("libStarClassLibrary");  
-    m_Bichsel = Bichsel::Instance();
-    StdEdxModel::instance();
-  }
-  if (! gRandom) new TRandom();
-  TString OutFName(Out);
+void Pico() {
+  StBFChain *chain = (StBFChain*)  StMaker::GetTopChain();
+  if (! chain) return; 
+  fOut = chain->GetTFile();
   if (fOut) fOut->cd();
-  else      fOut = new TFile(OutFName,"RECREATE");
+  else      return;
   Double_t zMin  = -220, zMax  = 220, dZ  = 0.2;      // 0.20 cm
   Double_t zMin1 =  195, zMax1 = 205, dZ1 = 0.0050;; // 0.005 cm
   Int_t nbins = (zMax - zMin)/dZ + (zMax1 - zMin1)/dZ1 + 1;
@@ -264,31 +266,26 @@ void Pico(const Char_t *files ="./*.picoDst.root",
   Int_t      nZBins = 200;
   Double_t ZdEdxMin = -5;
   Double_t ZdEdxMax =  5;
-  TH1F *VxZ     = new TH1F("VxZ","Vertex Z",i-1, Z.GetArray());
-  TH2F *Vxy     = new TH2F("Vxy","Vertex XY",800,-40.,40.,800,-40.,40.);
-  TH1F *PrimMult = new TH1F("PrimMult","No. of total Primary tracks in event",5000,0,5000);
-  TH1F *RefMultPos = new TH1F("RefMultPos","Ref. multiplicity the first vertex",500,0,500);
-  TH1F *RefMultNeg = new TH1F("RefMultNeg","Ref. multiplicity the first vertex",500,0,500);
-  TH2F *zZ       = new TH2F("zZ","zTpc - zVpd versus zTpc for highest rank vertex", 210, -210, 210, 100, -50, 50);
+  TH1F *VxZ        = new TH1F("VxZ","Vertex Z; Z (cm)",i-1, Z.GetArray());
+  TH2F *Vxy        = new TH2F("Vxy","Vertex XY : X (cm) ; Y(cm)",800,-40.,40.,800,-40.,40.);  // 
+  TH1F *PrimMult   = new TH1F("PrimMult","No. of total Primary tracks in event ; No.Prim.Tacks",5000,0,5000);
+  TH1F *RefMultPos = new TH1F("RefMultPos","Ref. multiplicity the first vertex ; Ref.Mult.",500,0,500);
+  TH1F *RefMultNeg = new TH1F("RefMultNeg","Ref. multiplicity the first vertex : Ref.Mult.",500,0,500);
+  TH2F *zZ         = new TH2F("zZ","zTpc - zVpd ; zTpc for highest rank vertex ; zTpc ; dTpc - zVpd", 210, -210, 210, 100, -50, 50);
 #ifndef __VxOnly__
-  TH2F *VxErrXYmultL = new TH2F("VxErrXYmultL","VxErr_{XY} versus log_{10}(Mult)", 100,0,3, 250, 0, 10.0);
-  TH2F *VxErrZmultL = new TH2F("VxErrZmultL","VxErr_{Z} versus log_{10}(Mult)",    100,0,3, 250, 0, 10.0);
-  TH2F *EtapT   = new TH2F("EtapT","tracks versus  #eta pT/q",100,-2.5,2.5,100,-5,5.);
+  TH2F *VxErrXYmultL = new TH2F("VxErrXYmultL","; log_{10}(Mult) ; VxErr_{XY}", 100,0,3, 250, 0, 10.0);
+  TH2F *VxErrZmultL  = new TH2F("VxErrZmultL" ,"; log_{10}(Mult) ; VxErr_{Z} ", 100,0,3, 250, 0, 10.0);
+  TH2F *EtapT        = new TH2F("EtapT",";  #eta pT/q ; No. tracks ",100,-2.5,2.5,100,-5,5.);
   TH1F *GoodPrimTracks = new TH1F("GoodPrimTracks","No. of good Primary track at the first vertex",2000,0,2000);
-  TH2F *dcaXYInvpT = new TH2F("dcaXYInvpT","dca_{XY} versus 1/pT", 100,0,10, 500, -2.5, 2.5);
-  TH2F *dcaZInvpT = new TH2F("dcaZInvpT","dca_{Z} versus 1/pT", 100,0,10, 500, -2.5, 2.5);
-  TH2F *dEdxP  = new TH2F("dEdxP","dEdx vesus regidity",250,-2.5,2.5,500,0,100);
-  TH2F *betaToF  = new TH2F("beta","BToF 1/beta -1 versus regity",350,-3.5,3.5,500,-0.6,4.4);
-  TH2F *betaEToF  = new TH2F("Ebeta","EToF 1/beta -1 versus regity",350,-3.5,3.5,500,-0.6,4.4);
-#ifdef __TFG__VERSION__
-#define  __Use_dNdx__
-#define __fit__
-#endif /* __TFG__VERSION__ */
-#ifdef     __Use_dNdx__
-  enum  {kTotalMethods = 3};
-#else
-  enum  {kTotalMethods = 1};
-#endif
+  TH2F *dcaXYInvpT   = new TH2F("dcaXYInvpT"," ; q/pT ; dca_{XY}", 100,-10,10, 500, -2.5, 2.5);
+  TH2F *dcaZInvpT    = new TH2F("dcaZInvpT", " ; q/pT ; dca_{Z}",  100,-10,10, 500, -2.5, 2.5);
+  TH2F *dcaXYPhi[2] = {
+    new TH2F("dcaXYPhiN","Negative tracks ; #phi ; dca_{XY} ", 180,-180,180, 500, -2.5, 2.5),
+    new TH2F("dcaXYPhiP","Positive tracks ; #phi ; dca_{XY} ", 180,-180,180, 500, -2.5, 2.5)
+  };
+  TH2F *dEdxP     = new TH2F("dEdxP","dEdx ; regidity ; dE/dx ",250,-2.5,2.5,500,0,100);
+  TH2F *betaToF   = new TH2F("Bbeta","BToF ; regity; 1/beta -1",350,-3.5,3.5,500,-0.6,4.4);
+  TH2F *betaEToF  = new TH2F("Ebeta","EToF ; regity; 1/beta -1",350,-3.5,3.5,500,-0.6,4.4);
   static StDedxMethod kTPoints[kTotalMethods] = {// {"F","70","FU","70U","N", "NU"};
     kLikelihoodFitId         // F
 #ifdef     __Use_dNdx__
@@ -311,8 +308,8 @@ void Pico(const Char_t *files ="./*.picoDst.root",
     if (k == 2) {ymin = 1.2; ymax = 4.2;}
     for (Int_t t = 0; t < 5; t++) {
       for (Int_t s = 0; s < 3; s++) {
-	TString Title(Form("log10(dE/dx(%s)(keV/cm)) versus log10(p(GeV/c)) %s %s",FitName[k],parT[t],SignName[s]));
-	if (k == 2) Title = Form("log10(dN/dx) versus log10(p(GeV/c)) %s %s",parT[t],SignName[s]);
+	TString Title(Form("dE/dx%s %s %s ; log10(p(GeV/c ; log10(dE/dx() [keV/cm])",FitName[k],parT[t],SignName[s]));
+	if (k == 2) Title = Form(" %s %s ; log10(p(GeV/c)) ; log10(dN/dx)",parT[t],SignName[s] );
 	fTdEdx[0][k][t][s] = new TH2F(Form("TdEdx%s%s%s",FitName[k],parN[t],SignName[s]),Title,
 				      350,-1.5,2., 500, ymin, ymax);
 	fTdEdx[0][k][t][s]->SetMarkerStyle(1);
@@ -323,16 +320,16 @@ void Pico(const Char_t *files ="./*.picoDst.root",
 	fTdEdx[1][k][t][s]->SetMarkerStyle(1);
 	fTdEdx[1][k][t][s]->SetMarkerColor(t+1);
 	if (k == 2 && t == 0) {
-	  fdEdxVsdNdx = new TH2F("dEdN","Log10(dN/dx) versus Log10(dE/dx)",350,0,2.5,350,1.2,4.2);
+	  fdEdxVsdNdx = new TH2F("dEdN","Log10(dN/dx) ; Log10(dE/dx)",350,0,2.5,350,1.2,4.2);
 	}
 	if (k == 0 && t != 0) {// nsigma for Fit only
-	  Title = Form("nSigma%s%s versus log10(p(GeV/c))",FitName[k],parT[t]);
+	  Title = Form("nSigma%s%s ; log10(p(GeV/c))",FitName[k],parT[t]);
 	  fnSigma[t][s]  = new TH2F(Form("nSigma%s%s%s",FitName[k],parN[t],SignName[s]),Title, 350,-1.5,2., 200, -4, 4);
 	}
       }
     }
   } 
-  TString TitleX("z - z_{#pi} versus ");
+  TString TitleX("z - z_{#pi} ; ");
   for (Int_t i = 0; i < NoDim; i++) {
     if (i) {TitleX += " ";}
     TitleX += NameV[i];
@@ -368,18 +365,13 @@ void Pico(const Char_t *files ="./*.picoDst.root",
 			  "dEdx(I70_uncorrected)/Pion",
 			  "dNdx(uncorrected)/Pion"};
     Eta[t] = new TH2F(Form("Eta%s",N[t]),
-		      Form("%s for primary tracks versus Eta for |zPV| < 10cm and TpcLength > 40cm, TPC - iTPC",T[t]),
+		      Form("%s for primary tracks with |zPV| < 10cm and TpcLength > 40cm, TPC - iTPC ; #eta ",T[t]),
 		      100,-2.5,2.5,500,-1.,4.);
   }
 #endif /* __fit__ */
 #endif /* __VxOnly__ */
-#if 1
-  maker = new StPicoDstMaker(StPicoDstMaker::IoRead,files);
-  maker->Init();
-#else
   maker = (StPicoDstMaker *) StMaker::GetTopChain()->Maker("PicoDst");
   if (! maker) return;
-#endif
   maker->SetStatus("*",1);
 #if 0
   maker->SetStatus("*",0);
@@ -401,6 +393,7 @@ void Pico(const Char_t *files ="./*.picoDst.root",
   Int_t Nb = sizeof(ActiveBranches)/sizeof(Char_t *);
   for (Int_t i = 0; i < Nb; i++) maker->SetStatus(ActiveBranches[i],1); // Set Active braches
 #endif
+  chain->Init();
   //         Now iterations
   Var_t Var;
   TChain *tree = maker->chain();
@@ -420,7 +413,7 @@ void Pico(const Char_t *files ="./*.picoDst.root",
 #endif
   
   for (Long64_t ev = 0; ev < nevent; ev++) {
-    if (maker->Make()) break;
+    if (chain->MakeEvent()) break;
     // for Maxim ============================================================
     StPicoDst* pico = maker->picoDst();   // get a pointer to the StPicoDst class, the class that points to all the data
     if (ev%1000 == 0) cout << "Read event\t" << ev << endl;
@@ -470,13 +463,17 @@ void Pico(const Char_t *files ="./*.picoDst.root",
       EtapT->Fill(pTrack->pMom().Eta(), charge*pTrack->pMom().Pt());
 #ifdef __TFG__VERSION__
       StDcaGeometry dcaG  = gCov->dcaGeometry();
-      Double_t xyzp[6], CovXyzp[21];
-      dcaG.GetXYZ(xyzp,CovXyzp);
       THelixTrack     thelixK =  dcaG.thelix();
       Double_t dca[2], ermx[3];
       thelixK.Dca(xyzV,dca[0],dca[1],ermx,2);
+      // By hand
+      Double_t step = thelixK.Path(xyzV[0],xyzV[1]);
+      thelixK.Move(step);
+      const double *d = thelixK.Dir();
+      Double_t Phi = TMath::RadToDeg()*TMath::ATan2(d[1],d[0]);
+      dcaXYPhi[sCharge]->Fill(Phi,dca[0]);
       Double_t pMom = pTrack->pMom().Mag();
-      Double_t pTinv = 1./pTrack->pMom().Pt();
+      Double_t pTinv = charge/pTrack->pMom().Pt();
       dcaXYInvpT->Fill(pTinv, dca[0]);
       dcaZInvpT->Fill(pTinv, dca[1]);
       KFParticle particle = dcaG.Particle(k);
@@ -485,7 +482,7 @@ void Pico(const Char_t *files ="./*.picoDst.root",
 #endif
 #endif
 #ifdef __TFG__VERSION__
-      StTrackCombPiD PiD(gTrack); 
+      StTrackCombPiD PiD(gTrack, gCov);
       if (! PiD.Status()) continue;
 #endif /*  __TFG__VERSION__ */
       memset (&Var.refMult, 0, sizeof(Var_t));
@@ -626,101 +623,5 @@ void Pico(const Char_t *files ="./*.picoDst.root",
 #endif /* __VxOnly__ */
   } // event loop
   if (fOut) fOut->Write();
-#endif /* !__CINT__ */
 }
-#else
-//________________________________________________________________________________
-void Pico(const Char_t *files ="./*.picoDst.root",
-	      const Char_t *Out = "PicodEdx.root"){
-#ifndef __CINT__
-  maker = new StPicoDstMaker(StPicoDstMaker::IoRead,files);
-  maker->Init();
-#else
-  maker = (StPicoDstMaker *) StMaker::GetTopChain()->Maker("PicoDst");
-  if (! maker) return;
-#endif
-  maker->SetStatus("*",1);
-  //         Now iterations
-  Var_t Var;
-  TChain *tree = maker->chain();
-  Long64_t nentries = tree->GetEntries();
-  if (nentries <= 0) return;
-#ifdef DEBUG
-  Long64_t nevent = 9;
-#else
-  Long64_t nevent = 9999999;
-#endif
-  nevent = TMath::Min(nevent,nentries);
-  cout << nentries << " events in chain " << nevent << " will be read." << endl;
-  tree->SetCacheSize(-1);        //by setting the read cache to -1 we set it to the AutoFlush value when writing
-#if ROOT_VERSION_CODE >= ROOT_VERSION(5,34,0)
-  tree->SetCacheLearnEntries(1); //one entry is sufficient to learn
-  tree->SetCacheEntryRange(0,nevent);
-#endif
-  TFile *fOut = new TFile(Out,"recreate");
-  TH1D *mee = new TH1D("mee","effective mass e+e-",60,1.0,13.);
-  TH1D *meeS = new TH1D("meeS","effective mass e-e- + e+e+",60,1.0,13.);
-  for (Long64_t ev = 0; ev < nevent; ev++) {
-    if (maker->Make()) break;
-    // for Maxim ============================================================
-    StPicoDst* pico = maker->picoDst();   // get a pointer to the StPicoDst class, the class that points to all the data
-    if (ev%1000 == 0) cout << "Read event\t" << ev << endl;
-    StPicoEvent* picoEvent = pico->event(); // get a pointer to the class holding event-wise information
-    if (Debug()) {cout << " #" << ev;}
-    Int_t NoGlobalTracks = pico->numberOfTracks( );  if (Debug()) {cout << "\tGlobalTracks " << NoGlobalTracks;}
-    if (Debug())                                                               {cout << endl;}
-    // Count no. of good primary tracks
-    Int_t noGoodPrimTracks = 0;
-    for (Int_t k = 0; k < NoGlobalTracks; k++) {
-      StPicoTrack *gTrack = pico->track(k);
-      if (!gTrack) continue;
-      StPicoTrack *pTrack = gTrack;
-      if (!gTrack->isPrimary()) continue;
-      StPicoTrackCovMatrix *gCov = pico->trackCovMatrix(k);
-      if (! gCov) continue;
-      noGoodPrimTracks++;
-    }
-    Double_t me2 = 0.51099907e-3 * 0.51099907e-3 ;
-    for (Int_t k = 0; k < NoGlobalTracks; k++) {
-      StPicoTrack *gTrackK = pico->track(k);
-      if (!gTrackK) continue;
-      StPicoTrack *pTrackK = gTrackK;
-      if (!gTrackK->isPrimary()) continue;
-#if 0
-      StPicoTrackCovMatrix *gCovK = pico->trackCovMatrix(k);
-      if (! gCovK) continue;
-#endif
-      Int_t chargeK = gTrackK->charge();
-      //      if (chargeK < 0) continue;
-#if 0
-      if (pTrackK->gMom().Eta() > -2) continue;
-      if (pTrackK->gMom().Mag() <  2) continue;
-      if (gTrackK->dEdx() < 10) continue;
-      if (gTrackK->nHits() < 15) continue;
-      cout << "Run/Event " << picoEvent->runId() << " / " << picoEvent->eventId() << "\tpmom = " << pTrackK->gMom().Mag() 
-	   << "\tEta " << pTrackK->gMom().Eta() << "\tdEdx = " << gTrackK->dEdx() << "\tid = " << pTrackK->id() << endl;
-#endif															
-      TVector3 K = pTrackK->pMom();
-      TLorentzVector K4(K, TMath::Sqrt(K.Mag2() + me2));
-      for (Int_t l = 0; l < k; l++) {
-	StPicoTrack *gTrackL = pico->track(l);
-	if (!gTrackL) continue;
-	StPicoTrack *pTrackL = gTrackL;
-	if (!gTrackL->isPrimary()) continue;
-#if 0
-	StPicoTrackCovMatrix *gCovL = pico->trackCovMatrix(l);
-	if (! gCovL) continue;
-#endif
-	Int_t chargeL = gTrackL->charge();
-	//	if (chargeL > 0) continue;
-	TVector3 L = pTrackL->pMom();
-	TLorentzVector L4(L, TMath::Sqrt(L.Mag2() + me2));
-	TLorentzVector KL = K4 + L4;
-	if (chargeK+chargeL == 0) mee->Fill(KL.M());
-	else                      meeS->Fill(KL.M());
-      }
-    } // track loop
-  } // event loop
-  if (fOut) fOut->Write();
-}
-#endif
+

@@ -688,9 +688,9 @@ void FitPDraw(TString Opt = "I", TString plot = "nomuJ", TString Title = "All") 
     xMin = fxMin; //834.1e6;
     xMax = fxMax; //836e6;
     if (plot == "sigma") {
-      MuDraw("sigma:x","TimeL",nx, xMin, xMax, "(i&&dmu>0&&dmu<2e-2&&dsigma<2e-2)", "prof", -0.4,  1.4, Title, "Time","#sigma vsu Time)");
+      MuDraw("sigma:x","TimeL",nx, xMin, xMax, "(i&&dmu>1e-4&&dmu<2e-2&&dsigma<2e-2)", "prof", -0.4,  1.4, Title, "Time","#sigma vsu Time");
     } else {
-      MuDraw("mu:x","TimeL",nx, xMin, xMax, "(i&&dmu>0&&dmu<2e-2&&dsigma<2e-2)", "prof", -0.4,  1.4, Title, "TimeL","#mu Time)");
+      MuDraw("mu:x","TimeL",nx, xMin, xMax, "(i&&dmu>1e-4&&dmu<2e-2&&dsigma<2e-2)", "prof", -0.4,  1.4, Title, "TimeL","#mu Time");
     }
   } else if (Name.Contains("GEX"))      {
     if (Opt == "sigma") {

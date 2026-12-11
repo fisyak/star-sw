@@ -1,4 +1,6 @@
 /* 
+   cd StarDb/AgiGeometry
+   root.exe 'bfc.C(0)' Cint2Root.C
    cd StarDb
    root.exe 'bfc.C(0)' Cint2Root.C
 */

@@ -1,3 +1,50 @@
+//________________________________________________________________________________
+#if !defined(__CINT__) || defined(__MAKECINT__)
+//#include <map>
+//#include <array>
+#include "Riostream.h"
+#include <stdio.h>
+#include "TROOT.h"
+#include "TSystem.h"
+#include "TMath.h"
+#include "Math/ProbFuncMathCore.h"
+#include "TH1.h"
+#include "TH2.h"
+#include "TH3.h"
+#include "THnSparse.h"
+#include "TStyle.h"
+#include "TF1.h"
+#include "TProfile.h"
+#include "TPRegexp.h"
+#include "TTree.h"
+#include "TChain.h"
+#include "TFile.h"
+#include "TNtuple.h"
+//#include "TFitResult.h"
+#include "TCanvas.h"
+#include "TFileSet.h"
+#include "TDataSetIter.h"
+#include "TDataSet.h"
+#include "TClassTable.h"
+#include "TMinuit.h"
+#include "TSpectrum.h"
+#include "StBichsel/Bichsel.h"
+#include "StBichsel/StdEdxModel.h"
+#include "TString.h"
+#include "TLine.h"
+#include "TText.h"
+#include "TList.h"
+#include "THashList.h"
+#include "TPolyMarker.h"
+#include "TKey.h"
+#include "TLegend.h"
+#include "Ask.h"
+#include "TObjectTable.h"
+#include "TAxis.h"
+#include "TPaveText.h"
+#include "TLatex.h"
+#include "TGaxis.h"
+#endif
 void DrawSignalBg_HL34(TString nSt="") {
   gStyle->SetOptStat(0);
 #if 0
@@ -70,9 +117,11 @@ void DrawSignalBg_HL34(TString nSt="") {
   double elab[NFiles] = { 3.85, 4.55, 7.3, 0, 0, 0, 0, 0 };
   TString energyName[NFiles] = { "3.0", "3.2", "3.9", "7.7", "9.1", "14.5", "19", "27" };
 #endif
-  //  const int NParticles = 2;
+#ifdef __CINT__
+  const int NParticles = 2;
+#else
   enum : int { NParticles = 2};
-  
+#endif  
 //  TFile *f1 = new TFile(inputFileName[12].Data(),"read");
 //  TFile* efficiencyFile = new TFile(efficiencyFileName[4].Data(),"read");
 //  TFile *f1 = new TFile(inputFileName[10].Data(),"read");

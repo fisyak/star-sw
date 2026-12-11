@@ -2,7 +2,64 @@
    Imported from Maksym Zyzak 01/14/2020
    
  */
-void DrawSignalBg7(TString nSt="") {
+#if !defined(__CINT__) && !defined(__CLING__) && ! defined(__MAKECINT__)
+// code that should be seen ONLY by the compiler
+#else
+#if !defined(__CINT__) && !defined(__CLING__) || defined(__MAKECINT__)
+// code that should be seen by the compiler AND rootcint
+#else
+// code that should always be seen
+#endif
+#endif
+//________________________________________________________________________________
+#if !defined(__CINT__) || defined(__MAKECINT__)
+//#include <map>
+//#include <array>
+#include "Riostream.h"
+#include <stdio.h>
+#include "TROOT.h"
+#include "TSystem.h"
+#include "TMath.h"
+#include "Math/ProbFuncMathCore.h"
+#include "TH1.h"
+#include "TH2.h"
+#include "TH3.h"
+#include "THnSparse.h"
+#include "TStyle.h"
+#include "TF1.h"
+#include "TProfile.h"
+#include "TPRegexp.h"
+#include "TTree.h"
+#include "TChain.h"
+#include "TFile.h"
+#include "TNtuple.h"
+//#include "TFitResult.h"
+#include "TCanvas.h"
+#include "TFileSet.h"
+#include "TDataSetIter.h"
+#include "TDataSet.h"
+#include "TClassTable.h"
+#include "TMinuit.h"
+#include "TSpectrum.h"
+#include "StBichsel/Bichsel.h"
+#include "StBichsel/StdEdxModel.h"
+#include "TString.h"
+#include "TLine.h"
+#include "TText.h"
+#include "TList.h"
+#include "THashList.h"
+#include "TPolyMarker.h"
+#include "TKey.h"
+#include "TLegend.h"
+#include "Ask.h"
+#include "TObjectTable.h"
+#include "TAxis.h"
+#include "TPaveText.h"
+#include "TLatex.h"
+#include "TGaxis.h"
+#endif
+void DrawSignalBg7(const Char_t *opt = "") {
+  TString nSt(opt);
 #if 1
   TStyle *plain = new TStyle("Plain","Plain Style(no colors/fill areas)");
   plain->SetCanvasBorderMode(0);
