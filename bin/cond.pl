@@ -7,17 +7,17 @@ my $username = $ENV{USER};
 if ($#ARGV >= 0) {
   $username = $ARGV[0];
 }
-#my @list = ` condor_q -l -s $username | egrep '(GlobalJobId|NumCkpts_RAW|Iwd|ClusterId|RemoteUserCpu =)'`;
-#my @list = ` condor_q -global -l -s $username | egrep '(GlobalJobId|Iwd|RemoteUserCpu =|HoldReasonCode)'`;
-#my @list = ` condor_q -global -l -s $username | egrep '(Arguments|ClusterId|GlobalJobId|Iwd|RemoteUserCpu =|HoldReasonCode|WhenToTransferOutput)'`;  
+#my @list = ` condor_q -l -s $username | grep -E  '(GlobalJobId|NumCkpts_RAW|Iwd|ClusterId|RemoteUserCpu =)'`;
+#my @list = ` condor_q -global -l -s $username | grep -E  '(GlobalJobId|Iwd|RemoteUserCpu =|HoldReasonCode)'`;
+#my @list = ` condor_q -global -l -s $username | grep -E  '(Arguments|ClusterId|GlobalJobId|Iwd|RemoteUserCpu =|HoldReasonCode|WhenToTransferOutput)'`;  
 my @list = ();
 #search for 'error: extra `;''
 # print "domain = $domain\n";
 my $cmd = "";
 if ($domain =~ /4/) { 
-  $cmd =  "ondor_q -global -l " . $username . "| egrep '(Arguments|ClusterId|GlobalJobId|Iwd|RemoteUserCpu =|HoldReasonCode|WhenToTransferOutput)'";
+  $cmd =  "ondor_q -global -l " . $username . "| grep -E  '(Arguments|ClusterId|GlobalJobId|Iwd|RemoteUserCpu =|HoldReasonCode|WhenToTransferOutput)'";
 } else {
-  $cmd  = " condor_q -l " . $username . " | egrep '(Arguments|ClusterId|GlobalJobId|Iwd|RemoteUserCpu =|HoldReasonCode|WhenToTransferOutput)'";  
+  $cmd  = " condor_q -l " . $username . " | grep -E  '(Arguments|ClusterId|GlobalJobId|Iwd|RemoteUserCpu =|HoldReasonCode|WhenToTransferOutput)'";  
 }
 #print "cmd = $cmd\n";
 @list = `$cmd`;
