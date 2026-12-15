@@ -19,7 +19,8 @@
 # production=P26iy,trgsetupname=production_3p85GeV_fixedTarget_2021,filetype=daq_reco_picodst
 # production=P26iy,trgsetupname=production_AuAu_2023,filetype=daq_reco_mudst
 # production=P26iy,trgsetupname=production_AuAu_2023,filetype=daq_reco_picodst
-
+# [starsub01] ~/work/kfp/2020/7p7GeV_2020_P26iy $ awk -F\/ '{print $10" "$0}' ../../NFS_FileList/production_7p7GeV_2020_P26iy_picodst.txt | tee list.sorted
+# [starsub01] ~/work/kfp/2020/31p2GeV_fixedTarget_P26iy $  awk -F\/ '{print $10" "$0}' ../../NFS_FileList/production_31p2GeV_fixedTarget_2020_P26iy_mudst.txt | sed -e 's/Mu/pico/'  | tee list.sorted
 use File::Basename;
 use Cwd;
 use File::stat;

@@ -1,5 +1,6 @@
 #! /usr/bin/env perl
 use File::Basename;
+use File::stat;
 use Cwd;
 use Env;
 my $macro = "dEdx";
@@ -2862,7 +2863,11 @@ if ($#ARGV >= 0) {
 #$hist = "RunXXV12";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/27/2026 reset all corrections
 #$hist = "RunXXV13";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/28/2026 TpcSecRowB
 #$hist = "RunXXV14";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/29/2026 TpcAccumulatedQ.AuAu_2025.C & TpcCurrentCorrectionX.AuAu_2025.C from LowLumi
-$hist = "RunXXV15";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/29/2026 remove  TpcCurrentCorrectionX.AuAu_2025.C, new TpcSecRowB.AuAu_2025.root -> TpcSecRowB.AuAu_2025_LowLumi.root
+#$hist = "RunXXV15";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 11/30/2026 remove  TpcCurrentCorrectionX.AuAu_2025.C, new TpcSecRowB.AuAu_2025.root -> TpcSecRowB.AuAu_2025_LowLumi.root
+#$hist = "RunXXV16";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 121/01/2026, new TpcSecRowB.AuAu_2025.root -> TpcSecRowB.AuAu_2025_LowLumi.root Low Lumi only
+#$hist = "RunXXV17";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 121/02/2026, new TpcCurrentCorrectionX.AuAu_2025.C from LowLumi
+#$hist = "RunXXV18";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 121/03/2026, new TpcSecRowB.AuAu_2025_LowLumi.root.HOLD.RunXXV18 & TpcSecRowB.AuAu_2025_HiLumi.root.HOLD.RunXXV18
+$hist = "RunXXV19";  $NEvents = 1000; $disk = "data*/"; $RECO = "reco/production_*2025*/*/";  $Production = "P25iy_calib"; $year = "/2025/*/*/"; $FILE = "st"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 121/06/2026, 
 ############################### 2026 #################################################
 #$hist = "RunXXVI01"; $NEvents = 5000; $disk = "/hlt/cephfs/"; $RECO = "/";  $Production = "reco/TFG26a/2025/RF/9p8GeV_fixedTarget_2026/"; $year = "*/*/"; $FILE = "hlt_"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 01/21/2026 reset to default 
 #$hist = "RunXXVI02"; $NEvents = 5000; $disk = "/hlt/cephfs/"; $RECO = "";  $Production = "reco/TFG26a/2025/RF/9p8GeV_fixedTarget_2026/"; $year = "*/*/"; $FILE = "hlt_"; $STAR_LEVEL = "TFG"; $select = "*";  $keep = 0; $Mode = 2; $macro = "dEdx";# 01/22/2026 TpcSecRowB from GP
@@ -3003,6 +3008,7 @@ my $now = time();
 if ($#badruns > -1) {$badruns = join "|", @badruns; print "Badruns: $badruns\n";}
 {
   foreach my $file (@Files) {
+    chop($file);
     if ($file =~ /TbyT/) {next;}
     my $fff = File::Basename::basename($file);
     $fff =~ s/_adc_/_/;
@@ -3010,9 +3016,14 @@ if ($#badruns > -1) {$badruns = join "|", @badruns; print "Badruns: $badruns\n";
     $fff =~ s/_physics_/_/;
     my ($dum,$Run) = split '_', $fff; #print "fff = $fff => words = @words\n";
 
-    my ($dev, $ino, $mode, $nlink, $uid, $gid, $rdev, $size, $atime, $mtime, $ctime, $blksize, $blocks ) = stat $file;
+#    my ($dev, $ino, $mode, $nlink, $uid, $gid, $rdev, $size, $atime, $mtime, $ctime, $blksize, $blocks ) = stat($file);
+#    print "$dev, $ino, $mode, $nlink, $uid, $gid, $rdev, $size, $atime, $mtime, $ctime, $blksize, $blocks \n";
+    my $st = stat($file) or die "Cannot stat $file";
+    my $ctime = $st->ctime;
+    my $size = $st->size;
     my $dt = $now - $ctime;
-    print "$file dt = $dt, Run = $Run\n";
+    print "$file dt = $dt, size = $size.  Run = $Run\n";
+    $Total_Size += $size;
     if ($dt < 600) {next;}
     my @words = split '/', $file; if ($debug) {for (my $i = 0; $i < $#words; $i++) {print "$i $words[$i]\n";}}
     my $dd = $words[4];# . '_' . $words[5];
@@ -3096,8 +3107,7 @@ if ($#badruns > -1) {$badruns = join "|", @badruns; print "Badruns: $badruns\n";
 #       print XML '<job maxFilesPerProcess="1" filesPerHour="1" simulateSubmission="true" fileListSyntax="paths" copyInputLocally="false">';
 #     } else {
 #       print XML '<job maxFilesPerProcess="1" filesPerHour="1" simulateSubmission="false" fileListSyntax="paths" copyInputLocally="false">';
-#     }
-#     print XML '
+#     }#     print XML '
 #   	 <command>
 #          cd ${SUBMITTINGDIRECTORY}
 # if ($?INPUTFILE0) ' . $apptainer . ' csh -x $INPUTFILE0
@@ -3116,8 +3126,7 @@ if ($#badruns > -1) {$badruns = join "|", @badruns; print "Badruns: $badruns\n";
       my $f = File::Basename::basename($file);
       #    print "$file\n";    next;
       my $local_file = $f;
-      $f =~ s|_raw_|_|; #print "f = $f size = $size\n"; 
-      $Total_Size += $size;
+      $f =~ s|_raw_|_|; 
       $f =~ s|\.root||;
       foreach my $ff (@files ){goto ENDL if $ff eq $f;}
 #      push @files, $f; print "push $f\n";

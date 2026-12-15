@@ -351,6 +351,10 @@ TF1 *K0BW(TH1F *M, Bool_t saveAsPng = kTRUE) {
   TH1F *z = (TH1F *) gDirectory->Get("/Particles/KFParticlesFinder/PrimaryVertexQA/z");
   if (z) {
    BRTW::nevents = z->GetEntries();
+   if (BRTW::nevents <= 0.0) {
+     TH1F *NPV = (TH1F *) gDirectory->Get("PrimaryVertices/NPV");
+     if (NPV) BRTW::nevents = NPV->GetEntries();
+   }
    if (BRTW::nevents < 1000) 
      Title += Form(" %7.0f",BRTW::nevents);
    else if (BRTW::nevents < 1e6)
