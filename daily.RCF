@@ -24041,3 +24041,511 @@ Mode 1C: 197Au79+ on 197Au79+ at  9.8 GeV/nucleon particle energy on fixed targe
 AuAu_2025_HiLumi.root   NPointsNN = 2.4768e+09  NPointsNP = 2.53788e+09 NPointsNN/NPointsNP = 0.97593
 AuAu_2025_LowLumi.root  NPointsNN = 3.63592e+08 NPointsNP = 3.7626e+08  NPointsNN/NPointsNP = 0.966334
 AuAu_2025.root          NPointsNN = 2.84039e+09 NPointsNP = 2.91414e+09 NPointsNN/NPointsNP = 0.974691
+
+
+
+P26in physics production 
+
+root4star -b -q 'bfc.C(500000,"DbV20261112 P2021b StiCA FXT CorrZ -OSpaceZ2 -OGridLeakFull EbyET0 -picoVtxDefault PicoVtxFXT BEmcChkStat -hitfilt","st_physics_adc_22125011_raw_7500019.daq")'
+
+the P26in physics production of the following four BES-II FXT
+
+    • low luminosity production_3p85GeV_fixedTarget_2021 (days 121-125)
+    • production_5p75GeV_fixedTarget_2020
+    • production_7p3GeV_fixedTarget_2020
+    • production_9p8GeV_fixedTarget_2020
+
+The query condition is:
+production=P26in,trgsetupname=production_3p85GeV_fixedTarget_2021,filetype=daq_reco_picodst
+
+
+ get_file_list.pl -keys 'path,filename' -cond 'production=P26in,trgsetupname=production_3p85GeV_fixedTarget_2021,filetype=daq_reco_picodst,storage!=hpss'  -delim / -distinct > 3p85GeV_fixedTarget_2021;   awk -F\/ '{print $10" "$0}' 3p85GeV_fixedTarget_2021 | sort | tee 3p85GeV_fixedTarget_2021.sorted
+
+ get_file_list.pl -keys 'path,filename' -cond 'production=P26in,trgsetupname=production_5p75GeV_fixedTarget_2020,filetype=daq_reco_picodst,storage!=hpss'  -delim / -distinct > 5p75GeV_fixedTarget_2020;   awk -F\/ '{print $10" "$0}' 5p75GeV_fixedTarget_2020 | sort | tee 5p75GeV_fixedTarget_2020.sorted
+
+ get_file_list.pl -keys 'path,filename' -cond 'production=P26in,trgsetupname=production_7p3GeV_fixedTarget_2020,filetype=daq_reco_picodst,storage!=hpss'  -delim / -distinct > 7p3GeV_fixedTarget_2020;   awk -F\/ '{print $10" "$0}' 7p3GeV_fixedTarget_2020 | sort | tee 7p3GeV_fixedTarget_2020.sorted
+
+ get_file_list.pl -keys 'path,filename' -cond 'production=P26in,trgsetupname=production_9p8GeV_fixedTarget_2020,filetype=daq_reco_picodst,storage!=hpss'  -delim / -distinct > 9p8GeV_fixedTarget_2020;   awk -F\/ '{print $10" "$0}' 9p8GeV_fixedTarget_2020 | sort | tee 9p8GeV_fixedTarget_2020.sorted
+
+================================================================================
+12/02/2026
+root 6.42.02
+nlohmann_json
+civetweb
+XRootD
+
+================================================================================
+12/03/2026
+cvmfswrite07] ~/work/Histograms/RunXXV/RunXXV17 $ root.exe NPointsFNGPAuAu_2025_*.root Res.C
+#sigma(@61 npts) =  9.34% for F- AuAu_2025_HiLumi
+#sigma(@61 npts) =  7.64% for F- AuAu_2025_LowLumi
+
+#mu =  7.37% for F- AuAu_2025_HiLumi
+#mu =  5.81% for F- AuAu_2025_LowLumi
+
+
+[cvmfswrite07] ~/work/Histograms/RunXXV/RunXXV17 $ root.exe NPointsNNGPAuAu_2025_*.root Res.C
+#sigma(@61 npts) =  7.63% for N- AuAu_2025_HiLumi
+#sigma(@61 npts) =  6.41% for N- AuAu_2025_LowLumi
+
+#mu = -5.58% for N- AuAu_2025_HiLumi
+#mu = -5.14% for N- AuAu_2025_LowLumi
+
+[cvmfswrite07] ~/work/Histograms/RunXXV/RunXXV17 $ root.exe SecRow3NCGT*.root FitPDraw.C+
+  0 : min/max =   -5.29/   5.42 rms    4.18 (%) mean   -1.06 (%) SecRow3NCGTAuAu_2025_HiLumi.root
+  1 : min/max =   -6.55/   0.34 rms    2.72 (%) mean   -3.20 (%) SecRow3NCGTAuAu_2025_LowLumi.root
+================================================================================
+another merge with 6-42-00-rc1
+git clone git@github.com:fisyak/root
+cd root
+git co root6
+git remote add upstream https://github.com/root-project/root.git
+git remote -v
+git pull --all
+git merge v6-42-00-rc1
+
+[cvmfswrite07] /cvmfs/star.sdcc.bnl.gov/TFG/star/ROOT/6.42.00/root $ git status | grep both\ mod | awk '{print $3}'
+
+git co v6-42-00-rc1 \
+.github/workflows/cibuildwheel-impl/action.yml \
+.github/workflows/python_wheel_build.yml \
+.github/workflows/root-ci.yml \
+bindings/pyroot/pythonizations/python/ROOT/__init__.py \
+bindings/pyroot/pythonizations/python/ROOT/_jupyroot/helpers/utils.py \
+core/base/src/TString.cxx \
+core/foundation/inc/ROOT/RVersion.hxx \
+graf2d/cocoa/src/TGQuartz.mm \
+gui/gui/src/TRootGuiFactory.cxx \
+gui/guihtml/src/TGHtmlImage.cxx \
+js/build/jsroot.js \
+js/changes.md \
+js/modules/core.mjs \
+misc/CMakeLists.txt \
+net/http/src/THttpServer.cxx \
+net/net/inc/LinkDef.h \
+pyproject.toml \
+roofit/hs3/src/JSONFactories_HistFactory.cxx \
+roofit/hs3/src/JSONFactories_RooFitCore.cxx \
+roofit/hs3/src/RooJSONFactoryWSTool.cxx \
+roofit/hs3/test/testRooFitHS3.cxx \
+roofit/roofit/test/testFitPerf.cxx \
+roofit/roofit/test/testRooFit.cxx \
+roofit/roofitcore/src/FitHelpers.cxx \
+roofit/roofitcore/test/stressRooFit.cxx \
+roofit/roofitcore/test/stressRooFit_tests.h \
+roofit/roofitcore/test/testRooSimultaneous.cxx \
+roofit/roofitcore/test/testSumW2Error.cxx \
+roofit/roostats/CMakeLists.txt \
+roofit/roostats/test/stressRooStats.cxx \
+roottest/python/regression/PyROOT_regressiontests.py \
+tmva/sofie/src/RModel.cxx \
+tmva/sofie/test/TestCustomModelsFromONNX.cxx \
+tree/dataframe/test/dataframe_vary.cxx \
+tree/ml/inc/ROOT/ML/RDataLoaderEngine.hxx \
+tree/ntuple/inc/ROOT/RField/RFieldSoA.hxx \
+tree/ntuple/src/RFieldMeta.cxx \
+tree/ntuple/src/RFieldSequenceContainer.cxx \
+tree/ntuple/src/RNTupleSerialize.cxx \
+tree/ntuple/src/RPageStorageFile.cxx \
+tree/ntuple/test/SoAField.hxx \
+tree/ntuple/test/ntuple_compat.cxx \
+tree/ntuple/test/ntuple_soa.cxx
+
+
+Unmerged paths:
+  (use "git add/rm <file>..." as appropriate to mark resolution)
+        deleted by us:   .github/workflows/root-nightlies-active.yml
+        deleted by us:   .github/workflows/root-nightlies-maintenance.yml
+        both modified:   cmake/modules/FindFTGL.cmake
+        both modified:   cmake/modules/RootBuildOptions.cmake
+        both modified:   cmake/modules/SearchInstalledSoftware.cmake
+
+
+git rm \
+bindings/pyroot/cppyy/cppyy-backend/clingwrapper/src/clingwrapper.cxx \
+bindings/pyroot/pythonizations/python/ROOT/_pythonization/_tmva/_sofie/_parser/_keras/parser.py \
+bindings/r/src/TRInterface.cxx \
+gui/guihtml/src/TGHtmlBrowser.cxx \
+net/net/inc/TSSLSocket.h \
+net/net/src/TSSLSocket.cxx \
+roottest/python/regression/LoKiNamespace.C \
+tree/ml/inc/ROOT/ML/RClusterLoader.hxx 
+
+
+CMake Warning at cmake/modules/SearchInstalledSoftware.cmake:1151 (message):
+  Without builtin_jsroot option http and webgui components are not working
+  offline
+Call Stack (most recent call first):
+  CMakeLists.txt:147 (include)
+
+CMake Warning (dev) at interpreter/llvm-project/clang/CMakeLists.txt:418 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at interpreter/llvm-project/llvm/tools/opt-viewer/CMakeLists.txt:10 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at interpreter/llvm-project/llvm/tools/opt-viewer/CMakeLists.txt:10 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at interpreter/llvm-project/llvm/tools/opt-viewer/CMakeLists.txt:10 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at interpreter/llvm-project/llvm/tools/opt-viewer/CMakeLists.txt:10 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at interpreter/llvm-project/llvm/tools/opt-viewer/CMakeLists.txt:10 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at interpreter/llvm-project/llvm/tools/opt-viewer/CMakeLists.txt:10 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+================================================================================
+12/04/2026
+[cvmfswrite07] /cvmfs/star.sdcc.bnl.gov/TFG/star/ROOT/6.42.00/root $ git log --tags --simplify-by-decoration --pretty="format:%ai %d" | grep patches
+2021-09-09 15:42:30 -0400  (tag: root6-09-09-21HLT-Merged_with_6-24-00-patches)
+2026-06-11 15:53:36 +0200  (tag: v6-38-06, upstream/v6-38-00-patches)
+2021-08-26 11:11:30 +0200  (origin/v6-24-00-patches)
+2016-10-26 15:47:08 +0200  (tag: v6-04-00-patches)
+2015-12-15 11:58:24 +0100  (tag: v6-02-00-patches)
+2016-03-21 15:37:55 -0500  (tag: v6-00-00-patches)
+2013-05-10 15:33:36 +0200  (tag: v5-32-00-patches)
+2012-08-21 21:45:51 +0000  (tag: v5-28-00-patches)
+2012-07-06 23:54:52 +0000  (tag: v5-27-06-patches)
+2012-06-11 16:52:22 +0000  (tag: v5-30-00-patches)
+2011-10-26 11:28:57 +0000  (tag: v5-26-00-patches)
+2011-05-02 18:46:30 +0000  (tag: v5-24-00-patches)
+2011-05-02 18:38:16 +0000  (tag: v5-22-00-patches)
+2009-06-12 18:47:18 +0000  (tag: v5-20-00-patches)
+2009-04-01 07:45:10 +0000  (tag: v5-18-00-patches)
+2008-02-28 15:31:01 +0000  (tag: v5-14-00-patches)
+2007-10-24 15:24:49 +0000  (tag: v5-12-00-patches)
+2007-03-28 09:54:14 +0000  (tag: v5-10-00-patches)
+2006-12-13 18:32:23 +0000  (tag: v5-13-04-patches)
+2006-03-06 23:21:59 +0000  (tag: v4-04-02-patches)
+2006-01-26 10:19:44 +0000  (tag: v5-08-00-patches)
+2005-04-11 22:33:16 +0000  (tag: v4-03-04-patches)
+2004-09-22 21:10:31 +0000  (tag: v4-00-08-patches)
+2004-04-27 12:45:17 +0000  (tag: v3-10-02-patches)
+[cvmfswrite07] /cvmfs/star.sdcc.bnl.gov/TFG/star/ROOT/6.42.00/root $ git log --tags --simplify-by-decoration --pretty="format:%ai %d" | grep v6-42
+2026-11-25 18:55:53 +0100  (tag: v6-42-00)
+2026-10-29 08:24:02 +0100  (tag: v6-42-00-rc1)
+git log --tags --simplify-by-decoration --pretty="format:%ai %d" | sort
+...
+2026-06-10 06:38:21 +0200  (tag: v6-26-20)
+2026-06-10 11:29:53 +0200  (tag: v6-40-02)
+2026-06-11 15:53:36 +0200  (tag: v6-38-06, upstream/v6-38-00-patches)
+2026-06-17 20:53:43 +0200  (tag: v6-28-16)
+2026-06-17 22:11:50 +0200  (tag: v6-30-12)
+2026-06-18 08:19:48 +0200  (tag: v6-32-24)
+2026-06-19 09:22:22 +0200  (tag: v6-36-14)
+2026-08-27 09:59:17 +0200  (tag: v6-40-04)
+2026-09-16 12:51:50 +0200  (upstream/lhc4codec)
+2026-10-29 05:29:11 +0100  (tag: v6-41-99)
+2026-10-29 08:24:02 +0100  (tag: v6-42-00-rc1)
+2026-11-25 18:55:53 +0100  (tag: v6-42-00)
+2026-12-03 17:30:58 -0500 
+2026-12-03 17:31:37 -0500  (HEAD -> root6, tag: root6--42-00-rc1)
+
+[cvmfswrite07] /cvmfs/star.sdcc.bnl.gov/TFG/star/ROOT/6.42.00/root $ git diff v6-42-00 --name-only
+README/ReleaseNotes/v640/index.md
+bindings/pyroot/pythonizations/python/ROOT/_facade.py
+cmake/modules/FindPythia6.cmake
+cmake/modules/RootBuildOptions.cmake
+cmake/modules/RootConfiguration.cmake
+cmake/modules/SearchInstalledSoftware.cmake
+geom/geom/inc/TGeoMedium.h
+geom/geom/src/TGeoMedium.cxx
+...
+roofit/roofitcore/CMakeLists.txt
+roofit/roofitcore/inc/RooAbsReal.h
+roofit/roofitcore/inc/RooErrorVar.h
+roofit/roofitcore/inc/RooGlobalFunc.h
+roofit/roofitcore/inc/RooMinimizer.h
+roofit/roofitcore/inc/RooRealVar.h
+roofit/roofitcore/src/FitHelpers.h
+roofit/roofitcore/src/RooAbsPdf.cxx
+roofit/roofitcore/src/RooAbsReal.cxx
+roofit/roofitcore/src/RooErrorVar.cxx
+roofit/roofitcore/src/RooGlobalFunc.cxx
+roofit/roofitcore/src/RooLinkedList.cxx
+roofit/roofitcore/src/RooMinimizer.cxx
+roofit/roofitcore/src/RooRealVar.cxx
+roofit/roofitcore/src/RooXYChi2Var.cxx
+roofit/roofitcore/src/RooXYChi2Var.h
+roofit/roofitcore/test/testTestStatistics.cxx
+roofit/roostats/inc/LinkDef.h
+roofit/roostats/inc/RooStats/HybridPlot.h
+roofit/roostats/inc/RooStats/HybridResult.h
+roofit/roostats/src/HybridPlot.cxx
+roofit/roostats/src/HybridResult.cxx
+tmva/sofie/test/input_models/ConvWithDynShapeStride.onnx
+tree/ntuple/inc/ROOT/RField/RFieldFundamental.hxx
+
+[starsub01] ~/work/Histograms/RunXXV/RunXXV18 $ uname -a
+Linux starsub01.sdcc.bnl.go   v 5.14.0-687.15.1.el9_8.x86_64 #1 SMP PREEMPT_DYNAMIC Thu Jun 11 08:51:45 EDT 2026 x86_64 x86_64 x86_64 GNU/Linux
+[cvmfswrite07] /cvmfs/star.sdcc.bnl.gov/TFG/star/ROOT/6.42.00/.al98_x8664_gcc11/rootdeb $ uname -a
+Linux cvmfswrite07.sdcc.bnl.gov 5.14.0-687.15.1.el9_8.x86_64 #1 SMP PREEMPT_DYNAMIC Thu Jun 11 08:51:45 EDT 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+
+[cvmfswrite07] /cvmfs/star.sdcc.bnl.gov/TFG/star/packages/TFG $ rpm -qf /usr/bin/htop
+htop-3.3.0-1.el9.x86_64
+[starsub01] ~/work/Histograms/RunXXV/RunXXV13 $  rpm -qf /usr/bin/htop
+htop-3.3.0-1.el9.x86_64
+================================================================================
+12/06/2026
+cvmfswrite07] ~/work/Histograms/RunXXV/RunXXV18 $ root.exe NPointsFNG*.root Res.C
+#sigma(@61 npts) =  9.12% for F- AuAu_2025_HiLumi
+#sigma(@61 npts) =  7.73% for F- AuAu_2025_LowLumi
+#sigma(@61 npts) =  8.79% for F- AuAu_2025
+
+#mu =  7.85% for F- AuAu_2025_HiLumi
+#mu =  8.92% for F- AuAu_2025_LowLumi
+#mu =  7.85% for F- AuAu_2025
+
+[cvmfswrite07] ~/work/Histograms/RunXXV/RunXXV18 $ root.exe NPointsNNG*.root Res.C
+#sigma(@61 npts) =  7.39% for N- AuAu_2025_HiLumi
+#sigma(@61 npts) =  6.51% for N- AuAu_2025_LowLumi
+#sigma(@61 npts) =  7.55% for N- AuAu_2025
+
+#mu = -4.79% for N- AuAu_2025_HiLumi
+#mu = -2.40% for N- AuAu_2025_LowLumi
+#mu = -4.29% for N- AuAu_2025
+
+Total size = 299347.674287814 GB for 12569 event.root files  0 scripts have been created 
+AuAu_2025    299.347 TB
+================================================================================
+12/07/2026
+PicoDst->Draw("Track.mOriginY-Event.mPrimaryVertexY:Track.mOriginX-Event.mPrimaryVertexX>>dYX(100,-1,1,100,-1,1)","abs(Track.mOriginZ-200)<2","colz")
+tChain->Draw("Track.mOriginY-Event.mPrimaryVertexY:Track.mOriginX-Event.mPrimaryVertexX>>dYX(100,-1,1,100,-1,1)","abs(Track.mOriginZ-200)<2","colz")
+================================================================================
+12/08/2026
+root.exe: /cvmfs/star.sdcc.bnl.gov/TFG/star/ROOT/6.42.00/root/interpreter/llvm-project/clang/include/clang/AST/Redeclarable.h:262: clang::Redeclarable<decl_type>::redecl_iterator& clang::Redeclarable<decl_type>::redecl_iterator::operator++() [with decl_type = clang::RedeclarableTemplateDecl]: Assertion `0 && "Passed first decl twice, invalid redecl chain!"' failed.
+[Inferior 1 (process 2022936) exited with code 06]
+
+echo $LD_LIBRARY_PATH | tr ':' '\n' | sort | uniq -d 
+
+ tr [OPTION]... SET1 [SET2]
+
+================================================================================
+12/09/2026
+root 6.99.99 
+[cvmfswrite07] /cvmfs/star.sdcc.bnl.gov/TFG/star/ROOT/6.99.99/root $ git status | grep 'both modified' | grep -v cmake | awk '{print $3}' | xargs git co upsteam/master 
+[cvmfswrite07] /cvmfs/star.sdcc.bnl.gov/TFG/star/ROOT/6.99.99/root $ git status | grep 'both modified' | grep -v cmake | awk '{print $3}' | xargs git co upstream/master
+================================================================================
+12/10/2026
+[cvmfswrite07] /cvmfs/star.sdcc.bnl.gov/TFG/star/ROOT/6.99.99/root $ git log --tags --simplify-by-decoration --pretty="format:%ai %d" | grep v6-4
+2026-12-09 07:56:22 +0100  (tag: v6-40-06)
+2026-08-27 09:59:17 +0200  (tag: v6-40-04)xs
+2026-06-10 11:29:53 +0200  (tag: v6-40-02)
+2026-11-25 18:55:53 +0100  (tag: v6-42-00)
+2026-10-29 08:24:02 +0100  (tag: v6-42-00-rc1)
+2026-10-29 05:29:11 +0100  (tag: v6-41-99)
+2026-05-20 05:46:43 +0200  (tag: v6-40-00)
+2026-04-23 08:07:46 +0200  (tag: v6-40-00-rc1)
+================================================================================
+12/11/2026
+(gdb) p particle.Print("")
+p(   2,   0,   0) x:  -1.145+/- 0.386 y:  -0.101+/- 0.020 z: 197.469+/- 0.659 px:  -0.048+/- 0.008 py:   0.543+/- 0.007 pz:  -0.734+/- 0.006 p:   0.914+/-  0.003   Rootino Q:-1  chi2/NDF :   -1.00/ 1
+(gdb) p ((KFParticle *) &primVtx)->Print("")
+p(  -1,   0,   0) x:  -0.465+/- 0.026 y:  -2.178+/- 0.023 z: 200.438+/- 0.033 p:   0.000   Rootino Q: 0  chi2/NDF :   -1.00/-3
+(gdb) p particle.Print("")
+p(   2,   0,   0) x:  -0.467+/- 0.026 y:  -2.179+/- 0.023 z: 200.440+/- 0.033 px:  -0.060+/- 0.003 py:   0.540+/- 0.003 pz:  -0.735+/- 0.003 S:   4.003+/- 0.580 p:   0.914+/-  0.003   Rootino Q:-1  chi2/NDF :    0.46/ 3
+(gdb) p val
+$5 = 0.487663507
+(gdb) p err
+$6 = 0.385735154
+(gdb) p dca
+$10 = {0.48766089019111375, -0.10149478735925754}
+================================================================================
+12/12/2026
+fStoreMCHistograms
+  hPartParam  hPartParam2D
+  hPVefficiency
+  hFitPVTracksQA
+  hPVFitQa2Dx1
+================================================================================12/13/2026
+ ~/work/kfp 
+foreach d (2020/7p7GeV_2020_P26iy/dEdx4  2026/13p5GeV_fixedTarget_2026.TFG26m/dEdx4  2026/8p65GeV_fixedTarget_2026.TFG26m/dEdx4  2026/9p8GeV_fixedTarget_2026.TFG26m/dEdx4) 
+  cd ${d}
+  set r = `echo ${d} | awk -F/ '{print $2"."$3".root"}'`
+  echo "${r}"
+  hadd ../${r} All*.root >& hadd.log &
+  cd -
+end
+================================================================================
+12/14/2026
+[cvmfswrite07] ~/TPC/reco $ dir -d TFG*/*/*/*/*GBP
+-rw-rw-r--+ 1 fisyak rhstar 0 Jul 19 08:23 TFG26d/2025/RF/13p5GeV_fixedTarget_2026/18.669M_745.345800GBP
+-rw-rw-r--+ 1 fisyak rhstar 0 Jul 18 20:16 TFG26d/2025/RF/8p65GeV_fixedTarget_2026/18.527M_713.676930GBP
+-rw-rw-r--+ 1 fisyak rhstar 0 Jul 19 10:18 TFG26d/2025/RF/9p8GeV_fixedTarget_2026/78.412M_2414.841766GBP
+
+-rw-rw-r--+ 1 fisyak rhstar 0 Sep 20 07:11 TFG26i/2025/RF/13p5GeV_fixedTarget_2026/16.711M_1109.211380GBP
+-rw-rw-r--+ 1 fisyak rhstar 0 Sep 20 20:20 TFG26i/2025/RF/8p65GeV_fixedTarget_2026/12.553M_805.052150GBP
+-rw-rw-r--+ 1 fisyak rhstar 0 Sep 26 07:36 TFG26i/2025/RF/9p8GeV_fixedTarget_2026/56.035M_2839.453697GBP
+
+-rw-r--r--+ 1 fisyak rhstar 0 Nox1v 22 16:09 TFG26j/2025/RF/13p5GeV_fixedTarget_2026/16.664M_1128.110940GBP << remove 
+
+-rw-r--r--+ 1 fisyak rhstar 0 Oct 25 09:42 TFG26l/2025/RF/13p5GeV_fixedTarget_2026/16.654M_1081.624860GBP << remove
+
+-rw-r--r--+ 1 fisyak rhstar 0 Nov  4 09:48 TFG26m/2025/RF/13p5GeV_fixedTarget_2026/2.023M_128.989300GBP
+-rw-r--r--+ 1 fisyak rhstar 0 Nov  3 09:33 TFG26m/2025/RF/8p65GeV_fixedTarget_2026/1.778M_109.527611GBP
+-rw-r--r--+ 1 fisyak rhstar 0 Nov  4 09:50 TFG26m/2025/RF/9p8GeV_fixedTarget_2026/4.358M_197.346362GBP
+
+-rw-r--r--+ 1 fisyak rhstar 0 Nov 17 15:03 TFG26n/2025/RF/13p5GeV_fixedTarget_2026/15.624M_993.182890GBP
+
+[cvmfswrite07] ~/TPC/reco $ rm -rf TFG26j TFG26l
+[cvmfswrite07] ~/TPC/reco $ df -h .
+Filesystem        Size  Used Avail Use% Mounted on
+/gpfs/mnt/gpfs01  151T  136T   15T  91% /gpfs/mnt/gpfs01
+
+[cvmfswrite07] ~/TPC/reco $ dir -d TFG*/*/*/*/*GBP
+-rw-rw-r--+ 1 fisyak rhstar 0 Jul 19 08:23 TFG26d/2025/RF/13p5GeV_fixedTarget_2026/18.669M_745.345800GBP
+-rw-rw-r--+ 1 fisyak rhstar 0 Jul 18 20:16 TFG26d/2025/RF/8p65GeV_fixedTarget_2026/18.527M_713.676930GBP
+-rw-rw-r--+ 1 fisyak rhstar 0 Jul 19 10:18 TFG26d/2025/RF/9p8GeV_fixedTarget_2026/78.412M_2414.841766GBP
+-rw-rw-r--+ 1 fisyak rhstar 0 Sep 20 07:11 TFG26i/2025/RF/13p5GeV_fixedTarget_2026/16.711M_1109.211380GBP
+
+-rw-rw-r--+ 1 fisyak rhstar 0 Sep 20 20:20 TFG26i/2025/RF/8p65GeV_fixedTarget_2026/12.553M_805.052150GBP
+-rw-rw-r--+ 1 fisyak rhstar 0 Sep 26 07:36 TFG26i/2025/RF/9p8GeV_fixedTarget_2026/56.035M_2839.453697GBP
+
+-rw-r--r--+ 1 fisyak rhstar 0 Nov  4 09:48 TFG26m/2025/RF/13p5GeV_fixedTarget_2026/2.023M_128.989300GBP
+-rw-r--r--+ 1 fisyak rhstar 0 Nov  3 09:33 TFG26m/2025/RF/8p65GeV_fixedTarget_2026/1.778M_109.527611GBP
+-rw-r--r--+ 1 fisyak rhstar 0 Nov  4 09:50 TFG26m/2025/RF/9p8GeV_fixedTarget_2026/4.358M_197.346362GBP
+
+-rw-r--r--+ 1 fisyak rhstar 0 Nov 17 15:03 TFG26n/2025/RF/13p5GeV_fixedTarget_2026/15.624M_993.182890GBP
+
+--------------------------------------------------------------------------------
+StiMaker:INFO  -                    Tpc/Padrow_4/Sector_3  dE pT  0.463+-  1.2, sy 0.027, x =   60.41 z =   69.24  3.801 (  0.000 ) cm( 0.00%) -9.62 keV  0.949 GeV
+StiMaker:INFO  -                    Tpc/Padrow_3/Sector_3  dE pT  0.463+-  1.2, sy 0.029, x =   58.81 z =   72.67  3.798 (  0.000 ) cm( 0.00%) -9.61 keV  0.949 GeV
+StiMaker:INFO  -                    Tpc/Padrow_2/Sector_3  dE pT  0.463+-  1.2, sy 0.031, x =   57.21 z =   76.10  3.794 (  0.000 ) cm( 0.00%)  -9.6 keV  0.949 GeV
+StiMaker:INFO  -                    Tpc/Padrow_1/Sector_3  dE pT  0.463+-  1.2, sy 0.034, x =   55.61 z =   79.52  3.790 (  0.000 ) cm( 0.00%) -9.59 keV  0.949 GeV
+StiMaker:INFO  -                                /TIFC_1_2  dE pT  0.463+-  1.2, sy 0.048, x =   47.28 z =   97.32 19.701 ( 16.199 ) cm( 0.62%) -1.01 MeV  0.950 GeV
+StiMaker:INFO  -                        SCOM_1/SCON_1_2_3  dE pT  0.463+-  1.3, sy 0.086, x =   33.62 z =  126.32 32.102 ( 29.989 ) cm( 0.79%)  -1.4 MeV  0.951 GeV
+StiMaker:INFO  -                                FTUS_12_8  dE pT  0.464+-  1.7, sy 0.135, x =   21.39 z =  152.27 28.729 ( 27.548 ) cm(17.02%) -3.17 MeV  0.954 GeV
+StiMaker:INFO  -                               FTUS_46_19  dE pT  0.465+-  2.3, sy 0.173, x =   16.21 z =  163.29 12.191 ( 10.836 ) cm(33.76%) -5.53 MeV  0.960 GeV
+StiMaker:INFO  -                               FTUS_46_18  dE pT  0.468+-  2.8, sy 0.179, x =   15.64 z =  164.51  1.358 (  0.000 ) cm(33.83%) -5.52 MeV  0.965 GeV
+StiMaker:INFO  -                                FTUS_82_5  dE pT  0.470+-  3.3, sy 0.340, x =    8.16 z =  180.59 17.798 ( 16.424 ) cm(34.25%) -5.63 MeV  0.971 GeV
+StiMaker:INFO  -                     PIPE_1/PIPO_1/PVAO_1  dE pT  0.472+-  3.5, sy 0.536, x =    3.94 z =  190.21 10.640 (  9.773 ) cm(22.56%) -3.64 MeV  0.975 GeV
+
+
+StiMaker:INFO  -                    Tpc/Padrow_4/Sector_3  dE pT  0.466+-  0.6, sy 0.023, x =   60.41 z =   69.80  3.802 (  0.000 ) cm( 0.00%) -9.63 keV  0.956 GeV
+StiMaker:INFO  -                    Tpc/Padrow_3/Sector_3  dE pT  0.466+-  0.6, sy 0.025, x =   58.81 z =   73.23  3.799 (  0.000 ) cm( 0.00%) -9.62 keV  0.956 GeV
+StiMaker:INFO  -                    Tpc/Padrow_2/Sector_3  dE pT  0.466+-  0.6, sy 0.026, x =   57.21 z =   76.66  3.795 (  0.000 ) cm( 0.00%) -9.61 keV  0.956 GeV
+StiMaker:INFO  -                    Tpc/Padrow_1/Sector_3  dE pT  0.466+-  0.6, sy 0.028, x =   55.61 z =   80.08  3.791 (  0.000 ) cm( 0.00%)  -9.6 keV  0.956 GeV
+StiMaker:INFO  -                                /TIFC_1_2  dE pT  0.466+-  0.6, sy 0.037, x =   47.28 z =   97.88 19.705 ( 16.202 ) cm( 0.62%) -1.01 MeV  0.957 GeV
+StiMaker:INFO  -                        SCOM_1/SCON_1_2_3  dE pT  0.467+-  0.6, sy 0.064, x =   33.61 z =  126.90 32.112 ( 29.999 ) cm( 0.79%)  -1.4 MeV  0.958 GeV
+StiMaker:INFO  -                     PIPE_1/PIPO_1/PVAO_1  dE pT  0.467+-  0.9, sy 0.202, x =    3.94 z =  190.90 70.849 ( 70.172 ) cm( 5.40%) -1.31 MeV  0.960 GeV
+StiKalmanTrack::refit iter = 1 qA = 0.01
+StiMaker:INFO  -  Vtx:   0.000    0.000    0.000 pT  0.467+-  0.9, sy 0.187, x =    0.00 z =  197.87
+StiMaker:INFO  -                     PIPE_1/PIPO_1/PVAO_1  DC pT  0.467+-  0.9, sy 0.202, x =    3.94 z =  190.90
+
+
+StiMaker:INFO  -                   Tpc/Padrow_71/Sector_2  dE pT  0.500+- 59.9, sy 3.000, x =  186.85 z = -150.13  3.552 (  0.000 ) cm( 0.00%)  8.76 keV  0.758 GeV
+StiMaker:INFO  -                   Tpc/Padrow_72/Sector_2  dE pT  0.500+- 59.9, sy 3.000, x =  188.85 z = -153.07  3.554 (  0.000 ) cm( 0.00%)  8.77 keV  0.758 GeV
+StiMaker:INFO  -                                /TOFC_1_2  dE pT  0.500+- 59.9, sy 3.000, x =  203.87 z = -168.33 18.489 (  9.485 ) cm( 3.16%)  4.08 MeV  0.753 GeV
+StiMaker:INFO  -  Vtx:   0.000    0.000    0.000 pT  0.499+- 65.7, sy 2.987, x =    0.00 z =  136.01
+StiMaker:INFO  -                     PIPE_1/PIPO_1/PVAO_1  DC pT  0.499+- 65.7, sy 3.000, x =    1.16 z =  132.13
+
+
+ =====> TRACK    1 STACK NR   0 NTMULT=         1     Alpha                    TOFG =     0.000 NS
+       X          Y          Z          R     NAME  NUMBER   SLENG      STEP      DESTEP     GEKIN   MECHANISMS
+     -0.2647    -2.3043   200.0018     2.3194 FOIL    1     0.0000    0.0000    0.0  eV  680.246 MeV NULL
+     -0.2576    -2.3043   199.9866     2.3186 FOIL    1     0.0168    0.0168    0.0  eV  680.246 MeV FIEL NEXT LOSS
+      3.1159    -2.2872   192.8034     3.8652 PVAO    1     7.9527    7.9359    1.7  eV  680.246 MeV FIEL LOSS
+      3.1285    -2.2871   192.7765     3.8753 PVAO    1     7.9824    0.0297    0.0  eV  680.246 MeV FIEL NEXT LOSS
+      3.2832    -2.2855   192.4472     4.0003 PIPO    1     8.3463    0.3639   15.8 MeV  664.468 MeV FIEL NEXT LOSS
+      3.3112    -2.2852   192.3874     4.0232 PWRP    1     8.4122    0.0660    2.1 MeV  662.322 MeV FIEL NEXT LOSS
+      3.3209    -2.2851   192.3669     4.0311 PIPE    1     8.4349    0.0227  492.9  eV  662.321 MeV FIEL NEXT LOSS
+      4.2268    -2.2741   190.4377     4.7998 CAVE    1    10.5663    2.1314   46.9 keV  662.274 MeV FIEL LOSS
+      4.2275    -2.2741   190.4362     4.8004 CAVE    1    10.5679    0.0016   35.2  eV  662.274 MeV FIEL NEXT LOSS
+      6.0251    -2.2450   186.6082     6.4298 FSTM    1    14.7971    4.2292   93.1 keV  662.181 MeV FIEL SCUT LOSS
+      7.8225    -2.2061   182.7801     8.1276 FSTM    1    19.0263    4.2292   93.0 keV  662.088 MeV FIEL NEXT LOSS
+      8.8756    -2.1787   180.5370     9.1391 FSTW   28    21.5045    2.4782   54.5 keV  662.034 MeV FIEL NEXT LOSS
+      8.8897    -2.1783   180.5070     9.1527 FTUS   82    21.5376    0.0331    1.3 MeV  660.738 MeV FIEL NEXT LOSS
+      8.9062    -2.1778   180.4720     9.1686 FTIH    1    21.5763    0.0387    1.0 MeV  659.690 MeV FIEL NEXT LOSS
+      9.0000    -2.1752   180.2720     9.2592 FTUW    1    21.7973    0.2210    5.7 MeV  653.978 MeV FIEL NEXT LOSS
+      9.7004    -2.1549   178.7801     9.9369 FSTW   28    23.4455    1.6482   36.6 keV  653.942 MeV FIEL NEXT LOSS
+     12.8763    -2.0438   172.0136    13.0375 FSTM    1    30.9211    7.4756  166.0 keV  653.776 MeV FIEL SCUT LOSS
+     14.4638    -1.9767   168.6303    14.5983 FSTM    1    34.6589    3.7378   83.0 keV  653.693 MeV FIEL SCUT LOSS
+     16.0510    -1.9018   165.2471    16.1633 FSTM    1    38.3967    3.7378   83.0 keV  653.610 MeV FIEL NEXT LOSS
+     16.2208    -1.8934   164.8852    16.3309 FSTW   16    38.7965    0.3998    8.9 keV  653.601 MeV FIEL NEXT LOSS
+     16.2372    -1.8925   164.8502    16.3471 FTOH    1    38.8352    0.0387    1.1 MeV  652.545 MeV FIEL NEXT LOSS
+     16.3310    -1.8878   164.6502    16.4397 FTRO    1    39.0561    0.2210    5.8 MeV  646.788 MeV FIEL NEXT LOSS
+     16.4785    -1.8804   164.3357    16.5855 FSTW   16    39.4036    0.3475    7.8 keV  646.780 MeV FIEL NEXT LOSS
+     16.5069    -1.8789   164.2751    16.6135 FSCT    5    39.4705    0.0669    3.2 MeV  643.553 MeV FIEL NEXT LOSS
+     16.6361    -1.8723   163.9997    16.7411 FSTW   16    39.7748    0.3043    6.8 keV  643.547 MeV FIEL NEXT LOSS
+     16.6645    -1.8708   163.9392    16.7692 FSCT    5    39.8416    0.0669    3.2 MeV  640.311 MeV FIEL NEXT LOSS
+     16.7226    -1.8678   163.8152    16.8266 FSTW   16    39.9786    0.1370    3.0 keV  640.308 MeV FIEL NEXT LOSS
+     16.7508    -1.8664   163.7552    16.8544 FTIA    1    40.0449    0.0663    1.7 MeV  638.561 MeV FIEL NEXT LOSS
+     16.8446    -1.8615   163.5552    16.9471 FTUW    1    40.2659    0.2210    5.8 MeV  632.716 MeV FIEL NEXT LOSS
+     16.8610    -1.8607   163.5202    16.9633 FTIH    1    40.3045    0.0387    1.1 MeV  631.635 MeV FIEL NEXT LOSS
+     17.9270    -1.8033   161.2471    18.0175 FSTW   16    42.8159    2.5113   57.1 keV  631.578 MeV FIEL NEXT LOSS
+     19.2159    -1.7293   158.4981    19.2936 FSTM    1    45.8529    3.0371   69.1 keV  631.509 MeV FIEL SCUT LOSS
+     20.5046    -1.6501   155.7491    20.5709 FSTM    1    48.8900    3.0371   69.1 keV  631.440 MeV FIEL NEXT LOSS
+     22.0488    -1.5483   152.4539    22.1031 FSTW    4    52.5305    3.6405   82.8 keV  631.357 MeV FIEL LOSS
+     22.0500    -1.5482   152.4512    22.1043 FSTW    4    52.5334    0.0030   66.5  eV  631.357 MeV FIEL NEXT LOSS
+     22.0994    -1.5448   152.3460    22.1533 FSBW   15    52.6497    0.1163    3.1 MeV  628.262 MeV FIEL NEXT LOSS
+     22.1931    -1.5384   152.1460    22.2463 FTRO    1    52.8707    0.2210    5.9 MeV  622.353 MeV FIEL NEXT LOSS
+     22.2095    -1.5372   152.1110    22.2626 FTOH    1    52.9094    0.0387    1.1 MeV  621.261 MeV FIEL NEXT LOSS
+     22.2235    -1.5363   152.0810    22.2766 FTUS   12    52.9425    0.0331    1.4 MeV  619.909 MeV FIEL NEXT LOSS
+     22.3790    -1.5255   151.7491    22.4310 FSTW    4    53.3092    0.3667    8.4 keV  619.900 MeV FIEL NEXT LOSS
+     26.5351    -1.2097   142.8741    26.5627 FSTM    1    63.1142    9.8050  225.7 keV  619.674 MeV FIEL SCUT LOSS
+     28.6116    -1.0313   138.4366    28.6301 FSTM    1    68.0167    4.9025  112.9 keV  619.562 MeV FIEL SCUT LOSS
+     30.6868    -0.8394   133.9991    30.6982 FSTM    1    72.9193    4.9025  112.9 keV  619.449 MeV FIEL NEXT LOSS
+     34.2269    -0.4801   126.4224    34.2303 FSTA    1    81.2900    8.3707  192.7 keV  619.256 MeV FIEL LOSS
+     34.2285    -0.4799   126.4189    34.2319 FSTA    1    81.2938    0.0038   86.1  eV  619.256 MeV FIEL NEXT LOSS
+     34.2444    -0.4782   126.3851    34.2477 CAVE    1    81.3312    0.0374  844.6  eV  619.255 MeV FIEL NEXT LOSS
+     34.2728    -0.4752   126.3241    34.2761 SCON    1    81.3986    0.0674    2.3 MeV  616.927 MeV FIEL NEXT LOSS
+     34.5219    -0.4484   125.7907    34.5248 SNMX    1    81.9879    0.5893  604.8 keV  616.323 MeV FIEL NEXT LOSS
+     34.5504    -0.4453   125.7297    34.5532 SCON    1    82.0552    0.0674    2.3 MeV  613.987 MeV FIEL NEXT LOSS
+     45.8707     0.9864   101.4326    45.8813 CAVE    1   108.8985   26.8433  621.8 keV  613.365 MeV FIEL LOSS
+     45.8899     0.9891   101.3912    45.9006 CAVE    1   108.9443    0.0458    1.0 keV  613.364 MeV FIEL NEXT LOSS
+     46.3816     1.0608   100.3332    46.3937 TPCE    1   110.1132    1.1689   27.1 keV  613.337 MeV FIEL NEXT LOSS
+     46.3836     1.0611   100.3288    46.3958 TIFC    1   110.1180    0.0048  223.7 keV  613.114 MeV FIEL NEXT LOSS
+     46.3986     1.0633   100.2966    46.4108 TIKA    1   110.1536    0.0356    1.0 MeV  612.102 MeV FIEL NEXT LOSS
+     47.6646     1.2514    97.5713    47.6810 TINX    1   113.1645    3.0109    4.1 MeV  607.955 MeV FIEL NEXT LOSS
+     47.7447     1.2635    97.3989    47.7614 TIAD    1   113.3549    0.1904    4.7 MeV  603.249 MeV FIEL NEXT LOSS
+     47.7466     1.2638    97.3946    47.7634 TIFC    1   113.3596    0.0047  221.3 keV  603.028 MeV FIEL NEXT LOSS
+     47.7607     1.2659    97.3645    47.7774 TPCE    1   113.3929    0.0333  769.7  eV  603.027 MeV FIEL NEXT LOSS
+     53.0168     2.1054    86.0307    53.0586 TPSS    3   125.9145   12.5215  242.0 keV  602.785 MeV FIEL LOSS
+     53.0239     2.1066    86.0155    53.0657 TPSS    3   125.9312    0.0167  318.9  eV  602.784 MeV FIEL NEXT LOSS
+     54.8252     2.4155    82.1241    54.8783 TPAD    1   130.2304    4.2992   97.4 keV  602.687 MeV FIEL LOSS
+     54.8261     2.4156    82.1222    54.8792 TPAD    1   130.2325    0.0021   47.7  eV  602.687 MeV FIEL NEXT LOSS
+     56.4273     2.6992    78.6597    56.4918 TPAD    2   134.0578    3.8253   86.8 keV  602.600 MeV FIEL LOSS
+     56.4280     2.6994    78.6581    56.4925 TPAD    2   134.0596    0.0018   39.3  eV  602.600 MeV FIEL NEXT LOSS
+     58.0292     2.9916    75.1924    58.1062 TPAD    3   137.8884    3.8288   86.8 keV  602.513 MeV FIEL LOSS
+     58.0299     2.9917    75.1908    58.1070 TPAD    3   137.8902    0.0018   40.4  eV  602.513 MeV FIEL NEXT LOSS
+     59.6311     3.2925    71.7218    59.7219 TPAD    4   141.7227    3.8325   86.9 keV  602.426 MeV FIEL LOSS
+     59.6319     3.2927    71.7201    59.7227 TPAD    4   141.7246    0.0019   41.7  eV  602.426 MeV FIEL NEXT LOSS
+     61.2330     3.6021    68.2478    61.3389 TPAD    5   145.5608    3.8362   87.0 keV  602.339 MeV FIEL LOSS
+     61.2338     3.6023    68.2460    61.3397 TPAD    5   145.5628    0.0019   43.0  eV  602.339 MeV FIEL NEXT LOSS
+     62.8349     3.9204    64.7701    62.9571 TPAD    6   149.4029    3.8401   87.1 keV  602.252 MeV FIEL LOSS
+     62.8358     3.9206    64.7684    62.9580 TPAD    6   149.4049    0.0020   44.3  eV  602.252 MeV FIEL NEXT LOSS
+     64.4369     4.2473    61.2889    64.5767 TPAD    7   153.2490    3.8441   87.2 keV  602.165 MeV FIEL LOSS
+     64.4377     4.2475    61.2870    64.5776 TPAD    7   153.2510    0.0020   45.7  eV  602.165 MeV FIEL NEXT LOSS
+     66.0388     4.5830    57.8038    66.1976 TPAD    8   157.0992    3.8482   87.3 keV  602.078 MeV FIEL LOSS
+     66.0397     4.5832    57.8019    66.1985 TPAD    8   157.1013    0.0021   47.0  eV  602.077 MeV FIEL NEXT LOSS
+     67.6407     4.9274    54.3149    67.8200 TPAD    9   160.9538    3.8524   87.4 keV  601.990 MeV FIEL LOSS
+     67.6416     4.9276    54.3130    67.8209 TPAD    9   160.9559    0.0022   48.4  eV  601.990 MeV FIEL NEXT LOSS
+     69.2427     5.2806    50.8220    69.4437 TPAD   10   164.8127    3.8568   87.5 keV  601.902 MeV FIEL LOSS
+     69.2436     5.2808    50.8200    69.4447 TPAD   10   164.8149    0.0022   49.5  eV  601.902 MeV FIEL NEXT LOSS
