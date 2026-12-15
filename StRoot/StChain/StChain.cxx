@@ -308,7 +308,7 @@ Int_t StChain::EventLoop(Int_t jBeg,Int_t jEnd, StMaker *outMk)
 #endif
 #endif                
   }
-
+  if (jEnd != jBeg && ! quiet) {
   LOG_QA << Form
  /*printf */ ("QAInfo:EventLoop completed code %d",iMake)
   << endm;
@@ -356,6 +356,7 @@ Int_t StChain::EventLoop(Int_t jBeg,Int_t jEnd, StMaker *outMk)
 
 #endif                
   fflush(stdout);
+  }
   return iMake;
 }
 
