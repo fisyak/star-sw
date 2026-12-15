@@ -163,7 +163,7 @@ are in gauss, cm.
 
 To do:  <br>
 - Finish pulling parameters out of DB rather than from #define. 
-- Use Magnet current rather than MafFactor
+- Use Magnet current rather than MagFactor
 - Add a routine to distort the track if we are given a Geant Vector full of points == a track
 - Add simulated B field map in the regions where the field is not mapped.
 

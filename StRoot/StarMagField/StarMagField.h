@@ -81,19 +81,17 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <Stiostream.h>
+#   include <fstream>
+#   include <iostream>
+#   include <iomanip>
+    using namespace std;
 #include <Rtypes.h>
 #if defined (__ROOT__)
 #define __RotateMagField__
 #include "TH2.h"
 #include "TGeoMatrix.h"
-#if ROOT_VERSION_CODE >= 335360 /* ROOT_VERSION(5,30,0) */
 #include "TVirtualMagField.h"
 class StarMagField : public TVirtualMagField 
-#else
-#include "TObject.h"
-class StarMagField : public TObject
-#endif
 #else
 class StarMagField 
 #endif
