@@ -4,14 +4,6 @@
 // #include "StarVMC/geant3/TGeant3/TGeant3f77.h"
 // #include "StarVMC/geant3/TGeant3/TGeant3TGeo.h"
 // #include "StarVMC/geant3/TGeant3/TGeant3.h"
-// #include "StarVMC/StVMCMaker/StVMCMaker.h"
-// #include "StarVMC/StarVMCApplication/StarVMCApplication.h"
-// #include "StarVMC/StarVMCApplication/StarMCPrimaryGenerator.h"
-// #include "StarVMC/StarVMCApplication/StarMCSimplePrimaryGenerator.h"
-#endif
-#if defined(__CLING__)
-#pragma cling load("StVMCMaker")
-#pragma cling load("StarVMCApplication")
 #endif
 TDataSet *CreateTable() {
   Int_t    iD     =   6; 
