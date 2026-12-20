@@ -6,7 +6,11 @@
 * Mathlib gen
 *
 *
+<<<<<<<< HEAD:StRoot/StEpcMaker/assndx.F
 *#include "gen/pilot.h"
+========
+#include "minicern_pilot.h"
+>>>>>>>> newupstream/main:StRoot/StEpcMaker/minicern_assndx.F
       SUBROUTINE ASSNDX(MODE,A,N,M,IDA,K,SUM,IW,IDW)
       LOGICAL LSW
       CHARACTER NAME*(*)
