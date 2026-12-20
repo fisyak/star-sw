@@ -454,6 +454,15 @@ foreach my $Rep(@Repo) {
 @idlM    = script::sortu(@idlML);
 
 print "idlL = @idlL\n"   if $param::debug;
+$CPPPATH .= helpers::vmcPath();
+
+# Initialize F90PATH with current directory for include files
+# Package-specific conditions below may override this
+if ($F90PATH) {
+    $F90PATH = "#" . $Dir . $main::PATH_SEPARATOR . $F90PATH;
+} else {
+    $F90PATH = "#" . $Dir;
+}
 if ( $pkg eq 'sim' or $pkg eq 'gen' ) {
 #  $i = 0;
 #  foreach my $s(@idlL) { print "i=", $i++, " idlL = ", $s, "\n"; }
@@ -465,8 +474,6 @@ if ( $pkg eq 'sim' or $pkg eq 'gen' ) {
     script::TablesCLING($env, $pkg,  @idlL);
   } else { 
     script::Tables($env, $pkg,  @idlL);
-  }
-  return;
 } else { #if ( $pkg ne 'sim' and $pkg ne 'gen' ) {
   if ($param::debug) {
     print "\t--- Regular case treatment (not gen not sim) ---\n";
@@ -1659,6 +1666,24 @@ if ( $#src > -1 ) {
     }
   }
 }
+}
+#_________________________________________________________________________________
+sub helpers::vmcPath {
+    # If VMC is supplied separately from ROOT
+    return "" unless defined $ENV{ROOT_INCLUDE_PATH};
+    my @paths = split /:/, $ENV{ROOT_INCLUDE_PATH};
+    my %seen;
+    my $result = "";
+    foreach my $p (@paths) {
+        $p =~ s{/+$}{};
+        next unless $p =~ m{/vmc-};
+        my $vmc_dir = ($p =~ m{/vmc$}) ? $p : "$p/vmc";
+        next unless -d $vmc_dir;
+        next if $seen{$vmc_dir}++;
+        print "VMC include path: $vmc_dir\n" if $param::debug;
+        $result .= $main::PATH_SEPARATOR . $vmc_dir;
+    }
+    return $result;
 }
 #_________________________________________________________________________________
 sub script::MakeMoc {

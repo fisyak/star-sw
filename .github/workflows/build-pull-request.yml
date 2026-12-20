@@ -6,6 +6,7 @@ on:
       - '.github/**'
       - 'docs/**'
       - '!.github/workflows/**'
+      - '!.github/actions/**'
 
 concurrency:
    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -24,14 +25,28 @@ jobs:
     env:
       STARENV: ${{ matrix.starenv }}-${{ matrix.compiler }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
+        id: buildx
+        uses: docker/setup-buildx-action@v4
         with:
           driver-opts: env.BUILDKIT_STEP_LOG_MAX_SIZE=10000000
 
-      - name: Build with Docker
-        uses: docker/build-push-action@v3
+      - name: Cache Cons compilation
+        uses: ./.github/actions/cons-ccache
         with:
+          builder: ${{ steps.buildx.outputs.name }}
+          starenv: ${{ env.STARENV }}
+
+      - name: Build with Docker
+        uses: docker/build-push-action@v7
+        with:
+          builder: ${{ steps.buildx.outputs.name }}
+          context: .
           build-args: |
             starenv=${{ matrix.starenv }}
             compiler=${{ matrix.compiler }}
