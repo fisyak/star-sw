@@ -474,6 +474,7 @@ if ( $pkg eq 'sim' or $pkg eq 'gen' ) {
     script::TablesCLING($env, $pkg,  @idlL);
   } else { 
     script::Tables($env, $pkg,  @idlL);
+  }
 } else { #if ( $pkg ne 'sim' and $pkg ne 'gen' ) {
   if ($param::debug) {
     print "\t--- Regular case treatment (not gen not sim) ---\n";
