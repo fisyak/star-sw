@@ -91,12 +91,10 @@ Bfc_st BFC[] = { // standard chains
   {"AgMLlib",     "",  "","",            "","StarAgmlUtil,StarAgmlLib",             "AgML support", kFALSE},
   {"AgML"        ,""  ,"","AgMLlib,-Agi,-VmcGeo","","Geometry,StarGeometry"
    ,                                                            "Alias VmcGeometry to AgiLGeometry",kFALSE},
-#else /* !__AgMLonFly__ */
-  {"ideal",       "",  "","",            "",           "",            "Disabled by !__AgMLonFly__", kFALSE},
-  {"misalign",    "",  "","",            "",           "",            "Disabled by !__AgMLonFly__", kFALSE},
-  {"AgMLutil",    "",  "","",            "",           "",            "Disabled by !__AgMLonFly__", kFALSE},
-  {"AgMLlib",     "",  "","",            "",           "",            "Disabled by !__AgMLonFly__", kFALSE},
-  {"AgML"        ,""  ,"","","",""                       ,            "Disabled by !__AgMLonFly__", kFALSE},
+  {"FwdGeo"      ,""  ,"","AgMLlib,-Agi,-VmcGeo","","Geometry,StarGeometry",           "AgML Alias",kFALSE},
+#else /* ! __AgMLonFly__ */
+  {"AgML"        ,""  ,"","-Agi,-VmcGeo","",""                      //StarAgmlLib,Geometry,StarGeometry
+   ,                                                            "Alias VmcGeometry to AgiLGeometry",kFALSE},
 #endif /* __AgMLonFly__ */
   {"Agi" ,"" ,"","-VmcGeo,-AgML","","","Alias VmcGeometry to AgiGeometry (gstar original geometry)",kFALSE},
   {"VmcGeo"      ,""  ,"","-AgML,-Agi"                    ,"",""     ,"Alias VmcGeometry to VmcGeo",kFALSE},

@@ -834,11 +834,14 @@ to avoid interference. This is equivalent to rotate the middle ring by 180 deg a
         <Create    block="FSTA" />
         <Placement block="FSTA" in="CAVE" x="0.0" y="0.0" z="0.0" />
         <!-- FST assembly -->
-        <Volume name="FSTA" comment="FST mother">
+        <Volume name="FSTA" comment="FST assembly">
             <Material  name="air" />               <!-- access material   -->
             <Material  name="air" isvol="0" />     <!-- hack to create local copy -->
             <Medium    name="standard"      />     <!-- can change medium paramters here -->
             <Attribute for="FSTA" seen="0" colo="1" />
+	    <!-- TODO 
+		 <Misalign table="Geometry/tpc/TpcPosition" opts="left" />
+	    -->
 
             <!-- Shape should be sized to include all disks placed -->
             <Shape     type="PCON"   nz="3" phi1="0" dphi="360" 
