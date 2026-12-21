@@ -7,7 +7,7 @@
 *
 *
 *******************************************************************************
-Module  SCONGEO15 is Support structures from SVTT moved into CAVE:
+Module  SCONGEO15z is Support structures from SVTT moved into CAVE:
 
    Author  Yuri Fisyak
    Created 01 July 2025

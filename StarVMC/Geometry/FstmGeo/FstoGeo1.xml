@@ -221,27 +221,27 @@ Work Completed in July
                 Place the volumes
         -->
  	<Create block="OFSR" />
-	<Placement block="OFSR" in="CAVE" x="0.0" y="0.0" z="supring_z1" />
-	<Placement block="OFSR" in="CAVE" x="0.0" y="0.0" z="supring_z2" />
+	<Placement block="OFSR" in="FSTA" x="0.0" y="0.0" z="supring_z1" />
+	<Placement block="OFSR" in="FSTA" x="0.0" y="0.0" z="supring_z2" />
 
 	<Create block="OFSB" />
 
 	ang= supbar_angle(1)*(PI/180.0)
 	x=supbar_rpos*cos(ang)
 	y=supbar_rpos*sin(ang)
-	<Placement block="OFSB" in="CAVE" x="x" y="y" z="outframeref+supbar_dz1/2"/>
+	<Placement block="OFSB" in="FSTA" x="x" y="y" z="outframeref+supbar_dz1/2"/>
 	ang= supbar_angle(2)*(PI/180.0)
 	x=supbar_rpos*cos(ang)
 	y=supbar_rpos*sin(ang)
-	<Placement block="OFSB" in="CAVE" x="x" y="y" z="outframeref+supbar_dz1/2"/>
+	<Placement block="OFSB" in="FSTA" x="x" y="y" z="outframeref+supbar_dz1/2"/>
 	ang= supbar_angle(3)*(PI/180.0)
 	x=supbar_rpos*cos(ang)
 	y=supbar_rpos*sin(ang)
-	<Placement block="OFSB" in="CAVE" x="x" y="y" z="outframeref+supbar_dz1/2"/>
+	<Placement block="OFSB" in="FSTA" x="x" y="y" z="outframeref+supbar_dz1/2"/>
 	ang= supbar_angle(4)*(PI/180.0)
 	x=supbar_rpos*cos(ang)
 	y=supbar_rpos*sin(ang)
-	<Placement block="OFSB" in="CAVE" x="x" y="y" z="outframeref+supbar_dz1/2"/>
+	<Placement block="OFSB" in="FSTA" x="x" y="y" z="outframeref+supbar_dz1/2"/>
 
 
 	<!-- suppart bar Al part where the SS inner bar sits -->
@@ -250,69 +250,69 @@ Work Completed in July
 	ang= supbar_angle(1)*(PI/180.0)
 	x=supbar_rpos*cos(ang)
 	y=supbar_rpos*sin(ang)
-	<Placement block="OFSD" in="CAVE" x="x" y="y" z="outframeref+supbar_dz1/2"/>
+	<Placement block="OFSD" in="FSTA" x="x" y="y" z="outframeref+supbar_dz1/2"/>
 	ang= supbar_angle(2)*(PI/180.0)
 	x=supbar_rpos*cos(ang)
 	y=supbar_rpos*sin(ang)
-	<Placement block="OFSD" in="CAVE" x="x" y="y" z="outframeref+supbar_dz1/2"/>
+	<Placement block="OFSD" in="FSTA" x="x" y="y" z="outframeref+supbar_dz1/2"/>
 	ang= supbar_angle(3)*(PI/180.0)
 	x=supbar_rpos*cos(ang)
 	y=supbar_rpos*sin(ang)
-	<Placement block="OFSD" in="CAVE" x="x" y="y" z="outframeref+supbar_dz1/2"/>
+	<Placement block="OFSD" in="FSTA" x="x" y="y" z="outframeref+supbar_dz1/2"/>
 	ang= supbar_angle(4)*(PI/180.0)
 	x=supbar_rpos*cos(ang)
 	y=supbar_rpos*sin(ang)
-	<Placement block="OFSD" in="CAVE" x="x" y="y" z="outframeref+supbar_dz1/2"/>
+	<Placement block="OFSD" in="FSTA" x="x" y="y" z="outframeref+supbar_dz1/2"/>
 
 	<Create block="OFSC" />
 	ang= supbar_angle(1)*(PI/180.0)
 	x=supbar_rpos*cos(ang)
 	y=supbar_rpos*sin(ang)
-	<Placement block="OFSC" in="CAVE" x="x" y="y" z="outframeref+supbar_dz1+supbar_dz2/2"/>
+	<Placement block="OFSC" in="FSTA" x="x" y="y" z="outframeref+supbar_dz1+supbar_dz2/2"/>
 	ang= supbar_angle(2)*(PI/180.0)
 	x=supbar_rpos*cos(ang)
 	y=supbar_rpos*sin(ang)
-	<Placement block="OFSC" in="CAVE" x="x" y="y" z="outframeref+supbar_dz1+supbar_dz2/2"/>
+	<Placement block="OFSC" in="FSTA" x="x" y="y" z="outframeref+supbar_dz1+supbar_dz2/2"/>
 	ang= supbar_angle(3)*(PI/180.0)
 	x=supbar_rpos*cos(ang)
 	y=supbar_rpos*sin(ang)
-	<Placement block="OFSC" in="CAVE" x="x" y="y" z="outframeref+supbar_dz1+supbar_dz2/2"/>
+	<Placement block="OFSC" in="FSTA" x="x" y="y" z="outframeref+supbar_dz1+supbar_dz2/2"/>
 	ang= supbar_angle(4)*(PI/180.0)
 	x=supbar_rpos*cos(ang)
 	y=supbar_rpos*sin(ang)
-	<Placement block="OFSC" in="CAVE" x="x" y="y" z="outframeref+supbar_dz1+supbar_dz2/2"/>
+	<Placement block="OFSC" in="FSTA" x="x" y="y" z="outframeref+supbar_dz1+supbar_dz2/2"/>
 
 	<!-- 4 wide cable tray to be placed -->
 	<Create block="OFCA" />
-	<Placement block="OFCA" in="CAVE" x="cabt_x(1)" y="cabt_y(1)" z="cabt_dz+outsuprefpoint">
+	<Placement block="OFCA" in="FSTA" x="cabt_x(1)" y="cabt_y(1)" z="cabt_dz+outsuprefpoint">
 	  <Rotation alphaz="cabt_rot(1)" />
 	</Placement>
-	<Placement block="OFCA" in="CAVE" x="cabt_x(2)" y="cabt_y(2)" z="cabt_dz+outsuprefpoint">
+	<Placement block="OFCA" in="FSTA" x="cabt_x(2)" y="cabt_y(2)" z="cabt_dz+outsuprefpoint">
 	  <Rotation alphaz="cabt_rot(2)" />
 	</Placement>
 
-	<Placement block="OFCA" in="CAVE" x="cabt_x(3)" y="cabt_y(3)" z="cabt_dz+outsuprefpoint">
+	<Placement block="OFCA" in="FSTA" x="cabt_x(3)" y="cabt_y(3)" z="cabt_dz+outsuprefpoint">
 	  <Rotation alphaz="cabt_rot(3)" />
 	</Placement>
 
-	<Placement block="OFCA" in="CAVE" x="cabt_x(4)" y="cabt_y(4)" z="cabt_dz+outsuprefpoint">
+	<Placement block="OFCA" in="FSTA" x="cabt_x(4)" y="cabt_y(4)" z="cabt_dz+outsuprefpoint">
 	  <Rotation alphaz="cabt_rot(4)" />
 	</Placement>
 
 	<!-- 4 narrow cable tray to be placed - cooling lines -->
 	<Create block="OFCC" />
-	<Placement block="OFCC" in="CAVE" x="coolt_x(1)" y="coolt_y(1)" z="coolt_dz+outsuprefpoint">
+	<Placement block="OFCC" in="FSTA" x="coolt_x(1)" y="coolt_y(1)" z="coolt_dz+outsuprefpoint">
 	  <Rotation alphaz="coolt_rot(1)" />
 	</Placement>
-	<Placement block="OFCC" in="CAVE" x="coolt_x(2)" y="coolt_y(2)" z="coolt_dz+outsuprefpoint">
+	<Placement block="OFCC" in="FSTA" x="coolt_x(2)" y="coolt_y(2)" z="coolt_dz+outsuprefpoint">
 	  <Rotation alphaz="coolt_rot(2)" />
 	</Placement>
 
-	<Placement block="OFCC" in="CAVE" x="coolt_x(3)" y="coolt_y(3)" z="coolt_dz+outsuprefpoint">
+	<Placement block="OFCC" in="FSTA" x="coolt_x(3)" y="coolt_y(3)" z="coolt_dz+outsuprefpoint">
 	  <Rotation alphaz="coolt_rot(3)" />
 	</Placement>
 
-	<Placement block="OFCC" in="CAVE" x="coolt_x(4)" y="coolt_y(4)" z="cabt_dz+outsuprefpoint">
+	<Placement block="OFCC" in="FSTA" x="coolt_x(4)" y="coolt_y(4)" z="cabt_dz+outsuprefpoint">
 	  <Rotation alphaz="coolt_rot(4)" />
 	</Placement>
 
