@@ -1,4 +1,3 @@
-#include "RVersion.h"
 #include "TROOT.h"
 #include "TRint.h"
 #include "StarUnixSystem.h"
