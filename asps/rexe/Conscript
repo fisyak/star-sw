@@ -198,3 +198,16 @@ if ($#src > -1) {
     InstallAs $env2 $s, $Starsim . $f;
   } 
 }  
+
+# Custom starroot binary with gSystem->Load fix
+if ($env->{ENV}->{ROOT_VERSION_MAJOR} >= 6) {
+  my $starroot = "starroot"; # pick your preferred name
+  my $envThin = $env->clone(
+    'LIBPATH' => $env->{ENV}->{ROOTSYS} . "/lib" . $main::PATH_SEPARATOR . $env->{LIBPATH},
+    'LIBS'    => "-lRint -lCore -ldl",
+    'ObjDir'  => $obj_dir
+  );
+  script::Keep $starroot;
+  Program $envThin $starroot, "MAIN_starroot.cxx";
+  Install $envThin $BIN, $starroot;
+}
