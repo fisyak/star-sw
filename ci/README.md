@@ -26,3 +26,40 @@ from a fresh checkout.
 ```bash
 bash ci/build-star.sh plain root6 gcc485 --load --tag star-sw:local
 ```
+
+# Publish main containers on GitHub
+
+On `main`, the [Jenkins container pipeline](../Jenkinsfile.containers)
+only checks out Gitea and pushes that revision to GitHub. Configure the
+Gitea webhook and branch discovery to run this job for every `main`
+update with full history. Each push that advances GitHub `main` triggers
+[Build Containers](../.github/workflows/build-containers.yml), which
+publishes the four ROOT/compiler images, the Cons snapshots and `latest`.
+Jenkins reports the sync result. Check GitHub Actions for the build result.
+
+1. Reuse the Jenkins **Username with password** credential selected by
+   `GHCR_CREDENTIALS_ID` (default `ghcr-star-sw`). Use the GitHub username
+   and a classic PAT with `write:packages` for GHCR, `public_repo` (or
+   `repo`) for Git pushes and `workflow` for changes under
+   `.github/workflows/`. Verify that the token owner can push directly to
+   `main` under the repository's branch rules.
+2. The HTTPS push uses the Jenkins Git plugin's `gitUsernamePassword`
+   binding. Check that the Git tool is named `Default` in Jenkins and that
+   publishing agents can reach `https://github.com`.
+3. Restrict this credential to trusted publishing jobs and agents. The
+   same PAT is available to container builds on `SL*` branches and tags,
+   so restrict who can create or update those refs.
+
+The push updates only `main` and never forces a divergent history. After
+three failed push attempts the Jenkins job fails. Fix the sync error and
+rebuild the latest `main` in Jenkins. If the GitHub build failed after a
+successful sync, rerun it in GitHub Actions. Pushing an unchanged commit
+does not start another build.
+
+Jenkins still publishes Gitea `SL*` branches and tags locally. The sync
+leaves those refs untouched. GitHub's release and tag triggers still
+apply to pushes made directly to GitHub. The separate Jenkins test
+pipeline continues to build temporary images for local tests.
+
+Run `groovy tests/ci/test_container_routing.groovy` from the repository
+root to check which refs Jenkins syncs or publishes.

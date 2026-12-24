@@ -1,7 +1,11 @@
 // Separate Gitea multibranch job: discover branches and tags, with no PR discovery.
 // Select this Script Path and configure build strategies for main, SL*, and tags.
-// GHCR publishing uses a username/password credential (GitHub username and PAT).
-def publishingRef() {
+// GitHub Actions publishes main after the sync. Jenkins publishes Gitea releases.
+def isMainBranch() {
+  return env.BRANCH_NAME == 'main' && !env.CHANGE_ID && !env.TAG_NAME
+}
+
+def releaseRef() {
   if (env.CHANGE_ID?.trim()) {
     return null
   }
@@ -9,18 +13,18 @@ def publishingRef() {
     return env.TAG_NAME
   }
   def branch = env.BRANCH_NAME
-  return (branch == 'main' || branch?.startsWith('SL')) ? branch : null
+  return branch?.startsWith('SL') ? branch : null
 }
 
 def imageTags(String starBase, String compiler) {
-  def ref = publishingRef()
+  def ref = releaseRef()
   if (!ref) {
-    error('Container publishing requires main, an SL* branch, or a Git tag; PRs cannot publish.')
+    error('Jenkins container publishing requires an SL* branch or a Git tag. PRs cannot publish.')
   }
 
   def tags = ["${ref}-${starBase}-${compiler}".toString()]
   if (starBase == 'root5' && compiler == 'gcc485') {
-    tags << (env.TAG_NAME ? ref : (ref == 'main' ? 'latest' : ref))
+    tags << ref
   }
   tags.each { tag ->
     // Reject invalid names instead of silently mapping different Git refs to the same image.
@@ -75,12 +79,8 @@ for tag in ${IMAGE_TAGS}; do
   tag_args+=(--tag "${IMAGE_PREFIX}:${tag}")
 done
 
-mode=plain
-if [[ "${BRANCH_NAME:-}" == main && -z "${TAG_NAME:-}" ]]; then
-  mode=main
-fi
 export BUILDX_BUILDER=default
-bash ci/build-star.sh "$mode" "$STAR_BASE" "$COMPILER" "${tag_args[@]}" --push
+bash ci/build-star.sh plain "$STAR_BASE" "$COMPILER" "${tag_args[@]}" --push
 ''')
     }
   }
@@ -145,7 +145,7 @@ pipeline {
 
   parameters {
     string(name: 'GHCR_CREDENTIALS_ID', defaultValue: 'ghcr-star-sw',
-      description: 'Username/password credential: GitHub username and PAT with write:packages.')
+      description: 'GitHub username and classic PAT with write:packages, public_repo (or repo) and workflow.')
     string(name: 'GHCR_CLEANUP_CREDENTIALS_ID', defaultValue: '',
       description: 'Optional secret-text PAT with read:packages and delete:packages; blank skips cleanup.')
   }
@@ -158,8 +158,10 @@ pipeline {
     stage('Checkout') {
       steps {
         script {
-          // Validate the ref and tag before checkout, Docker builds, or credential binding.
-          imageTags('root5', 'gcc485')
+          // Validate release tags before checkout or credential binding.
+          if (!isMainBranch()) {
+            imageTags('root5', 'gcc485')
+          }
           if (!params.GHCR_CREDENTIALS_ID?.trim()) {
             error('GHCR_CREDENTIALS_ID must identify a Jenkins username/password credential.')
           }
@@ -168,7 +170,31 @@ pipeline {
       }
     }
 
+    stage('Sync GitHub main') {
+      when {
+        expression { isMainBranch() }
+      }
+      steps {
+        withCredentials([gitUsernamePassword(
+          credentialsId: params.GHCR_CREDENTIALS_ID.trim(),
+          gitToolName: 'Default'
+        )]) {
+          retry(3) {
+            sh '''#!/usr/bin/env bash
+set -euo pipefail
+# Use Jenkins' askpass binding without reading or saving credentials on the agent.
+export GIT_TERMINAL_PROMPT=0
+git -c credential.helper= push --no-follow-tags https://github.com/star-bnl/star-sw.git HEAD:refs/heads/main
+'''
+          }
+        }
+      }
+    }
+
     stage('Prepare Docker') {
+      when {
+        expression { releaseRef() != null }
+      }
       steps {
         sh '''#!/usr/bin/env bash
 set -euo pipefail
@@ -181,6 +207,9 @@ python3 --version
     }
 
     stage('Build and Push Containers') {
+      when {
+        expression { releaseRef() != null }
+      }
       matrix {
         axes {
           axis {
@@ -206,7 +235,7 @@ python3 --version
 
     stage('Remove Untagged Images') {
       when {
-        expression { params.GHCR_CLEANUP_CREDENTIALS_ID?.trim() }
+        expression { releaseRef() != null && params.GHCR_CLEANUP_CREDENTIALS_ID?.trim() }
       }
       steps {
         script {
