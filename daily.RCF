@@ -24549,3 +24549,78 @@ StiMaker:INFO  -                     PIPE_1/PIPO_1/PVAO_1  DC pT  0.499+- 65.7, 
      67.6416     4.9276    54.3130    67.8209 TPAD    9   160.9559    0.0022   48.4  eV  601.990 MeV FIEL NEXT LOSS
      69.2427     5.2806    50.8220    69.4437 TPAD   10   164.8127    3.8568   87.5 keV  601.902 MeV FIEL LOSS
      69.2436     5.2808    50.8200    69.4447 TPAD   10   164.8149    0.0022   49.5  eV  601.902 MeV FIEL NEXT LOSS
+================================================================================
+12/19/2026
+
+New Shape       Pcon    Phi1    0.00    Dphi    360.00  Nz      5
+0       Z       55.62   Rmin    21.42   Rmax    22.00
+1       Z       59.62   Rmin    21.42   Rmax    22.00
+2       Z       59.62   Rmin    21.57   Rmax    22.00  thick = 0.43
+3       Z       148.62  Rmin    38.47   Rmax    38.90  dr    = 16.9
+4       Z       230.32  Rmin    38.47   Rmax    38.90
+
+ =====> TRACK    1 STACK NR   0 NTMULT=         1     pi+                      TOFG =     0.000 NS
+       X          Y          Z          R     NAME  NUMBER   SLENG      STEP      DESTEP     GEKIN   MECHANISMS
+     -0.2647    -2.3043   200.0018     2.3194 FOIL    1     0.0000    0.0000    0.0  eV    2.217 GeV NULL
+      3.2766    -2.2949   192.4613     4.0003 PIPO    1     8.3307    0.3633    1.4 MeV    2.216 GeV FIEL NEXT LOSS
+      7.8231    -2.2554   182.7801     8.1417 FSTM    1    19.0264    8.4787   18.3 keV    2.215 GeV FIEL NEXT LOSS
+      8.8765    -2.2418   180.5370     9.1552 FSTW   28    21.5045    2.4782    5.4 keV    2.215 GeV FIEL NEXT LOSS
+      8.8906    -2.2416   180.5070     9.1688 FTUS   82    21.5377    0.0331  145.5 keV     2.215 GeV FIEL NEXT LOSS
+      8.9070    -2.2414   180.4720     9.1847 FTIH    1    21.5763    0.0387   95.5 keV    2.215 GeV FIEL NEXT LOSS
+      9.0009    -2.2401   180.2720     9.2755 FTUW    1    21.7973    0.2210  508.5 keV    2.215 GeV FIEL NEXT LOSS
+      9.7015    -2.2300   178.7801     9.9545 FSTW   28    23.4455    1.6482    3.6 keV    2.215 GeV FIEL NEXT LOSS
+     12.8789    -2.1751   172.0136    13.0613 FSTM    1    30.9211    7.4756   16.2 keV    2.215 GeV FIEL SCUT LOSS
+     16.0560    -2.1050   165.2471    16.1934 FSTM    1    38.3967    7.4756   16.2 keV    2.215 GeV FIEL NEXT LOSS
+     16.2423    -2.1004   164.8502    16.3776 FTOH    1    38.8352    0.0387   95.4 keV    2.214 GeV FIEL NEXT LOSS
+     16.3362    -2.0981   164.6502    16.4704 FTRO    1    39.0561    0.2210  508.4 keV    2.214 GeV FIEL NEXT LOSS
+     16.4751    -2.0946   164.3544    16.6077 FSCT    5    39.3829    0.0514  237.7 keV    2.214 GeV FIEL NEXT LOSS
+     16.6797    -2.0894   163.9185    16.8101 FSCT    5    39.8645    0.0514  237.6 keV    2.213 GeV FIEL NEXT LOSS
+     16.7564    -2.0875   163.7552    16.8859 FTIA    1    40.0449    0.0663  152.5 keV    2.213 GeV FIEL NEXT LOSS
+     16.8503    -2.0851   163.5552    16.9788 FTUW    1    40.2659    0.2210  508.5 keV    2.213 GeV FIEL NEXT LOSS
+     16.8668    -2.0847   163.5202    16.9951 FTIH    1    40.3046    0.0387   95.4 keV    2.213 GeV FIEL NEXT LOSS
+     17.9339    -2.0564   161.2471    18.0514 FSTW   16    42.8159    2.5113    5.4 keV    2.213 GeV FIEL NEXT LOSS
+     20.5149    -1.9811   155.7491    20.6104 FSTM    1    48.8900    6.0742   13.1 keV    2.213 GeV FIEL NEXT LOSS
+     22.0185    -1.9325   152.5460    22.1031 FSTW    4    52.4288    3.5388    7.7 keV    2.213 GeV FIEL NEXT LOSS
+     22.2062    -1.9262   152.1460    22.2896 FTRO    1    52.8707    0.2210  508.5 keV    2.212 GeV FIEL NEXT LOSS
+     22.2227    -1.9257   152.1110    22.3059 FTOH    1    52.9094    0.0387   95.4 keV    2.212 GeV FIEL NEXT LOSS
+     22.2367    -1.9252   152.0810    22.3199 FTUS   12    52.9425    0.0331  145.6 keV    2.212 GeV FIEL NEXT LOSS
+     26.5578    -1.7655   142.8741    26.6164 FSTM    1    63.1142    9.8050   21.2 keV    2.212 GeV FIEL SCUT LOSS
+     28.6400    -1.6785   138.4366    28.6891 FSTM    1    68.0167    4.9025   10.6 keV    2.212 GeV FIEL SCUT LOSS
+     30.7219    -1.5849   133.9991    30.7628 FSTM    1    72.9193    4.9025   10.6 keV    2.212 GeV FIEL NEXT LOSS
+     34.2237    -1.4129   126.5340    34.2528 FSTA    1    81.1667    8.2474   17.9 keV    2.212 GeV FIEL LOSS
+     34.2687    -1.4106   126.4379    34.2977 SCON    1    81.2728    0.0672  192.2 keV    2.212 GeV FIEL NEXT LOSS
+     34.5184    -1.3976   125.9056    34.5467 SNMX    1    81.8609    0.5881   56.1 keV    2.211 GeV FIEL NEXT LOSS
+     34.5469    -1.3961   125.8448    34.5751 SCON    1    81.9281    0.0672  192.2 keV    2.211 GeV FIEL NEXT LOSS
+     45.8999    -0.7059   101.6263    45.9053 CAVE    1   108.6845   26.7564   58.0 keV    2.211 GeV FIEL LOSS
+     46.4003    -0.6710   100.5582    46.4052 TPCE    1   109.8646    1.1646    2.5 keV    2.211 GeV FIEL NEXT LOSS
+     46.4023    -0.6708   100.5539    46.4072 TIFC    1   109.8693    0.0048   18.9 keV    2.211 GeV FIEL NEXT LOSS
+     46.4174    -0.6698   100.5218    46.4222 TIKA    1   109.9048    0.0354   86.4 keV    2.211 GeV FIEL NEXT LOSS
+     47.6894    -0.5793    97.8064    47.6929 TINX    1   112.9047    2.9999  381.4 keV    2.211 GeV FIEL NEXT LOSS
+     47.7696    -0.5736    97.6351    47.7731 TIAD    1   113.0939    0.1892  400.6 keV    2.210 GeV FIEL NEXT LOSS
+     47.7716    -0.5734    97.6309    47.7751 TIFC    1   113.0986    0.0047   18.8 keV    2.210 GeV FIEL NEXT LOSS
+     53.0221    -0.1735    86.4188    53.0224 TPSS    3   125.4856   12.3539   23.2 keV    2.210 GeV FIEL LOSS
+     54.8256    -0.0266    82.5659    54.8256 TPAD    1   129.7423    4.2530    8.9 keV    2.210 GeV FIEL NEXT LOSS
+     56.4276     0.1081    79.1429    56.4277 TPAD    2   133.5240    3.7817    7.9 keV    2.210 GeV FIEL NEXT LOSS
+     58.0295     0.2467    75.7192    58.0300 TPAD    3   137.3064    3.7824    7.9 keV    2.210 GeV FIEL NEXT LOSS
+     59.6314     0.3891    72.2948    59.6327 TPAD    4   141.0897    3.7832    7.9 keV    2.210 GeV FIEL NEXT LOSS
+     61.2333     0.5355    68.8697    61.2356 TPAD    5   144.8737    3.7840    7.9 keV    2.210 GeV FIEL NEXT LOSS
+     62.8352     0.6857    65.4438    62.8390 TPAD    6   148.6586    3.7849    7.9 keV    2.210 GeV FIEL NEXT LOSS
+     64.4371     0.8398    62.0171    64.4426 TPAD    7   152.4444    3.7858    7.9 keV    2.210 GeV FIEL NEXT LOSS
+     66.0391     0.9979    58.5897    66.0466 TPAD    8   156.2310    3.7867    7.9 keV    2.210 GeV FIEL NEXT LOSS
+     67.6410     1.1598    55.1614    67.6509 TPAD    9   160.0186    3.7876    7.9 keV    2.210 GeV FIEL NEXT LOSS
+     69.2429     1.3256    51.7322    69.2556 TPAD   10   163.8071    3.7885    7.9 keV    2.210 GeV FIEL NEXT LOSS
+
+production=P26iy,trgsetupname=production_AuAu_2023,filetype=daq_reco_picodst
+
+ get_file_list.pl -keys 'path,filename' -cond 'production=P26iy,trgsetupname=production_AuAu_2023,filetype=daq_reco_picodst,storage!=hpss'  -limit 0 -delim / -distinct > AuAu_2023; sed -e 's#//#/#g' AuAu_2023 |   awk -F\/ '{print $10" "$0}' | sort | tee AuAu_2023.sorted
+
+
+ ((StiMaker *) chain->Maker("Sti"))->PrintDetectors("TGeo");
+.x RayTracing.C+(0,100,-2.0,2.0)
+
+root6 debug 
+StVMCMaker:INFO  - StVMCMaker::StVMCMaker::Init : File /cvmfs/star.sdcc.bnl.gov/TFG/star/packages/TFG/StarDb/Generators/Muons20FXT.C has been found as /cvmfs/star.sdcc.bnl.gov/TFG/star/packages/TFG/StarDb/Generators/Muons20FXT.C
+root: /cvmfs/star.sdcc.bnl.gov/TFG/star/ROOT/6.99.99/root/interpreter/llvm-project/clang/include/clang/AST/Redeclarable.h:262: clang::Redeclarable<decl_type>::redecl_iterator& clang::Redeclarable<decl_type>::redecl_iterator::operator++() [with decl_type = clang::RedeclarableTemplateDecl]: Assertion `0 && "Passed first decl twice, invalid redecl chain!"' failed.
+Abort (core dumped)
+168      /star/data70/reco/production_AuAu_2023/ReversedFullField/P26iy/2023/168/24168010/st_mtd_24168010_raw_1600006.picoDst.root
+24167041 /star/data34/reco/production_AuAu_2023/ReversedFullField/P26iy/2023/167/24167041/st_mtd_adc_24167041_raw_0000005.picoDst.root

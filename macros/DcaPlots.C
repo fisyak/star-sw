@@ -46,13 +46,13 @@ void PlotXYZ() {
     }
 }
 //________________________________________________________________________________
-void DcaPlot(const Char_t *dca = "DCAxy", const Char_t *var = "Phi", const Char_t *opt = "QNR") {
+void DcaPlot(const Char_t *dca = "DCAxy", const Char_t *var = "Phi", const Char_t *opt = "QNRg1s") {
   const Char_t *charge[2] = {"P", "N"};
   const Char_t *dir[2] = {"/DCAQA", "/DCAQA_ReFitted"};
   TString name = dca; name += var;
   TCanvas *c1 = new TCanvas(name,name);
   TObjArray *arr = new TObjArray(4);
-  TLegend *l = new TLegend(0.6,0.6,0.9,0.9);
+  TLegend *l = new TLegend(0.2,0.74,0.5,0.9);
   TString sames("");
   for (Int_t i = 0; i < 2; i++) {
     gDirectory->cd(dir[i]);

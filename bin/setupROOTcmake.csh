@@ -81,10 +81,10 @@ rm -f CMakeCache.txt
 #-Dbuiltin_cfitsio=On -DCMAKE_CXX_FLAGS="-fdiagnostics-color=always -msse -msse2 -msse3 -msse4.1 -mssse3" \
 #-DCMAKE_C_FLAGS="-fdiagnostics-color=always -msse -msse2 -msse3 -msse4.1 -mssse3" \
 # cmake --build . -- install -j8
-if ($?CMAKE_PREFIX_PATH) then 
-  setenv EXTRA_OFF "${EXTRA_OFF}  -DCMAKE_PREFIX_PATH=${XOPTSTAR}/spack"; # -DZSTD_INCLUDE_DIR=${XOPTSTAR}/spack/include -DZSTD_LIBRARIES=${XOPTSTAR}/spack/lib -DMYSQL_CONFIG_EXECUTABLE=${XOPTSTAR}/spack/bin"
-#  echo "EXTRA_OFF = ${EXTRA_OFF}, CMAKE_CXX_FLAGS = ${CMAKE_CXX_FLAGS}, CMAKE_C_FLAGS = ${CMAKE_C_FLAGS}"
-endif
+#if ($?CMAKE_PREFIX_PATH) then 
+#  setenv EXTRA_OFF "${EXTRA_OFF}  -DCMAKE_PREFIX_PATH=${XOPTSTAR}/spack"; # -DZSTD_INCLUDE_DIR=${XOPTSTAR}/spack/include -DZSTD_LIBRARIES=${XOPTSTAR}/spack/lib -DMYSQL_CONFIG_EXECUTABLE=${XOPTSTAR}/spack/bin"
+##  echo "EXTRA_OFF = ${EXTRA_OFF}, CMAKE_CXX_FLAGS = ${CMAKE_CXX_FLAGS}, CMAKE_C_FLAGS = ${CMAKE_C_FLAGS}"
+#endif
 #setenv DAVIX_INCLUDE_DIRS ${XOPTSTAR}/spack/include
 #setenv DAVIX_INCLUDE_DIRS ${XOPTSTAR}/spack/include
 if ($?CMAKE_INCLUDE_PATH) unsetenv CMAKE_INCLUDE_PATH

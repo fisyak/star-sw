@@ -7,8 +7,8 @@ in order to provide express calibration, express production, and express analysi
 <li>CA tracker (loopers (2020+)  and Vc 1.4.2),
 <li>KFParticle, 
 <li>VMC simulation (based on ALICE geant3 version),
-<li>ROOT6 (6.27/01) used for TMVA related tasks, and
-<li>Support of gcc versions 4.8.5, 6.3.1, 10.3.0, 11.2.0. 12.1.0, 13.1.0
+<li>ROOT6 (>+6.27/01) used for TMVA related tasks, and
+<li>Support of gcc versions <b>4.8.5</b>, 6.3.1, 10.3.0, <b>11.5.0</b>. 12.1.0, 13.1.0
 <li> ...
 </ol>
 
@@ -24,7 +24,7 @@ The list of stable releases can be found TFG_Releases.md
 <li>  <b>ln -s $STAR/.rootrc .
 <li>  switch between ROOT5 and ROOT6: 
 <ul>
-  <li> setup root6 (6.37.01)
+  <li> setup root6 (6.42.02)
   <li> setup root5 (5.34.39)
 </ul> 
 <li> to switch between cvmfs, afs, and nfs4 version use : 
@@ -46,10 +46,10 @@ The list of stable releases can be found TFG_Releases.md
 <ul>
 <li>  <b>starver .DEV2</b>
 <li>  <b>source $STAR/setupDEV2.csh</b>
-<li>  <b>starver _desired_TFG_version__</b>, from TFG16a  to TFG24a, .DEV2 == TFG is check out HEAD from TFG repository, it could be unstable.
+<li>  <b>starver _desired_TFG_version__</b>, from TFG16a  to TFG26n, .DEV2 == TFG is check out HEAD from TFG repository, it could be unstable.
 <li>  switch between ROOT5 and ROOT6: 
 <ul>
-  <li> setup root6 (6.31.01)
+  <li> setup root6 (6.42.02, TFG), (6.37.01, TFG26n)
   <li> setup root5
 </ul> 
 </ul>
@@ -57,6 +57,7 @@ The list of stable releases can be found TFG_Releases.md
 In order to switch back to the "official" STAR software do: 
 <ul>
 <li><b>source unsetupDEV2.csh</b>
+<li><b>source unsetupTFG.csh</b>
 </ul>
 <p>
 To use macros available in TFG releases we advise you to add in your ~/.rootrc file the next two lines: 
@@ -68,8 +69,8 @@ Unix.*.Root.MacroPath:      :$HOME/macros:$STAR/macros:$(ROOTSYS)/macros:./StRoo
 or just copy 
 <b>cp ~fisyak/.rootrc_noqt ~/.rootrc</b>
 
-<h2>
-A tutorial : How to use  KFParticle for analysis can be found at 
+<h2> KFParticle  tutorial</h2>
+How to use  KFParticle for analysis can be found at 
 https://drupal.star.bnl.gov/STAR/subsys/hlt/kfparticle-tutorial
 and Maxsym's presentation 2017 in Wuhan:
 https://indico.gsi.de/event/2715/contributions/11364/attachments/8578/10506/KFParticle_Zyzak_TW_13.05.2014.pdf
