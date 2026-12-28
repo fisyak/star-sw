@@ -17,6 +17,21 @@ builds.
   requested by this build carry forward. The runtime and cache images
   are exported separately from the same BuildKit stage.
 
+## Rebuild locally
+
+From the repository root, use `pr` mode even when building `main`.
+The `main` mode also pushes a new Cons snapshot to GHCR.
+
+```bash
+BRANCH="$(git branch --show-current)" bash ci/build-star.sh pr root6 gcc485 \
+  --platform linux/amd64 --load --tag star-sw:local
+```
+
+The helper builds the current working tree. `BRANCH` selects the
+local compiler cache. For a detached checkout, supply a stable name such
+as `BRANCH=local-main`. CI uses a PR number or manual build ID to
+keep its existing caches.
+
 `Using Cons snapshot` identifies the input image. `Retrieved ... from cache`
 shows actual reuse. Correctness depends on the inputs Cons tracks. A
 missing dependency or a toolchain change invisible to Cons can result in
