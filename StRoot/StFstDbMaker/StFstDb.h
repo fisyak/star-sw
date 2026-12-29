@@ -54,12 +54,24 @@ public:
    const TGeoHMatrix *getGeoHMatrixSensorOnWedge(int wedge, int sensor) const {return &mGeoHMatrixSensorOnWedge[wedge - 1][sensor]; }
 
    /// GEANT g2t volume_id -> reco numbering. One place, so simulation and
-   /// reconstruction cannot drift. All three return -1 if the id is not FST.
-   /// See StFstDb.cxx for the measured GEANT-wedge -> phi-sector map.
-   int getModuleFromG2TVolumeId(int volumeId) const;   ///< module 1-12 within the disk
-   int getWedgeFromG2TVolumeId(int volumeId) const;    ///< reco wedge 1-36
-   int getSensorFromG2TVolumeId(int volumeId) const;   ///< 0 inner, 1/2 outer halves
-   int getDiskFromG2TVolumeId(int volumeId) const;     ///< disk 1-3 (the id digit is 4-6)
+   /// reconstruction cannot drift. All four return -1 if the id is not FST.
+   /// The wedge digit is the PHI SECTOR plus one, normalised for both FSTM
+   /// layouts by g2t_fst_volume_id itself; see StFstDb.cxx for the two layouts
+   /// and for the measurement behind the map.
+   ///
+   /// STATIC: all four are arithmetic on the id digits and on kFstphiStart/Stop,
+   /// and read no DB table, so a consumer that has no StFstDb instance (the FST
+   /// fast simulator, which runs in chains without StFstDbMaker) can still share
+   /// the one decoder instead of keeping its own copy.
+   static int getModuleFromG2TVolumeId(int volumeId);   ///< module 1-12 within the disk
+   static int getWedgeFromG2TVolumeId(int volumeId);    ///< reco wedge 1-36
+   static int getSensorFromG2TVolumeId(int volumeId);   ///< 0 inner, 1/2 outer halves
+   static int getDiskFromG2TVolumeId(int volumeId);     ///< disk 1-3 (the id digit is 4-6)
+   /// The phi/30deg sector a module occupies, inverted: sector 0-11 -> module
+   /// 1-12, or -1. Pure arithmetic on kFstphiStart/kFstphiStop, so callers with
+   /// no StFstDb instance can use it -- StFstSlowSimMaker, which used to carry
+   /// its own copy of this loop, is one.
+   static int moduleFromSector(int sector);
    /// The survey DELTA for a sensor, in the global frame -- NOT a placement,
    /// despite what its old name (getHMatrixSensorOnGlobal, to 2026-10-30) said.
    /// Identity rotation plus a few mm, the same for every wedge of a half. For
@@ -370,7 +382,6 @@ public:
    virtual void Print(Option_t *opt = "") const;
 
 private:
-   int moduleFromSector(int sector) const;  ///< phi/30deg sector -> module 1-12, from kFstphiStart/Stop
 
    enum { kFstNumHss = 2 };     ///< halves of the support structure = rows of hssOnFst
 

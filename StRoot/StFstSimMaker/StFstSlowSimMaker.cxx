@@ -35,7 +35,8 @@ StFstSlowSimMaker::StFstSlowSimMaker(const char *name)
      mFstDb(0), mFstCollectionPtr(0), fAdc(0), mRndGen(0),
      mDefaultTimeBin(4), mCurrentTimeBinNum(kFstNumTimeBins),
      mHitEff(1.0), mAdcPerGev(0.), mStripSource(kStripFromConsts),
-     mNHitsSeen(0), mNHitsUsed(0), mNHitsBadGeo(0), mNModuleMismatch(0), mNSensorMismatch(0)
+     mNHitsSeen(0), mNHitsUsed(0), mNHitsBadGeo(0), mNModuleMismatch(0), mNSensorMismatch(0),
+     mNOuterHits(0)
 {
    mMappingGeomVec.resize(kFstNumElecIds, -1);
 
@@ -150,42 +151,18 @@ Int_t StFstSlowSimMaker::InitRun(Int_t runnumber)
                << " entries of fstMapping out of range" << endm;
 
    // ---- sector (phi/30deg) -> moduleIdx ------------------------------------
-   // Built from kFstphiStart/kFstphiStop so we never depend on the GEANT
-   // volume_id wedge numbering, which is not the reco wedge numbering.
-   for (Int_t m = 0; m < 12; m++) {
-      Int_t a   = (Int_t) kFstphiStart[m];
-      Int_t b   = (Int_t) kFstphiStop[m];
-      Int_t sec = (a < b) ? a : b;
-      sec %= 12;
-
-      if (sec < 0 || sec > 11) {
-         LOG_ERROR << "StFstSlowSimMaker::InitRun() - bad sector " << sec
-                   << " for module " << m + 1 << endm;
-         ierr = kStErr;
-         continue;
-      }
-
-      if (mSectorToModule[sec] > 0)
-         LOG_WARN << "StFstSlowSimMaker::InitRun() - sector " << sec
-                  << " claimed twice (modules " << mSectorToModule[sec]
-                  << " and " << m + 1 << ")" << endm;
-
-      mSectorToModule[sec] = m + 1;
-   }
-
+   // StFstDb owns this mapping: it is the same kFstphiStart/kFstphiStop
+   // arithmetic, and keeping a second copy here was only ever a workaround for
+   // moduleFromSector() being private. A sector with no module means the two
+   // constant arrays do not cover the disk, which would also be how a sector
+   // claimed twice shows up, so the one check below catches both.
    for (Int_t s = 0; s < 12; s++) {
+      mSectorToModule[s] = StFstDb::moduleFromSector(s);
+
       if (mSectorToModule[s] < 0) {
          LOG_ERROR << "StFstSlowSimMaker::InitRun() - sector " << s << " has no module" << endm;
          ierr = kStErr;
       }
-   }
-
-   mRndGen = (TRandom3 *) gRandom;
-
-   if (mStripSource == kStripFromTGeo) {
-      LOG_WARN << "StFstSlowSimMaker::InitRun() - kStripFromTGeo is not implemented yet, "
-               << "falling back to kStripFromConsts (see header, KNOWN LIMITATION)" << endm;
-      mStripSource = kStripFromConsts;
    }
 
    LOG_INFO << "StFstSlowSimMaker::InitRun() - " << (int) mCurrentTimeBinNum
@@ -246,11 +223,13 @@ Int_t StFstSlowSimMaker::Make()
       // that wrong is one of the classic FST failure modes. Both are derived
       // from the hit position instead, in getStripsFromConsts().
       const Int_t volume_id = hit->volume_id;
-      const Int_t diskRaw   = volume_id / 1000;
 
-      if (diskRaw < 4 || diskRaw > 6) continue;   // not an FST disk
+      // StFstDb owns the volume_id digits: it checks the disk digit is 4-6 and
+      // returns the 1-3 numbering StFstConsts uses, which is what this maker
+      // wants. Same guard, same arithmetic, one owner.
+      const Int_t disk = mFstDb->getDiskFromG2TVolumeId(volume_id);
 
-      const Int_t disk = diskRaw - 3;             // -> 1, 2, 3
+      if (disk < 1) continue;                     // not an FST disk
 
       mNHitsSeen++;
 
@@ -258,8 +237,13 @@ Int_t StFstSlowSimMaker::Make()
 
       Int_t wedge = -1, sensor = -1, rStrip = -1, phiStrip = -1;
 
-      const Int_t moduleIn = moduleFromVolumeId(volume_id);
-      const Int_t sensorIn = sensorFromVolumeId(volume_id);
+      // Both digits come from StFstDb, which owns the volume_id layout.
+      // g2t_fst_volume_id normalises the wedge digit to the phi sector for
+      // BOTH FSTM layouts, so this no longer has to know which one built the
+      // geometry -- which is what the hardcoded table here used to encode,
+      // correctly for FSTMv1 and wrongly for the misaligned tags.
+      const Int_t moduleIn = mFstDb->getModuleFromG2TVolumeId(volume_id);
+      const Int_t sensorIn = mFstDb->getSensorFromG2TVolumeId(volume_id);
 
       if (!getStripsFromConsts(hit->x[0], hit->x[1], hit->x[2], disk, moduleIn, sensorIn,
                                wedge, sensor, rStrip, phiStrip)) {
@@ -291,9 +275,17 @@ Int_t StFstSlowSimMaker::Make()
    // side of an IDEAL sector boundary from the module it actually crossed,
    // which is exactly what a misalignment table does -- and exactly the case
    // where taking the module from phi instead of volume_id would be wrong.
+   // The denominator is OUTER hits, not all hits: an inner hit has no second
+   // half to be wrong about, so it can never contribute. Reported, because a
+   // bare count cannot be told apart from a plausible one -- the gap is about
+   // two strips of 128, so boundary ambiguity alone should be a few percent of
+   // the outer hits, and anything near half of them is a systematic swap.
    if (mNSensorMismatch > 0)
       LOG_INFO << "StFstSlowSimMaker::Make() - sensor from volume_id disagreed with the "
-               << "phi guess for " << mNSensorMismatch << " hits (volume_id wins)" << endm;
+               << "phi guess for " << mNSensorMismatch << " of " << mNOuterHits
+               << " outer hits ("
+               << (mNOuterHits ? 100.0 * mNSensorMismatch / mNOuterHits : 0.0)
+               << "%, volume_id wins; expect a few % from the gap alone)" << endm;
 
    if (mNModuleMismatch > 0)
       LOG_INFO << "StFstSlowSimMaker::Make() - module from volume_id disagreed with "
@@ -315,42 +307,6 @@ Int_t StFstSlowSimMaker::Make()
  * disagree by one full kFstStripGapPhi. Having to say that is exactly the
  * duplication argument for doing the strip lookup from TGeo instead.
  */
-//____________________________________________________________________________
-// See the header for the measured GEANT-wedge -> phi-sector table.
-Int_t StFstSlowSimMaker::moduleFromVolumeId(Int_t volumeId) const
-{
-   const Int_t diskRaw = volumeId / 1000;              // 4, 5, 6
-   const Int_t gw      = (volumeId % 1000) / 10;       // GEANT wedge, 1-12
-
-   if (diskRaw < 4 || diskRaw > 6) return -1;
-   if (gw < 1 || gw > 12)          return -1;
-
-   // 1-6 and 7-12 are the two z layers, on alternating sectors; disk 5 is
-   // rotated by one sector with respect to disks 4 and 6.
-   Int_t sec = 2 * ((gw - 1) % 6) + ((gw > 6) ? 1 : 0);
-   if (diskRaw == 5) sec += 1;
-   sec %= 12;
-
-   const Int_t moduleIdx = mSectorToModule[sec];
-
-   if (moduleIdx < 1 || moduleIdx > 12) return -1;
-
-   return moduleIdx;
-}
-
-//____________________________________________________________________________
-// See the header for the measured digit -> sensor correspondence.
-Int_t StFstSlowSimMaker::sensorFromVolumeId(Int_t volumeId) const
-{
-   const Int_t s = volumeId % 10;
-
-   if (s == 1) return 0;   // inner
-   if (s == 2) return 1;   // first outer half
-   if (s == 3) return 2;   // second outer half
-
-   return -1;
-}
-
 //____________________________________________________________________________
 Bool_t StFstSlowSimMaker::getStripsFromConsts(Double_t x, Double_t y, Double_t z,
                                               Int_t disk, Int_t moduleIn, Int_t sensorIn,
@@ -439,6 +395,8 @@ Bool_t StFstSlowSimMaker::getStripsFromConsts(Double_t x, Double_t y, Double_t z
       // Prefer the volume_id digit: the guess is made without the gap term and
       // so is ambiguous for strips right at the inter-sensor gap, which is the
       // one place it matters.
+      mNOuterHits++;
+
       const Int_t sensorFromGuess = (guess < kFstNumPhiSegPerWedge / 2) ? 1 : 2;
       sensor = (sensorIn == 1 || sensorIn == 2) ? sensorIn : sensorFromGuess;
 

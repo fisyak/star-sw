@@ -78,7 +78,7 @@ def buildImage(String starBase, String compiler) {
 mode=plain
 if [[ -n "${CHANGE_ID:-}" ]]; then
   mode=pr
-  export PR_NUMBER="$CHANGE_ID"
+  export BRANCH="$CHANGE_ID"
 fi
 bash ci/build-star.sh "$mode" "$STAR_BASE" "$COMPILER" --tag "$IMAGE_TAG" --load
 '''
