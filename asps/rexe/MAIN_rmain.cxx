@@ -1,5 +1,6 @@
 #include "TROOT.h"
 #include "TRint.h"
+#include "StarUnixSystem.h"
 /* different compilers use different symbols for GETARG: */
 int       Margc=0;  char **       Margv=NULL;   // local
 int       xargc=0;  char **       xargv=NULL;   // g77
@@ -23,6 +24,7 @@ int main(int argcp, char **argv)
    char appname[] = "Root_Rint";
 #endif 
 
+   InstallStarUnixSystem();
    TRint *theApp = new TRint(appname, &argc, argv, 0, 0);
 
  __argc_save=argc; __argv_save= argv; 
