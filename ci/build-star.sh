@@ -41,7 +41,7 @@ case "$mode" in
     args+=(--build-arg CONS_SEED=1 --build-arg CCACHE_NAMESPACE=star-sw-main)
     ;;
   pr)
-    args+=(--build-arg "CCACHE_NAMESPACE=star-sw-pr-${PR_NUMBER:?}")
+    args+=(--build-arg "CCACHE_NAMESPACE=star-sw-pr-${BRANCH:?Set BRANCH to a branch name or CI identifier}")
     ;;
   plain) ;;
   *) echo "Expected main, pr or plain" >&2; exit 2 ;;
