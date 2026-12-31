@@ -9,6 +9,7 @@
 #include "tables/St_g2t_fts_hit_Table.h"
 #include "StEvent/StFttCollection.h"
 #include "StEvent/StFttPoint.h"
+#include "StFttDbMaker/StFttDb.h"
 
 #include "StarGenerator/UTIL/StarRandom.h"
 
@@ -53,7 +54,14 @@ Int_t StFttFastSimMaker::Make() {
             continue; // geant hit
         int track_id = git->track_p;
         int volume_id = git->volume_id;
-        int plane_id = (volume_id - 1) / 100;           // from 1 - 16. four chambers per station
+        // StFttDb owns the volume_id encoding; see StFttDb::decodeG2TVolumeId().
+        int plane_id = 0, quadrant_id = 0, gasmod = 0;
+
+        if ( !StFttDb::decodeG2TVolumeId( volume_id, plane_id, quadrant_id, gasmod ) ) {
+            LOG_WARN << "StFttFastSimMaker: g2t_stg_hit volume_id " << volume_id
+                     << " is not one the sTGC geometry can produce; skipping" << endm;
+            continue;
+        }
 
         // only use the hits on the front modules
         if ( volume_id % 2 ==0 )
@@ -65,7 +73,11 @@ Int_t StFttFastSimMaker::Make() {
         
         StFttPoint *point = new StFttPoint();
         point->setPlane(plane_id);
-        point->setQuadrant(0); // TODO this could be improved, but it is not used in the current implementation
+        // Was hardcoded 0 with "not used in the current implementation". It IS
+        // used now: StFwdHitLoader turns plane+quadrant into the chamber plane
+        // a PlanarMeasurement is made on, so a constant 0 put every fast-sim
+        // point on station N quadrant A.
+        point->setQuadrant(quadrant_id);
         StThreeVectorD xyz;
         xyz.set(x, y, z);
         point->setXYZ( xyz );

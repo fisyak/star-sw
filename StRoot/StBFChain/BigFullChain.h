@@ -1833,8 +1833,8 @@ Bfc_st BFC[] = { // standard chains
                                                      "sTGC Cluster+Point maker",                    kFALSE},
   {"FttQA","","fttChain","","StFttQAMaker","StFttQAMaker", "sTGC Raw hit QA maker",                 kFALSE},
 
-  {"FwdTrack","","","fcsDb,fstDb","StFwdTrackMaker",
-   "XMLIO,genfit2,KiTrack,StarGeneratorUtil,libMathMore,StEventUtilities,StEpdUtil,StFstDbMaker,StFwdTrackMaker",
+  {"FwdTrack","","","fcsDb,fstDb,fttDb","StFwdTrackMaker",
+   "XMLIO,genfit2,KiTrack,StarGeneratorUtil,libMathMore,StEventUtilities,StEpdUtil,StFstDbMaker,StFttDbMaker,StFwdTrackMaker",
                                                                              "Forward Track Maker", kFALSE},
   {"FcsTrackMatch","","","FwdTrack","StFcsTrackMatchMaker","StFcsTrackMatchMaker",
                                                                 "Forward Track to FCS Match Maker", kFALSE},

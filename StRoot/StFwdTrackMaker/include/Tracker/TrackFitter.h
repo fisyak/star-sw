@@ -25,6 +25,7 @@
 #include "StFwdTrackMaker/include/Tracker/FwdHit.h"
 #include "StFwdTrackMaker/include/Tracker/STARField.h"
 #include "StFwdTrackMaker/include/Tracker/FwdGeomUtils.h"
+#include "StFttDbMaker/StFttDb.h"   // FTT chamber planes come from the DB, not the geometry
 #include "StFstDbMaker/StFstDb.h"   // FST sensor planes come from the DB, not the geometry
 
 #include "StarGenerator/UTIL/StarRandom.h"
@@ -79,13 +80,9 @@ class TrackFitter {
      */
     void setup() {
 
-        // the geometry manager that GenFit will use
-        TGeoManager * gMan = nullptr;
-
         // Setup the Geometry used by GENFIT
         LOG_INFO << "StFwdTrackMaker is loading the geometry cache: " << mConfig.get<string>("Geometry", mGeoCache.Data()).c_str() << endm;
         TGeoManager::Import(mConfig.get<string>("Geometry", mGeoCache.Data()).c_str());
-        gMan = gGeoManager;
         // Set up the material interface and set material effects on/off from the config
         genfit::MaterialEffects::getInstance()->init(new genfit::TGeoMaterialInterface());
 
@@ -126,13 +123,12 @@ class TrackFitter {
 
         setupGenfitKalmanFitter();
 
-        // FwdGeomUtils looks into the loaded geometry and gets detector z locations if present
-        FwdGeomUtils fwdGeoUtils( gMan );
-
-        // Create the genfit Planes for the FST sensors (from StFstDb, not the
-        // geometry -- fwdGeoUtils below is still the FTT's source)
-        createAllFstPlanes();
-        createAllFttPlanes( fwdGeoUtils );
+        // The detector planes.  setup() runs from StFwdTrackMaker::Init(), which
+        // is BEFORE any maker's InitRun(), so the two DBs the planes come from
+        // still hold their pre-run defaults here -- see rebuildDetectorPlanes().
+        // These are placeholders; StFwdTrackMaker::InitRun() rebuilds them once
+        // StFttDbMaker and StFstDbMaker have loaded the run's geometry.
+        rebuildDetectorPlanes( false );
         // create the EPD plane at z=375
         mEpdPlane = genfit::SharedPlanePtr(
             new genfit::DetPlane( TVector3(0, 0, 375), TVector3(0, 0, 1) )
@@ -254,6 +250,62 @@ class TrackFitter {
     }
 
     /**
+     * @brief (Re)build the FST sensor and FTT chamber planes from the DBs.
+     *
+     * WHY THIS IS NOT DONE ONCE.  Both plane sets are derived from per-run
+     * database geometry, and neither DB has it when setup() runs:
+     *
+     *   StFstDb::sensorPlacementByIndex() composes the survey delta on top of
+     *   the nominal, and that delta comes from getSurveyDeltaSensorOnGlobal(),
+     *   which reads the static mgRotList that only
+     *   StFstDb::setGeoHMatrices() <- StFstDbMaker::InitRun fills. Before that
+     *   the survey half is missing for all 108 sensors.
+     *
+     *   This half of the argument CHANGED with #41 and the change makes it
+     *   milder, not moot. The nominal placement is computed from constants and
+     *   needs no database, so a plane built in setup() is no longer at the
+     *   origin -- it is right to within the survey, a few mm. What is still
+     *   wrong is that StFstHitMaker runs per event and DOES see the matrices,
+     *   so with applySurvey() true the hits are surveyed while the planes are
+     *   not. That disagreement is worse than a uniform error: it makes the fit
+     *   self-consistent at the wrong geometry, the residual goes flat instead
+     *   of responding, and alignment cannot converge through it. StFstDb.h
+     *   describes this and names this rebuild as its fix.
+     *
+     *   StFttDb::chamberCentre() reads mXShift/mYShift/mZLoc, which the
+     *   constructor fills from resetGeometryToHardcoded() and only
+     *   StFttDb::loadGeometryFromDb() <- StFttDbMaker::InitRun replaces. Before
+     *   that it hands back the legacy hardcoded constants, so the chamber
+     *   planes would be pinned to those and would never follow an alignment
+     *   iteration or a run change.
+     *
+     * StMaker calls every maker's Init() before any maker's InitRun(), so
+     * setup() cannot see either. The planes are therefore built twice: once in
+     * setup() as placeholders, and again from StFwdTrackMaker::InitRun() with
+     * atRunInit = true, which is the set that gets used and the only one that
+     * reports diagnostics. A later run change re-enters InitRun and rebuilds,
+     * so the planes track the DB instead of freezing on run 1.
+     *
+     * Rebuilding is safe mid-job: the vectors hold SharedPlanePtr, so planes
+     * still referenced by an existing genfit::Track stay alive, and hits carry
+     * an INDEX rather than a pointer.
+     *
+     * @param atRunInit true when called after the DB makers' InitRun()
+     */
+    void rebuildDetectorPlanes( bool atRunInit ) {
+        mFstSensorPlanes.clear();
+        mFttPlanes.clear();
+
+        // FwdGeomUtils looks into the loaded geometry and gets detector z locations if present
+        FwdGeomUtils fwdGeoUtils( gGeoManager );
+
+        // The FST sensor planes come from StFstDb, not the geometry;
+        // fwdGeoUtils is still the FTT's cross-check.
+        createAllFstPlanes( atRunInit );
+        createAllFttPlanes( fwdGeoUtils, atRunInit );
+    }
+
+    /**
      * @brief Get projection to given FST plane
      *
      * @param fstPlane : plane index
@@ -261,7 +313,7 @@ class TrackFitter {
      * @return genfit::MeasuredStateOnPlane
      */
     genfit::MeasuredStateOnPlane projectToFst(size_t fstSensorPlaneIndex, std::shared_ptr<genfit::Track> fitTrack) {
-        if (fstSensorPlaneIndex > mFstSensorPlanes.size()) {
+        if (fstSensorPlaneIndex >= mFstSensorPlanes.size()) {
             genfit::MeasuredStateOnPlane nil;
             LOG_ERROR << "FST plane index out of range: " << fstSensorPlaneIndex << endm;
             return nil;
@@ -277,12 +329,32 @@ class TrackFitter {
      * @return genfit::MeasuredStateOnPlane
      */
     genfit::MeasuredStateOnPlane projectToFtt(size_t iFttPlane, std::shared_ptr<genfit::Track> fitTrack) {
-        if (iFttPlane > mFttPlanes.size()) {
+        if (iFttPlane >= mFttPlanes.size()) {
             LOG_ERROR << "FTT plane index out of range: " << iFttPlane << endm;
             genfit::MeasuredStateOnPlane nil;
             return nil;
         }
         return projectToPlane(mFttPlanes[iFttPlane], fitTrack);
+    }
+
+    /**
+     * @brief The four FTT station z actually used by the planes.
+     *
+     * Handed out so that a caller projecting to "the FTT" cannot pick a
+     * different z from the one the fit was done on. The planes are the only
+     * authority: they come from StFttDb::chamberCentre() once
+     * rebuildDetectorPlanes() has run, and quadrants of one station share a
+     * z, so plane 4*station is representative.
+     *
+     * Empty if the planes are not the expected 16, so a caller can tell
+     * "not built yet" from a real answer rather than reading a zero.
+     */
+    std::vector<double> fttStationZ() const {
+        std::vector<double> zSt;
+        if ( mFttPlanes.size() != 16 ) return zSt;
+        for ( int iSt = 0; iSt < 4; iSt++ )
+            zSt.push_back( mFttPlanes[4 * iSt]->getO().Z() );
+        return zSt;
     }
 
     vector<genfit::Track*> pTracks;
@@ -694,14 +766,25 @@ class TrackFitter {
     // whose origin only has to lie IN the plane; what distinguishes the sensors
     // is u and v, the measurement basis, which is what a planar measurement
     // needs.
-    void createAllFstPlanes()
+    //
+    // @param atRunInit false for the placeholder set built from Init(), true for
+    //        the real set built from StFwdTrackMaker::InitRun(). See
+    //        rebuildDetectorPlanes() for why there are two.
+    void createAllFstPlanes( bool atRunInit = true )
     {
+        int nFstMissing = 0;
         for (int globalSensorIndex = 0; globalSensorIndex < kFstNumSensors; globalSensorIndex++)
         {
             const int wedge  = StFstDb::sensorIndexWedge( globalSensorIndex );
             const int sensor = StFstDb::sensorIndexSensor( globalSensorIndex );
 
+            // Not gated on atRunInit. This branch no longer means "the database
+            // has not arrived yet" -- sensorPlacementByIndex() returns by value
+            // and builds the nominal from constants, so there is nothing to wait
+            // for. Reaching it means the index did not decode, which is a bug in
+            // the caller and is equally wrong before and after InitRun.
             if ( wedge < 1 || sensor < 0 ) {
+                nFstMissing++;
                 LOG_ERROR << "FST sensor index " << globalSensorIndex
                           << " does not decode to a wedge and sensor" << endm;
                 mFstSensorPlanes.push_back(
@@ -710,13 +793,24 @@ class TrackFitter {
                 continue;
             }
 
-            // No survey flag passed: StFstDb::applySurvey() is the one owner, and
-            // StFstHitMaker::SetApplySurvey() is what sets it. The plane and the
-            // hit therefore cannot disagree about whether the survey is on --
-            // which matters because that particular disagreement makes the fit
-            // self-consistent at the wrong geometry, so the residual goes flat
-            // instead of responding and alignment cannot converge through it.
-            const TGeoHMatrix m = StFstDb::sensorPlacementByIndex( globalSensorIndex );
+            // At InitRun, no survey flag is passed: StFstDb::applySurvey() is the
+            // one owner, and StFstHitMaker::SetApplySurvey() is what sets it. The
+            // plane and the hit therefore cannot disagree about whether the survey
+            // is on -- which matters because that particular disagreement makes
+            // the fit self-consistent at the wrong geometry, so the residual goes
+            // flat instead of responding and alignment cannot converge through it.
+            //
+            // The placeholder pass asks for the nominal explicitly. It runs from
+            // Init(), before StFstDbMaker::InitRun() has filled the survey
+            // matrices, so honouring applySurvey() there would take
+            // sensorPlacement()'s "no survey matrix ... returning the nominal
+            // placement" branch for all 108 sensors and say so 108 times. Asking
+            // for the nominal gets the same planes without the noise, and no hit
+            // exists yet for them to disagree with -- InitRun runs before the
+            // first event.
+            const TGeoHMatrix m = atRunInit
+                ? StFstDb::sensorPlacementByIndex( globalSensorIndex )
+                : StFstDb::sensorPlacementByIndex( globalSensorIndex, false );
 
             const TVector3 o = StFstDb::matrixOrigin( m );
             const TVector3 u = StFstDb::matrixLocalX( m );
@@ -731,6 +825,21 @@ class TrackFitter {
                 genfit::SharedPlanePtr(
                     new genfit::DetPlane(o, u, v)));
         }
+
+        if ( !atRunInit ) {
+            LOG_INFO << "FST sensor planes: " << (kFstNumSensors - nFstMissing) << " of "
+                     << kFstNumSensors << " placed at their NOMINAL positions, before "
+                     << "InitRun. These are placeholders; StFwdTrackMaker::InitRun() "
+                     << "rebuilds them from StFstDb with the survey state it owns." << endm;
+        } else if ( nFstMissing ) {
+            LOG_ERROR << "FST sensor planes: " << nFstMissing << " of " << kFstNumSensors
+                      << " did not decode to a wedge and sensor and sit at the origin. "
+                      << "Every FST hit on one of them is fitted against a plane through "
+                      << "(0,0,0). That is an index bug, not a missing database." << endm;
+        } else {
+            LOG_INFO << "FST sensor planes: all " << kFstNumSensors
+                     << " placed from StFstDb" << endm;
+        }
     }
 
     /*
@@ -738,14 +847,74 @@ class TrackFitter {
      *
      * @return std::vector<genfit::SharedPlanePtr>
      */
-    void createAllFttPlanes( FwdGeomUtils &fwdGeoUtils ) {
-        // create FWD GeomUtils to get the plane locations
-        // 4 planes, 4 quadrants, 2 planes per quadrant
-        for (int globalPlaneIndex = 0; globalPlaneIndex < 32; globalPlaneIndex++)
+    void createAllFttPlanes( FwdGeomUtils &fwdGeoUtils, bool atRunInit = true ) {
+        // One plane per sTGC CHAMBER: 4 stations x 4 pentagons = 16, indexed by
+        // StFttDb::surveyRow(station, quad) -- the same index as the survey row,
+        // the AGML chamber number STFM_<row+1>, and FwdHit::_genfit_plane_index.
+        //
+        // This used to build 32 planes from the two GAS layers of each pentagon
+        // (getFttQuadrant). Two things were wrong with that. The z was a gas
+        // layer, while the FTT point z from StFttDb is the chamber centre; and
+        // nothing ever set _genfit_plane_index on an FTT hit, so every FTT hit
+        // took mFttPlanes[0] -- station 1, quadrant A. A PlanarMeasurement keeps
+        // only the in-plane components, so that silently moved every FTT hit
+        // onto the station-1 plane, up to 52 cm away in z. Harmless while
+        // kUseSpacePoints was true (FTT went down the spacepoint path), which is
+        // why it survived: it only becomes live in planar mode.
+        //
+        // The origin comes from StFttDb, which owns it, so a plane follows an
+        // alignment iteration instead of being pinned to whichever fGeom.root
+        // was loaded. The TGeo value is still read and COMPARED, because the two
+        // have to be the same chamber and a disagreement is invisible in planar
+        // mode -- it just moves the hit instead of failing.
+        //
+        // COMPARE IN-PLANE, NOT JUST IN Z, and do not read the z number as a
+        // verdict.  Measured on 417 events of st_fwd_23081001_raw_0000002: the
+        // hardcoded constants, the DB lane and fGeom.root all agree in z, so the
+        // worst dz is 9.15527e-08 cm -- float32 quantization -- both before and
+        // after the planes moved to InitRun.  The z check cannot see the error
+        // that was actually present, because 17.55 mm is an IN-PLANE quantity:
+        // a plane origin can be exactly right in z and 1.8 cm out in x,y and
+        // the dz test still passes.  On that same run the in-plane number went
+        // from worst |dxy| = 1.95 cm (chamber 4, dx 1.743 -- the strip-frame
+        // constant, StFttDb's hardcoded shifts being the raw survey while
+        // fGeom.root was misaligned geometry built from the DB lane) to exactly
+        // 0 on all 16 chambers once the planes were built after InitRun.
+        //
+        // So what this pair of numbers actually certifies is that fGeom.root and
+        // the live DB lane are the same geometry, and |dxy| is the component
+        // that carries it.  The plane ORIGIN cancels in a PlanarMeasurement --
+        // hit and prediction share it -- so this is not a residual by itself;
+        // but the hits come from StFttDb while the material comes from TGeo, and
+        // if those disagree the hits are displaced relative to everything else
+        // in the fit.
+        int nFttPlaneMismatch = 0;
+        double worstFttPlaneDz = 0.0;
+        double worstFttPlaneDxy = 0.0, worstFttPlaneDx = 0.0, worstFttPlaneDy = 0.0;
+        int    worstFttPlaneDxyIdx = -1;
+        for (int globalPlaneIndex = 0; globalPlaneIndex < 16; globalPlaneIndex++)
         {
             TVector3 u(1, 0, 0); 
             TVector3 v(0, 1, 0);
-            TVector3 o = fwdGeoUtils.getFttQuadrant(globalPlaneIndex, u, v);
+            TVector3 o = fwdGeoUtils.getFttChamber(globalPlaneIndex, u, v);
+
+            TVector3 oDb;
+            if ( mFttDb && mFttDb->chamberCentre( globalPlaneIndex, oDb ) ){
+                const double dz = oDb.Z() - o.Z();
+                if ( fabs(dz) > fabs(worstFttPlaneDz) ) worstFttPlaneDz = dz;
+                if ( fabs(dz) > 0.1 ) nFttPlaneMismatch++;   // 1 mm
+                const double ddx = oDb.X() - o.X(), ddy = oDb.Y() - o.Y();
+                const double dxy = sqrt( ddx*ddx + ddy*ddy );
+                if ( dxy > worstFttPlaneDxy ) {
+                    worstFttPlaneDxy = dxy; worstFttPlaneDxyIdx = globalPlaneIndex;
+                    worstFttPlaneDx = ddx;  worstFttPlaneDy = ddy;
+                }
+                o = oDb;
+            } else if ( globalPlaneIndex == 0 && atRunInit ) {
+                LOG_WARN << "FTT chamber planes: no StFttDb, falling back to the "
+                         << "TGeo cache for the plane origins" << endm;
+            }
+
             if (kVerbose > 1) { 
                 LOG_INFO << "Adding FTT Plane " << globalPlaneIndex << " at " << o.X() << ", " << o.Y() << ", " << o.Z() << endm;
                 LOG_INFO << "\tPlane " << globalPlaneIndex << " U = " << u.X() << ", " << u.Y() << ", " << u.Z() << endm;
@@ -755,7 +924,69 @@ class TrackFitter {
                 genfit::SharedPlanePtr(
                     new genfit::DetPlane(o, u, v)));
         }
+
+        // Before InitRun these are placeholders built from StFttDb's hardcoded
+        // defaults, and the TGeo comparison below would compare those defaults
+        // against the cache built from the same nominal numbers -- it would
+        // report perfect agreement and mean nothing. Say so and report nothing.
+        if ( !atRunInit ) {
+            LOG_INFO << "FTT chamber planes: " << mFttPlanes.size() << " built before InitRun "
+                     << "from StFttDb's pre-run defaults. Placeholders; "
+                     << "StFwdTrackMaker::InitRun() rebuilds them from the DB geometry." << endm;
+            return;
+        }
+
+        // The DB geometry has to be in by now, or the planes we just built are
+        // the hardcoded defaults wearing a run number.
+        if ( mFttDb && !mFttDb->geometryFromDb() ) {
+            LOG_ERROR << "FTT chamber planes were built from StFttDb's HARDCODED geometry: "
+                      << "loadGeometryFromDb() has not run. The planes will not follow the "
+                      << "survey or an alignment iteration. Check that StFttDbMaker is in "
+                      << "the chain AHEAD of StFwdTrackMaker, so its InitRun() runs first."
+                      << endm;
+        }
+
+        // One line per run: the four station z, straight from the geometry that
+        // was actually used.
+        if ( mFttPlanes.size() == 16 ) {
+            LOG_INFO << "FTT chamber planes (16 = 4 stations x 4 pentagons), station z ="
+                     << " " << mFttPlanes[0]->getO().Z()
+                     << " " << mFttPlanes[4]->getO().Z()
+                     << " " << mFttPlanes[8]->getO().Z()
+                     << " " << mFttPlanes[12]->getO().Z() << endm;
+        } else {
+            LOG_ERROR << "FTT chamber planes: expected 16, built " << mFttPlanes.size() << endm;
+        }
+        if ( mFttDb ){
+            if ( nFttPlaneMismatch ){
+                LOG_ERROR << "FTT chamber planes: StFttDb and the TGeo cache disagree on "
+                          << nFttPlaneMismatch << " of 16 chamber z, worst "
+                          << worstFttPlaneDz << " cm. The hits come from StFttDb, so a "
+                          << "plane built from the other one silently displaces every FTT "
+                          << "hit in planar mode. Check that fGeom.root and the DB lane "
+                          << "are the same geometry." << endm;
+            } else {
+                LOG_INFO << "FTT chamber planes: StFttDb agrees with the TGeo cache on all "
+                         << "16 chamber z, worst " << worstFttPlaneDz << " cm. NOTE: all "
+                         << "known geometry sources agree in z, so this line is a "
+                         << "consistency check and not a measurement -- read the in-plane "
+                         << "number below." << endm;
+            }
+            // The informative one. 1.755 cm here is the strip-frame constant,
+            // i.e. StFttDb serving the raw survey against a misaligned
+            // fGeom.root; 0 means the geometry file and the DB lane are the
+            // same geometry.
+            LOG_INFO << "FTT chamber planes IN-PLANE: worst |dxy| = " << worstFttPlaneDxy
+                     << " cm on chamber " << worstFttPlaneDxyIdx
+                     << " (dx " << worstFttPlaneDx << ", dy " << worstFttPlaneDy << " cm)"
+                     << endm;
+        }
     }
+
+    /// The chain's StFttDb, set by StFwdTrackMaker before setup() runs. It owns
+    /// the FTT chamber geometry; without it the plane build falls back to the
+    /// TGeo cache and says so.
+    void setFttDb( StFttDb *db ) { mFttDb = db; }
     
 
     /**
@@ -801,7 +1032,7 @@ class TrackFitter {
         
         // sTGC
         if ( fh->isFtt() ){
-            if ( fh->_genfit_plane_index > mFttPlanes.size() ) {
+            if ( fh->_genfit_plane_index >= mFttPlanes.size() ) {
                 LOG_ERROR << "Invalid FTT genfit plane index: " << fh->_genfit_plane_index << endm;
                 return nullptr;
             }
@@ -810,7 +1041,7 @@ class TrackFitter {
 
         // FST
         if ( fh->isFst() ){
-            if ( fh->_genfit_plane_index > mFstSensorPlanes.size() ) {
+            if ( fh->_genfit_plane_index >= mFstSensorPlanes.size() ) {
                 LOG_ERROR << "Invalid FST sensor genfit plane index: " << fh->_genfit_plane_index << endm;
                 return nullptr;
             }
@@ -833,6 +1064,7 @@ class TrackFitter {
     TString mGeoCache; // the name of the geometry cache file
 
     // Main GenFit fitter instance
+    StFttDb *mFttDb = nullptr;   ///< owner of the FTT chamber geometry; not owned here
     std::unique_ptr<genfit::AbsKalmanFitter> mFitter = nullptr;
 
     // PDG codes for the default plc type for fits

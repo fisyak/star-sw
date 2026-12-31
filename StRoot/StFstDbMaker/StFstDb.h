@@ -258,27 +258,17 @@ public:
    // exactly the hit-vs-plane disagreement the paragraph above is here to
    // prevent.  Normal bfc usage is safe, because maker options are set first.
    //
-   // AND BE AWARE THAT v = true IS NOT YET USABLE FOR ALIGNMENT.  Setting the
-   // flag early is necessary but not sufficient, and this is NOT a flag-timing
-   // problem, so no steering macro can work around it:
+   // v = true IS usable for alignment as of this change.  It was not before:
+   // the planes were built once, from StFwdTrackMaker::Init(), which StMaker
+   // runs before any maker's InitRun(), so the survey matrices from
+   // StFstDbMaker::InitRun() -> setGeoHMatrices() had not arrived and all 108
+   // planes took sensorPlacement()'s nominal fallback while StFstHitMaker --
+   // which runs per event -- put the hits on surveyed positions.  That is the
+   // flat-residual failure above, arriving by accident.
    //
-   //   the planes are built from StFwdTrackMaker::Init() ->
-   //   ForwardTracker::initialize() -> TrackFitter::setup() ->
-   //   createAllFstPlanes(), and StMaker runs every maker's Init() before any
-   //   maker's InitRun().  The survey matrices arrive in
-   //   StFstDbMaker::InitRun() -> setGeoHMatrices().  So at plane-build time
-   //   getSurveyDeltaSensorOnGlobal() is still null and sensorPlacement()
-   //   takes its "no survey matrix ... returning the nominal placement"
-   //   branch for all 108 sensors -- 108 warnings, nominal planes, and
-   //   surveyed hits, since StFstHitMaker runs per event and does see the
-   //   matrices.
-   //
-   // That is the flat-residual failure described above, arriving by accident.
-   // With v = false (the default) nothing is wrong: the nominal placement is
-   // computed from constants and needs no database, so the Init()-time build is
-   // already correct.  The fix is to build the planes in InitRun instead, which
-   // is what the FTT/FST plane-rebuild change does (PR #49,
-   // TrackFitter::rebuildDetectorPlanes); delete this paragraph when that lands.
+   // TrackFitter::rebuildDetectorPlanes() now builds the planes again from
+   // StFwdTrackMaker::InitRun(), after the matrices land, so plane and hit
+   // agree and a run change re-enters InitRun and rebuilds.
    static void setApplySurvey(bool v);
    static bool applySurvey();
 

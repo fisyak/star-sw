@@ -13,6 +13,7 @@
 #include "StMaker.h"
 #endif
 #include "StEvent/StEnumerations.h"
+#include "TVector3.h"
 #include <stdint.h>
 #include <map>
 #include <vector>
@@ -85,6 +86,7 @@ public:
 
     static const size_t nPlane        = 4;
     static const size_t nQuadPerPlane = 4;
+    static const size_t nFoilPerQuad  = 2;   // two STMG gas layers per pentagon
     static const size_t nFobPerQuad   = 6;
     static const size_t nVMMPerFob    = 4;
     static const size_t nChPerVMM     = 64;
@@ -200,6 +202,55 @@ public:
     // The values getGloablOffset*() actually uses. Prefer these over the statics, which
     // are only the placeholder once the DB is in play.
     /// Effective x offset of a quadrant, in mm. \param quad 0..3 \param plane 0..3
+    // ---- the quadrant <-> pentagon convention, and the one index built on it --
+    //
+    // AGML orders the four pentagons of a station A,D,C,B by rotation about z;
+    // StFttDb numbers its quadrants A,B,C,D. The permutation was measured from
+    // the built geometry (script/fttQuadConvention.C). It used to be written out
+    // as a local array wherever it was needed; these four functions are now the
+    // only way to reach it.
+    //
+    // surveyRow() is THREE things at once, and they are the same number:
+    //   - the row AGML's <Misalign row="N"/> indexes, which loadGeometryFromDb reads
+    //   - the AGML chamber number, STFM_<row+1>
+    //   - FwdHit::_genfit_plane_index for an FTT hit, i.e. which of the
+    //     tracker's 16 chamber planes the hit belongs to
+    // Treating them as one index is what lets StFttDb own the chamber geometry.
+    static int  quadToPent( int quad );                       // -> 0..3, or -1
+    static int  pentToQuad( int pent );                       // -> 0..3, or -1
+    static int  surveyRow( int station, int quad );            // -> 0..15, or -1
+    static bool surveyRowToStationQuad( int row, int &station, int &quad );
+
+    /// Decode a g2t_stg_hit volume_id into station, StFttDb quadrant and gas
+    /// module. The ONE place that knows the encoding.
+    ///
+    /// pams/sim/g2t/g2t_volume_id.g:1516 builds it as
+    ///
+    ///     volume_id = gasmod + 10*pentagon + 100*station
+    ///
+    /// from station = (numbv(1)-1)/4 and pentagon = MOD(numbv(1)-1,4), so BOTH
+    /// of those are 0-BASED, while gasmod = numbv(2) is 1-based.
+    /// StGeant4Maker/AgMLFstVolumeId.h builds the same id for the Geant4STAR
+    /// path, so this decodes both.
+    ///
+    /// CAREFUL WITH THE NAMES, which is where every open-coded copy of this
+    /// went wrong: what g2t calls "plane" is the PENTAGON, and StFttDb's
+    /// "plane" is the station. The pentagon is NOT the quadrant either --
+    /// AGML orders pentagons A,D,C,B and StFttDb numbers quadrants A,B,C,D,
+    /// so pentToQuad() has to be applied. Callers that genuinely want the raw
+    /// pentagon can take quadToPent() of the quadrant returned here.
+    ///
+    /// Returns false, leaving the outputs untouched, for any id the sTGC
+    /// geometry cannot produce -- so a caller gets a usable triple or a clear
+    /// no, never a silent -1 to propagate.
+    static bool decodeG2TVolumeId( int volumeId, int &station, int &quad, int &gasmod );
+
+    /// Centre of one sTGC CHAMBER in global cm, from the DB-driven geometry.
+    ///
+    /// The chamber planes are axis-aligned (normal along z), so the tracker
+    /// needs only this origin and not a rotation. Returns false on a bad row.
+    bool chamberCentre( int row, TVector3 &o ) const;
+
     double xShift( int quad, int plane ) const { return mXShift[quad][plane]; }
     /// Effective y offset of a quadrant, in mm. \param quad 0..3 \param plane 0..3
     double yShift( int quad, int plane ) const { return mYShift[quad][plane]; }

@@ -888,13 +888,14 @@ int StFttDb::loadGeometryFromDb( St_Survey *stgcOnTpc, St_Survey *stationOnStgc,
                  << "per-station terms are IDENTITY" << endm;
 
     Survey_st *glob = fttSurveyRow( stgcOnTpc, 0, "stgcOnTpc" );
-    const int quad2pent[4] = { 0, 3, 2, 1 };   // StFttDb A,B,C,D -> AGML pent order A,D,C,B
+    // The permutation now lives in quadToPent()/surveyRow(); this used to be a
+    // local copy of it.
 
     for ( size_t ip = 0; ip < nPlane; ip++ ) {
         Survey_st *st = fttSurveyRow( stationOnStgc, (int)ip, "stationOnStgc" );
         for ( size_t iq = 0; iq < nQuadPerPlane; iq++ ) {
-            const int ipent = quad2pent[iq];
-            Survey_st *pe = fttSurveyRow( pentOnStation, 4 * (int)ip + ipent, "pentOnStation" );
+            const int ipent = quadToPent( (int)iq );
+            Survey_st *pe = fttSurveyRow( pentOnStation, surveyRow( (int)ip, (int)iq ), "pentOnStation" );
             double tx = kAgmlPentX[ipent], ty = kAgmlPentY, tz = kAgmlStationZ[ip];   // cm
             if ( glob ) { tx += glob->t0; ty += glob->t1; tz += glob->t2; }
             if ( st   ) { tx += st->t0;   ty += st->t1;   tz += st->t2;   }
@@ -924,6 +925,84 @@ int StFttDb::loadGeometryFromDb( St_Survey *stgcOnTpc, St_Survey *stationOnStgc,
                  << " | z(cm) "  << mZLoc[jq][0]   << " " << mZLoc[jq][1]   << " "
                                  << mZLoc[jq][2]   << " " << mZLoc[jq][3] << endm;
     return kStOK;
+}
+
+// THE copy of the quadrant <-> pentagon permutation. Everything that needs it
+// goes through the four functions below rather than writing the array again.
+static const int kQuadToPent[4] = { 0, 3, 2, 1 };
+
+int StFttDb::quadToPent( int quad ) {
+    if ( quad < 0 || quad > 3 ) return -1;
+    return kQuadToPent[quad];
+}
+
+// {0,3,2,1} happens to be its own inverse, so the same array would serve both
+// directions today. That is a property of this particular permutation and not
+// of the convention, so invert it properly -- otherwise a future change to the
+// quadrant order would silently keep "working" in one direction only.
+int StFttDb::pentToQuad( int pent ) {
+    if ( pent < 0 || pent > 3 ) return -1;
+    for ( int q = 0; q < 4; q++ ) if ( kQuadToPent[q] == pent ) return q;
+    return -1;
+}
+
+int StFttDb::surveyRow( int station, int quad ) {
+    int p = quadToPent( quad );
+    if ( p < 0 || station < 0 || station >= (int)nPlane ) return -1;
+    return 4 * station + p;
+}
+
+bool StFttDb::surveyRowToStationQuad( int row, int &station, int &quad ) {
+    if ( row < 0 || row >= 4 * (int)nPlane ) return false;
+    station = row / 4;
+    quad    = pentToQuad( row % 4 );
+    return quad >= 0;
+}
+
+// See the header for the encoding and for why the digit names are a trap.
+//
+// NO -1 BEFORE THE DIVIDE. 10*pentagon + gasmod is at most 32, so it can never
+// carry into the hundreds and subtracting one changes nothing for a real id --
+// but it does hide a bad one: volume_id 400 (station 4, which no sTGC geometry
+// has) would decode as station 3 and slip past the range check below instead of
+// being reported. Both open-coded copies of this used (volume_id - 1) / 100.
+bool StFttDb::decodeG2TVolumeId( int volumeId, int &station, int &quad, int &gasmod ) {
+    if ( volumeId < 1 ) return false;
+
+    const int st   =   volumeId / 100;
+    const int pent = ( volumeId / 10 ) % 10;
+    const int gas  =   volumeId % 10;
+
+    if ( st  < 0 || st  >= (int)nPlane )                    return false;
+    if ( gas < 1 || gas >  (int)nFoilPerQuad )              return false;
+
+    // pentToQuad rejects a pentagon outside 0..3 on its own, so the AGML
+    // ordering and the range check are the same statement.
+    const int q = pentToQuad( pent );
+    if ( q < 0 )                                            return false;
+
+    station = st;
+    quad    = q;
+    gasmod  = gas;
+    return true;
+}
+
+// The chamber centre is exactly the origin getGloablOffset_ClusterPoint hands
+// out for that station/quadrant: mXShift/mYShift in MILLIMETRES and mZLoc in
+// centimetres, which is why x and y are divided by 10 here and z is not.
+// Those are the DB-driven values (AGML nominal + survey), so a plane built from
+// this moves with an alignment iteration instead of being pinned to whatever
+// fGeom.root happened to be built from.
+//
+// Deliberately no rotation: the pentagons are placed by rotation about z, but a
+// chamber plane's normal is along z either way, so the plane is the same plane.
+bool StFttDb::chamberCentre( int row, TVector3 &o ) const {
+    int station = -1, quad = -1;
+    if ( !surveyRowToStationQuad( row, station, quad ) ) return false;
+    o.SetXYZ( mXShift[quad][station] / 10.0,   // mm -> cm
+              mYShift[quad][station] / 10.0,   // mm -> cm
+              mZLoc  [quad][station] );        // already cm
+    return true;
 }
 
 void StFttDb::getGloablOffset( UChar_t plane, UChar_t quad, 

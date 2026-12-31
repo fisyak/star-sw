@@ -511,6 +511,7 @@ void StFttClusterPointMaker::MakeGeantPoints() {
 
     std::map<std::pair<int, int>, int> track_vol_count;
     std::vector<std::vector<float>> covMatrix(2,std::vector<float>(2,0));
+    int nBadVolumeId = 0;
     for (int i = 0; i < geantFtt->GetNRows(); i++) {
         if (mDebug) { LOG_INFO << "Processing geant hit " << i << "/" << geantFtt->GetNRows() << endm; }
         g2t_fts_hit_st *git = (g2t_fts_hit_st *)geantFtt->At(i);
@@ -526,11 +527,24 @@ void StFttClusterPointMaker::MakeGeantPoints() {
             if (mDebug) { LOG_INFO << "Skipping hit on same track/vol" << endm; }
             continue; // skip hits from the same track on the same volume, since we are treating them as clusters and don't want to double count
         }
-        int plane_id = (volume_id - 1) / 100;           // from 1 - 16. four chambers per station
-        // extract tens (10, 20, 30, 40) and units (0-9) from volume_id
-        // volume_id = 10*plane_id + quadrant_id + 1
-        // where plane_id is 0-3 and quadrant_id is 0-9
-        int quadrant_id = ((volume_id - (100 * plane_id)) / 10) - 1; // 0 - 3
+        // StFttDb owns the volume_id encoding; see StFttDb::decodeG2TVolumeId().
+        // What stood here decoded the tens digit as "quadrant_id" and took one
+        // off it. g2t_stg_volume_id() emits that digit 0-BASED, so pentagon 0
+        // came out as -1, which setQuadrant() then carried into StFttPoint and
+        // StFwdHitLoader turned into a dropped hit. It was also the AGML
+        // PENTAGON, not an StFttDb quadrant, so it still needed the A,D,C,B ->
+        // A,B,C,D permutation that decodeG2TVolumeId() now applies.
+        int plane_id = 0, quadrant_id = 0, gasmod = 0;
+
+        if ( !StFttDb::decodeG2TVolumeId( volume_id, plane_id, quadrant_id, gasmod ) ) {
+            if ( nBadVolumeId < 10 )
+                LOG_WARN << "StFttClusterPointMaker::MakeGeantPoints() - g2t_stg_hit "
+                         << "volume_id " << volume_id << " is not one the sTGC geometry "
+                         << "can produce; skipping" << endm;
+            nBadVolumeId++;
+            continue;
+        }
+
         int orientation = volume_id % 2;
         // only use the hits on the front modules
         // we will use front as vertical strips and back as horizontal strips, but need to check if this is correct
@@ -602,4 +616,13 @@ void StFttClusterPointMaker::MakeGeantPoints() {
     //     printf( "track=%d, vol=%d => count = %d\n", kv.first.first, kv.first.second, kv.second);
     // }
 
+    // Said once per event rather than only in the capped per-hit warning: a
+    // decode that fails for EVERY hit and a decode that fails for one look the
+    // same in the log otherwise, and the first means the geometry's volume
+    // numbering and this decoder have gone out of step.
+    if ( nBadVolumeId > 0 )
+        LOG_WARN << "StFttClusterPointMaker::MakeGeantPoints() - " << nBadVolumeId
+                 << " of " << geantFtt->GetNRows() << " g2t_stg_hit volume_ids did not "
+                 << "decode; is StgmGeo's numbering still gasmod + 10*pentagon + "
+                 << "100*station?" << endm;
 }

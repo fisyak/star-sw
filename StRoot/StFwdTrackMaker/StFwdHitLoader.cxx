@@ -1,6 +1,7 @@
 #include "StFwdTrackMaker/StFwdTrackMaker.h"
 #include "StFstDbMaker/StFstDb.h"
 #include "StFwdTrackMaker/StFwdHitLoader.h"
+#include "StFttDbMaker/StFttDb.h"
 
 // For StEvent
 #include "StEvent/StEvent.h"
@@ -147,6 +148,18 @@ int StFwdHitLoader::loadFttPointsFromStEvent( FwdDataSource::McTrackMap_t &mcTra
                 if ( kLogLevel >= kLogVerbose ) {LOG_DEBUG << "Adding McTrack to FTT hit: " << track_id << endm;}
             }
 
+            // Chamber (pentagon) plane this hit is measured on, 0-15. Without
+            // it every FTT hit fell on mFttPlanes[0] = station 1 quadrant A, and
+            // a PlanarMeasurement keeps only the in-plane components -- so in
+            // planar mode the hit silently moved to the station-1 z, up to 52 cm
+            // away. StFttDb::surveyRow owns the pent <-> quadrant map.
+            int fttPlaneIdx = StFttDb::surveyRow( (int)point->plane(), (int)point->quadrant() );
+            if ( fttPlaneIdx < 0 ) {
+                LOG_WARN << "Skipping FTT point with out-of-range plane/quadrant: "
+                         << "plane=" << ((int)point->plane())
+                         << " quadrant=" << ((int)point->quadrant()) << endm;
+                continue;
+            }
             mFwdHitsFtt.push_back(FwdHit(count++, // id
                 xcm, ycm, zcm,
                 -point->plane(), // volume id
@@ -155,6 +168,7 @@ int StFwdHitLoader::loadFttPointsFromStEvent( FwdDataSource::McTrackMap_t &mcTra
                 hitCov3, // covariance matrix
                 mcTrack) // mcTrack
                 );
+            mFwdHitsFtt.back()._genfit_plane_index = fttPlaneIdx;
             mSpacepointsFtt.push_back( TVector3( xcm, ycm, zcm)  );
         } // end of loop over points
     } else {
@@ -208,7 +222,15 @@ int StFwdHitLoader::loadFttPointsFromGEANT( FwdDataSource::McTrackMap_t &mcTrack
             continue; // invalid geant hit
         int track_id = git->track_p;
         int volume_id = git->volume_id;
-        int plane_id = (volume_id - 1) / 100;           // from 1 - 16. four chambers per station
+        // StFttDb owns the volume_id encoding; see StFttDb::decodeG2TVolumeId().
+        int plane_id = 0, quadrant_id = 0, gasmod = 0;
+
+        if ( !StFttDb::decodeG2TVolumeId( volume_id, plane_id, quadrant_id, gasmod ) ) {
+            if ( kLogLevel >= kLogVerbose )
+                LOG_WARN << "GEANT FTT hit with volume_id " << volume_id
+                         << ", which the sTGC geometry cannot produce; skipping" << endm;
+            continue;
+        }
 
         // only use the hits on the front modules
         if ( volume_id % 2 ==0 )
@@ -218,15 +240,30 @@ int StFwdHitLoader::loadFttPointsFromGEANT( FwdDataSource::McTrackMap_t &mcTrack
         float y = git->x[1];// + gRandom->Gaus(0, sigXY); // 100 micron blur according to approx sTGC reso
         float z = git->x[2];
 
-        if (plane_id < 0 || plane_id >= 4) {
-            continue;
-        }
         
         std::shared_ptr<McTrack> mcTrack = nullptr;
         if ( mcTrackMap.count(track_id) ) {
             mcTrack = mcTrackMap[track_id];
             LOG_DEBUG << "Adding McTrack to FTT hit: " << track_id << endm;
         } 
+        // The chamber plane this hit is measured on, 0-15 (see the StEvent
+        // branch above for why it matters).
+        //
+        // This used to read the pentagon back out of the geometry with a
+        // Contains() test on each of the 16 chamber shapes, under the comment
+        // "volume_id does not carry the quadrant". It does: the tens digit IS
+        // the pentagon, 0-based, straight out of g2t_stg_volume_id(), and
+        // StFttSlowSimMaker had been decoding it that way all along. Taking it
+        // from the digit is exact rather than a containment test, costs no
+        // geometry at all, and keeps the GEANT hits when TGeo is unavailable --
+        // the containment path dropped every one of them in that case.
+        int fttPlaneIdx = StFttDb::surveyRow( plane_id, quadrant_id );
+        if ( fttPlaneIdx < 0 ) {
+            if ( kLogLevel >= kLogVerbose )
+                LOG_WARN << "GEANT FTT hit with station " << plane_id << " quadrant "
+                         << quadrant_id << " has no chamber plane, skipping" << endm;
+            continue;
+        }
         mFwdHitsFtt.push_back(
             FwdHit(
                 count++, // id
@@ -238,6 +275,7 @@ int StFwdHitLoader::loadFttPointsFromGEANT( FwdDataSource::McTrackMap_t &mcTrack
                 mcTrack
                 )
             );
+        mFwdHitsFtt.back()._genfit_plane_index = fttPlaneIdx;
         mSpacepointsFtt.push_back( TVector3( x, y, z )  );
     } // loop on hits
 

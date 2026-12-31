@@ -1099,8 +1099,8 @@
     },
     {
         "jobid": "123",
-        "descr": "Test for StSpinPool/StFcsPi0FinderForEcal (PR #412)",
-        "chopts": "pp2022,StiCA,BEmcChkStat,ftt,-picowrite,-hitfilt,-evout",
+        "descr": "Test for StSpinPool/StFcsPi0FinderForEcal (PR #412) + forward tracking (FST+FTT hits -> StFwdTrackMaker)",
+        "chopts": "pp2022,StiCA,BEmcChkStat,ftt,fst,FwdTrack,-picowrite,-hitfilt,-evout",
         "inpfile": "st_fwd_23040001_raw_0000003.daq",
         "inppath": "/star/rcf/test/daq/2022/040/23040001",
         "outpath": "",
@@ -1117,8 +1117,8 @@
     },
     {
         "jobid": "125",
-        "descr": "2023 dataset",
-        "chopts": "pp2022,StiCA,BEmcChkStat,epdhit,FwdTrack",
+        "descr": "2023 dataset -- forward tracking integration test (FST+FTT hits -> StFwdTrackMaker)",
+        "chopts": "pp2022,StiCA,BEmcChkStat,epdhit,ftt,fst,FwdTrack",
         "inpfile": "st_physics_23072022_raw_4000001.daq",
         "inppath": "/star/rcf/test/daq/2023/072/23072022/",
         "outpath": "",
